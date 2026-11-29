@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_kicker">Deine Sender in Plex (Test)</string>
+    <string name="live_intro">AniBox ist dann ein TV-Tuner für Plex Live TV: Deine Sender und ihr Programm erscheinen in jeder Plex-App, auch unterwegs. Das Bild geht so weiter, wie es ist, nimm also einen Sender mit H.264- oder HEVC-Dateien. Ton, den der Tuner nicht so schicken kann (DTS, TrueHD, FLAC, Opus), wird beim Abspielen in AAC-Stereo umgewandelt; deine Dateien bleiben, wie sie sind.</string>
+    <string name="live_switch">Meine Sender in Plex zeigen</string>
+    <string name="live_off">Aus. Nichts läuft und Plex sieht nichts.</string>
+    <string name="live_starting">Startet …</string>
+    <string name="live_ready">Bereit: %1$d Sender für Plex.</string>
+    <string name="live_watching">Plex schaut gerade (%1$d).</string>
+    <string name="live_error">Konnte nicht starten: %1$s</string>
+    <string name="live_no_address">(die Adresse dieses Geräts)</string>
+    <string name="live_steps_title">In Plex Web auf deinem PC</string>
+    <string name="live_step1">1. Einstellungen → Live TV &amp; DVR → Plex DVR einrichten.</string>
+    <string name="live_step2">2. „Gerät nicht gefunden?“ → %1$s eingeben und verbinden.</string>
+    <string name="live_step3">3. Als Programmführer „XMLTV“ wählen und %1$s eingeben.</string>
+    <string name="live_step4">4. Die Sender angehakt lassen, weiter, dann Live TV in Plex öffnen. Unter Live TV &amp; DVR kannst du ihn jederzeit wieder entfernen.</string>
+    <string name="live_files_note">AniBox läuft dafür im Hintergrund weiter (eine Benachrichtigung zeigt das) und startet nach einem Neustart wieder. Nur Geräte in deinem Heimnetz können es fragen.</string>
+    <string name="live_events">Was zuletzt passiert ist</string>
+    <string name="live_channel">Sender für Plex</string>
+    <string name="live_running">Deine Sender für Plex</string>
+    <string name="live_running_text">AniBox ist der TV-Tuner für Plex Live TV.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burnin_kicker">Untertitel im Bild (Test)</string>
+    <string name="burnin_intro">Plex Live TV zeigt keine eigenen Untertitelspuren. Dieser Test prüft, ob dieses Gerät sie schnell genug ins Bild zeichnen kann: Der Player von AniBox zeichnet 10 Minuten einer Folge mit Untertiteln direkt in den Video-Encoder. Die Folge wird nur gelesen. Auf deinen Laufwerken und in Plex ändert sich nichts.</string>
+    <string name="burnin_start">Test starten</string>
+    <string name="burnin_again">Noch mal testen</string>
+    <string name="burnin_stop">Test stoppen</string>
+    <string name="burnin_watch">Probe ansehen</string>
+    <string name="burnin_note">Für ein echtes Bild spiel währenddessen auf einem anderen Gerät etwas über Plex ab. Das Ergebnis steht auch in „Fehlerinfo senden“.</string>
+    <string name="burnin_running">%1$s von %2$s fertig · %3$s× Echtzeit</string>
+    <string name="burnin_fast">Schnell genug. Dieses Gerät kann Untertitel für einen Sender einbrennen.</string>
+    <string name="burnin_borderline">Gerade so. Wenn Plex viel zu tun hat, kann es ruckeln.</string>
+    <string name="burnin_slow">Für einen Sender ist dieses Gerät zu langsam.</string>
+    <string name="burnin_no_subs">In dieser Folge wurden keine Untertitel gefunden. Nimm eine mit Untertiteln.</string>
+    <string name="burnin_failed">Der Test hat nicht geklappt: %1$s</string>
+    <string name="burnin_speed">%1$s× Echtzeit (%2$s der Folge in %3$s)</string>
+    <string name="burnin_details">%1$s · %2$s fps · dekodiert vom %3$s · Untertitel %4$s</string>
+    <string name="burnin_hardware">Videochip</string>
+    <string name="burnin_software">Prozessor (kein Videochip für diese Datei)</string>
+    <string name="burnin_load">AniBox hat %1$d %% des Prozessors genutzt · am heißesten %2$s · %3$d Bilder ausgelassen</string>
+    <string name="burnin_pick_title">Serie für den Test wählen</string>
+    <string name="burnin_pick_note">Der Test nimmt die erste Folge. Serien mit gestalteten Untertiteln (ASS) stehen oben.</string>
+    <string name="burnin_pick_none">Keine Serie hat eine Folge auf den eigenen Laufwerken dieses Geräts.</string>
+    <string name="burnin_styled">gestaltete Untertitel</string>
+    <string name="burnin_subs">Untertitel: %1$s</string>
+    <string name="burnin_subs_unknown">Untertitel unbekannt</string>
+</resources>
