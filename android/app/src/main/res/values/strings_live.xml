@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_kicker">Your channels in Plex (test)</string>
+    <string name="live_intro">AniBox acts as a TV tuner for Plex Live TV: your channels and their guide show up in every Plex app, also away from home. Files go on as they are (nothing is converted), so for this test use a channel whose files are H.264 or HEVC with AAC, AC-3 or E-AC-3 sound.</string>
+    <string name="live_switch">Show my channels in Plex</string>
+    <string name="live_off">Off. Nothing runs and Plex sees nothing.</string>
+    <string name="live_starting">Starting …</string>
+    <string name="live_ready">Ready: %1$d channels for Plex.</string>
+    <string name="live_watching">Plex is watching (%1$d).</string>
+    <string name="live_error">Couldn\'t start: %1$s</string>
+    <string name="live_no_address">(this device\'s address)</string>
+    <string name="live_steps_title">In Plex Web on your PC</string>
+    <string name="live_step1">1. Settings → Live TV &amp; DVR → Set up Plex DVR.</string>
+    <string name="live_step2">2. \"Don\'t see your device?\" → type %1$s and Connect.</string>
+    <string name="live_step3">3. As the guide, choose \"XMLTV guide\" and type %1$s.</string>
+    <string name="live_step4">4. Keep the channels ticked, Continue, then open Live TV in Plex. Remove it again under Live TV &amp; DVR any time.</string>
+    <string name="live_files_note">AniBox stays running in the background for this (a notification shows it) and starts again after a restart. Only devices on your home network can ask it.</string>
+    <string name="live_events">What happened last</string>
+    <string name="live_channel">Channels for Plex</string>
+    <string name="live_running">Your channels for Plex</string>
+    <string name="live_running_text">AniBox is the TV tuner for Plex Live TV.</string>
+</resources>
