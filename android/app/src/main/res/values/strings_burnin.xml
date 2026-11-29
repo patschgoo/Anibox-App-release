@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burnin_kicker">Subtitles in the picture (test)</string>
+    <string name="burnin_intro">Plex Live TV doesn\'t show separate subtitles. This test checks whether this device can draw them into the picture fast enough while it plays: AniBox\'s player draws 10 minutes of an episode with its subtitles straight into the video encoder. It only reads the episode. Nothing on your drives or in Plex changes.</string>
+    <string name="burnin_start">Start the test</string>
+    <string name="burnin_again">Test again</string>
+    <string name="burnin_stop">Stop the test</string>
+    <string name="burnin_watch">Watch the sample</string>
+    <string name="burnin_note">For a real picture, play something in Plex on another device while the test runs. The result also goes into Send debug info.</string>
+    <string name="burnin_running">%1$s of %2$s done · %3$s× real time</string>
+    <string name="burnin_fast">Fast enough. This device can burn in subtitles for a channel.</string>
+    <string name="burnin_borderline">Just about. It may stutter when Plex is busy.</string>
+    <string name="burnin_slow">Too slow for a channel on this device.</string>
+    <string name="burnin_no_subs">No subtitles were found in this episode. Pick a subtitled one.</string>
+    <string name="burnin_failed">The test didn\'t work: %1$s</string>
+    <string name="burnin_speed">%1$s× real time (%2$s of the episode in %3$s)</string>
+    <string name="burnin_details">%1$s · %2$s fps · decoded by %3$s · subtitles %4$s</string>
+    <string name="burnin_hardware">the video chip</string>
+    <string name="burnin_software">the processor (no video chip for this file)</string>
+    <string name="burnin_load">AniBox used %1$d%% of the processor · hottest %2$s · %3$d frames dropped</string>
+    <string name="burnin_pick_title">Pick a show for the test</string>
+    <string name="burnin_pick_note">The test uses its first episode. Shows with styled subtitles (ASS) are at the top.</string>
+    <string name="burnin_pick_none">No show has an episode on this device\'s own drives.</string>
+    <string name="burnin_styled">styled subtitles</string>
+    <string name="burnin_subs">subtitles: %1$s</string>
+    <string name="burnin_subs_unknown">subtitles unknown</string>
+</resources>
