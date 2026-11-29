@@ -45,6 +45,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Build
         working-directory: android
+        env:
+          # The user's own signing key, when these secrets are set (else the public test key).
+          ANIBOX_KEYSTORE_BASE64: ${{ secrets.ANIBOX_KEYSTORE_BASE64 }}
+          ANIBOX_KEYSTORE_PASSWORD: ${{ secrets.ANIBOX_KEYSTORE_PASSWORD }}
+          ANIBOX_KEY_ALIAS: ${{ secrets.ANIBOX_KEY_ALIAS }}
+          ANIBOX_KEY_PASSWORD: ${{ secrets.ANIBOX_KEY_PASSWORD }}
         run: |
           echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
           ./gradlew --no-daemon -Pkotlin.compiler.execution.strategy=in-process :app:testDebugUnitTest :app:assembleDebug
