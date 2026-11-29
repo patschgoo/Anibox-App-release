@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ch_kicker">Deine Sender</string>
+    <string name="ch_off_air_short">Sendepause</string>
+    <string name="ch_off_air">Sendepause bis %1$s.</string>
+    <string name="ch_next">Danach: %1$s</string>
+    <string name="ch_next_at">%1$s: %2$s</string>
+</resources>

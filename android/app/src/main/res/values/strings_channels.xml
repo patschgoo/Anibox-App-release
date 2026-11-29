@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ch_kicker">Your channels</string>
+    <string name="ch_off_air_short">Off air</string>
+    <string name="ch_off_air">Off air until %1$s.</string>
+    <string name="ch_next">Next: %1$s</string>
+    <string name="ch_next_at">%1$s: %2$s</string>
+</resources>
