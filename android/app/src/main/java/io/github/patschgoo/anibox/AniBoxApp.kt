@@ -1,0 +1,177 @@
+package io.github.patschgoo.anibox
+
+import android.app.Application
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.os.Build
+import io.github.patschgoo.anibox.data.AppSettings
+import io.github.patschgoo.anibox.debug.DebugLog
+import io.github.patschgoo.anibox.data.DeviceIdentity
+import io.github.patschgoo.anibox.data.SyncRepository
+import io.github.patschgoo.anibox.net.Credentials
+import io.github.patschgoo.anibox.net.HostResolver
+import io.github.patschgoo.anibox.net.Link
+import io.github.patschgoo.anibox.net.NetBios
+import io.github.patschgoo.anibox.net.ShareAccess
+import io.github.patschgoo.anibox.sync.ProgressStore
+import java.net.Inet4Address
+import java.net.InetAddress
+import java.util.concurrent.Callable
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+
+/** The app's parts, made once per process. */
+class AppGraph(context: Context) {
+    private val app = context.applicationContext
+    val settings = AppSettings(app)
+    val credentials = Credentials(java.io.File(app.filesDir, "signin.json"))
+    val store = ProgressStore(java.io.File(app.filesDir, "progress")).also { it.switchProfile(settings.profile) } // whoever watched last
+    val resolver = HostResolver(
+        saved = { settings.savedFor(it) },
+        dns = { dnsLookup(it) },
+        netbios = { NetBios.lookup(it, broadcastAddresses(app)) },
+        reachable = { ShareAccess.answers(it) },
+    )
+    val shares = ShareAccess(credentials, settings, resolver, link = { link(app) })
+    val sync = SyncRepository(
+        app.filesDir, settings, credentials, store, shares,
+        DeviceIdentity.journalName(app.filesDir, Build.MODEL ?: "phone"),
+    )
+
+    /** Work that must finish even when the screen that started it closes (the last progress lines). */
+    val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
+
+    /** Episodes kept on this phone (in the app's own storage: removed with the app, no permission needed). */
+    val downloads = io.github.patschgoo.anibox.data.Downloads(
+        java.io.File(app.getExternalFilesDir(null) ?: app.filesDir, "downloads").also { it.mkdirs() }, scope,
+    )
+
+    /** Banners and episode pictures from the web, cached in the app's cache folder. */
+    val webImages = io.github.patschgoo.anibox.data.WebImages(java.io.File(app.cacheDir, "web-images")) { settings.onlinePictures }
+
+    /** "This device keeps the library" (the Shield as home base). */
+    val home = io.github.patschgoo.anibox.data.HomeBase(app, settings, sync, scope)
+
+    /** New episodes out, what's missing per show and statistics (step 4 of the home-base plan). */
+    val extras = io.github.patschgoo.anibox.data.ExtrasRepo(java.io.File(app.filesDir, "extras"), home, scope)
+
+    /** Your own TV channels from the PC, which this device goes on airing by itself. */
+    val channels = io.github.patschgoo.anibox.data.ChannelsRepo(java.io.File(app.filesDir, "channels"))
+
+    /** Subtitles online with your own keys (Jimaku, OpenSubtitles), kept in this app's storage. */
+    val subtitles = io.github.patschgoo.anibox.data.SubtitlesRepo(java.io.File(app.filesDir, "subs"), { home.ownAddress() })
+
+    /** Info files for Plex written by this device to its own drives (step 3 of the home-base plan). */
+    val infoFiles = io.github.patschgoo.anibox.data.InfoFilesRepo(java.io.File(app.filesDir, "nfo"), sync, home, scope)
+
+    /** MyAnimeList, AniList and Plex signed in on this device (step 3 of the home-base plan). */
+    val lists = io.github.patschgoo.anibox.data.ListsRepo(
+        java.io.File(app.filesDir, "lists"), settings, sync, store, scope, { home.ownAddress() },
+    ).also { l ->
+        home.onNewEpisodes = { shows, lib -> l.plexScan(shows.mapNotNull { io.github.patschgoo.anibox.data.ListsRepo.plexFolder(lib, it) }) }
+    }
+
+    /** Where to watch: streaming services per country, with your own TMDB key (the PC's 1.44 feature). */
+    val watch = io.github.patschgoo.anibox.data.WatchRepo(java.io.File(app.filesDir, "watch"), home, lists, scope, { home.ownAddress() })
+
+    /** "Show my channels in Plex": this device as a TV tuner for Plex Live TV (a test). */
+    val liveTv by lazy { io.github.patschgoo.anibox.data.LiveTvRepo(app, this) }
+    val burnIn by lazy { io.github.patschgoo.anibox.data.BurnInRepo(app, this) }
+
+    /** Updates inside the app (Settings → About). */
+    val update = io.github.patschgoo.anibox.data.AppUpdate(app, settings, scope)
+
+    companion object {
+        private val dnsPool = Executors.newCachedThreadPool { r -> Thread(r, "anibox-dns").apply { isDaemon = true } }
+
+        /** Android's own name lookup, given up after 3 s (a name it can't find can hang much longer). */
+        fun dnsLookup(name: String): List<String> = try {
+            dnsPool.submit(Callable { InetAddress.getAllByName(name).filterIsInstance<Inet4Address>().mapNotNull { it.hostAddress } })
+                .get(3, TimeUnit.SECONDS)
+        } catch (_: Exception) {
+            emptyList()
+        }
+
+        /** Wi-Fi, mobile data or none, and whether a VPN (Tailscale) is on: only for the wording of "doesn't answer". */
+        fun link(context: Context): Link {
+            val cm = context.getSystemService(ConnectivityManager::class.java) ?: return Link.UNKNOWN
+            val active = cm.activeNetwork ?: return Link(Link.Kind.NONE)
+            val caps = cm.getNetworkCapabilities(active) ?: return Link.UNKNOWN
+            val vpn = caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
+            var kind = kindOf(caps)
+            if (vpn && kind == Link.Kind.OTHER) {
+                // The VPN's own entry may not say what it runs over: look at the phone's other networks.
+                @Suppress("DEPRECATION")
+                val under = cm.allNetworks.mapNotNull { cm.getNetworkCapabilities(it) }
+                    .filterNot { it.hasTransport(NetworkCapabilities.TRANSPORT_VPN) }.map { kindOf(it) }
+                kind = when {
+                    Link.Kind.WIFI in under -> Link.Kind.WIFI
+                    Link.Kind.MOBILE in under -> Link.Kind.MOBILE
+                    else -> Link.Kind.OTHER
+                }
+            }
+            // Which networks these are (Android's numbers for the active one and for every Wi-Fi/cable one under a
+            // VPN): another Wi-Fi counts as a change, mobile data coming and going in the background doesn't.
+            @Suppress("DEPRECATION")
+            val nets = (listOf(active) + cm.allNetworks.filter { n ->
+                cm.getNetworkCapabilities(n)?.let { !it.hasTransport(NetworkCapabilities.TRANSPORT_VPN) && kindOf(it) == Link.Kind.WIFI } == true
+            }).map { it.networkHandle }.distinct().sorted().joinToString(",")
+            return Link(kind, vpn, nets)
+        }
+
+        private fun kindOf(caps: NetworkCapabilities): Link.Kind = when {
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> Link.Kind.WIFI
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> Link.Kind.MOBILE
+            else -> Link.Kind.OTHER
+        }
+
+        /** The broadcast address of each IPv4 network this phone is on (Wi-Fi), then 255.255.255.255. */
+        fun broadcastAddresses(context: Context): List<InetAddress> {
+            val out = ArrayList<InetAddress>()
+            try {
+                val cm = context.getSystemService(ConnectivityManager::class.java)
+                val lp = cm?.getLinkProperties(cm.activeNetwork)
+                for (la in lp?.linkAddresses.orEmpty()) {
+                    val a = la.address as? Inet4Address ?: continue
+                    val prefix = la.prefixLength
+                    if (prefix !in 8..30) continue
+                    val ip = a.address.fold(0) { acc, b -> (acc shl 8) or (b.toInt() and 0xFF) }
+                    val mask = if (prefix == 0) 0 else (-1 shl (32 - prefix))
+                    val bc = ip or mask.inv()
+                    out += InetAddress.getByAddress(byteArrayOf((bc ushr 24).toByte(), (bc ushr 16).toByte(), (bc ushr 8).toByte(), bc.toByte()))
+                }
+            } catch (_: Exception) {
+            }
+            out += InetAddress.getByName("255.255.255.255")
+            return out
+        }
+    }
+}
+
+class AniBoxApp : Application() {
+    lateinit var graph: AppGraph
+        private set
+
+    override fun onCreate() {
+        super.onCreate()
+        io.github.patschgoo.anibox.ui.Txt.context = this
+        DebugLog.init(java.io.File(filesDir, "logs"))
+        DebugLog.i(
+            "app",
+            "AniBox ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) started on ${Build.MANUFACTURER} ${Build.MODEL}, " +
+                "Android ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT}), ${Build.SUPPORTED_ABIS.joinToString(",")}",
+        )
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { t, e ->
+            DebugLog.e("app", "Crash in ${t.name}: ${e.stackTraceToString().take(4000)}")
+            DebugLog.files() // waits until the line is on disk
+            previous?.uncaughtException(t, e)
+        }
+        graph = AppGraph(this)
+        // "Show my channels in Plex" was on: the tuner comes back with the app.
+        if (graph.liveTv.enabled) io.github.patschgoo.anibox.live.LiveTvService.start(this)
+    }
+}
+
+val Context.graph: AppGraph get() = (applicationContext as AniBoxApp).graph
