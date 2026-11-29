@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Zwei Adressen pro Gerät: Heimnetz und Tailscale -->
+    <string name="setup_address_other">Andere Adresse von %1$s (Heimnetz oder Tailscale)</string>
+    <string name="setup_address_other_hint">z. B. 100.101.102.103</string>
+    <string name="settings_address_home">Adresse im Heimnetz</string>
+    <string name="settings_address_tailscale">Tailscale-Adresse</string>
+    <string name="settings_address_tailscale_hint">z. B. 100.101.102.103</string>
+    <string name="settings_address_both">Die App probiert beide gleichzeitig und nimmt die, die antwortet: zu Hause die aus dem Heimnetz, unterwegs die von Tailscale. Die Tailscale-App zeigt ihre Adresse.</string>
+    <string name="settings_address_line_ts">Tailscale %1$s</string>
+</resources>
