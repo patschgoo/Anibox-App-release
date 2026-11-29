@@ -1,0 +1,297 @@
+package io.github.patschgoo.anibox.ui
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.EncodeHintType
+import com.google.zxing.qrcode.QRCodeWriter
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
+import io.github.patschgoo.anibox.R
+import io.github.patschgoo.anibox.data.AppUpdate
+import io.github.patschgoo.anibox.data.HomeCandidate
+import io.github.patschgoo.anibox.data.HomeState
+import io.github.patschgoo.anibox.data.UpdateState
+import io.github.patschgoo.anibox.home.LibraryPick
+import java.text.DateFormat
+import java.util.Date
+
+/** What the "This Shield keeps the library" card shows. */
+data class HomeUi(
+    val available: Boolean,
+    val on: Boolean,
+    val state: HomeState,
+    val lastRun: Long,
+    val lastResult: String,
+    val picks: List<LibraryPick>,
+    /** The sync folder is on this device's drives (else this device can't keep the library). */
+    val folderHere: Boolean,
+)
+
+interface HomeActions {
+    fun setOn(on: Boolean)
+    fun scanNow()
+    suspend fun candidates(): List<HomeCandidate>
+    fun savePicks(picks: List<LibraryPick>)
+    fun phoneCode(): String?
+}
+
+/** Settings card: this device reads its own drives and keeps the library (the Shield as home base). */
+@Composable
+fun HomeBaseCard(ui: HomeUi, actions: HomeActions) {
+    if (!ui.available) return
+    var editing by remember { mutableStateOf(false) }
+    var code by remember { mutableStateOf<String?>(null) }
+    Card {
+        Kicker(stringResource(R.string.home_kicker))
+        Gap(6)
+        Row(
+            Modifier.fillMaxWidth().focusRing(8.dp, inset = true).clickable(enabled = ui.folderHere) { actions.setOn(!ui.on) },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.home_switch), style = MaterialTheme.typography.titleSmall, color = AniColors.text)
+                Text(stringResource(R.string.home_switch_note), style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+            }
+            HGap(12)
+            Switch(
+                checked = ui.on, onCheckedChange = null, enabled = ui.folderHere,
+                colors = SwitchDefaults.colors(checkedTrackColor = AniColors.acc, checkedThumbColor = AniColors.on),
+            )
+        }
+        if (!ui.folderHere) {
+            Gap(8)
+            Text(stringResource(R.string.home_folder_elsewhere), style = MaterialTheme.typography.bodySmall, color = AniColors.soft)
+        }
+        if (ui.on) {
+            Gap(12)
+            val s = ui.state
+            when {
+                s.running -> Row(verticalAlignment = Alignment.CenterVertically) {
+                    CircularProgressIndicator(Modifier.size(18.dp), color = AniColors.acc, strokeWidth = 2.dp)
+                    HGap(10)
+                    Text(
+                        if (s.total > 0) stringResource(R.string.home_phase_count, s.phase, s.done, s.total) else s.phase,
+                        style = MaterialTheme.typography.bodyMedium, color = AniColors.soft,
+                    )
+                }
+                s.error != null -> Text(s.error, style = MaterialTheme.typography.bodyMedium, color = AniColors.orange)
+                ui.lastRun > 0 -> {
+                    Text(
+                        stringResource(R.string.home_last, DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(ui.lastRun))),
+                        style = MaterialTheme.typography.titleSmall, color = AniColors.text,
+                    )
+                    if (ui.lastResult.isNotEmpty()) Text(ui.lastResult, style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+                }
+            }
+            Gap(8)
+            Text(
+                if (ui.picks.isEmpty()) stringResource(R.string.home_no_picks) else stringResource(R.string.home_picks, ui.picks.joinToString(", ") { it.name }),
+                style = MaterialTheme.typography.bodySmall, color = AniColors.soft,
+            )
+            Gap(12)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                PrimaryButton(stringResource(R.string.home_scan), enabled = !s.running && ui.picks.isNotEmpty()) { actions.scanNow() }
+                QuietButton(stringResource(R.string.home_libraries)) { editing = true }
+                QuietButton(stringResource(R.string.home_phone)) { code = actions.phoneCode() ?: "" }
+            }
+            Gap(8)
+            Text(stringResource(R.string.home_privacy), style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+        }
+    }
+    if (editing) LibrariesDialog(ui.picks, actions) { editing = false }
+    code?.let { PhoneCodeDialog(it) { code = null } }
+}
+
+/** Settings → Libraries: the folders on this device's drives, ticked = a library, with its kind and title language. */
+@Composable
+fun LibrariesDialog(current: List<LibraryPick>, actions: HomeActions, onClose: () -> Unit) {
+    var found by remember { mutableStateOf<List<HomeCandidate>?>(null) }
+    val picks = remember { mutableStateListOf<LibraryPick>().apply { addAll(current) } }
+    LaunchedEffect(Unit) { found = actions.candidates() }
+    val tv = LocalTv.current
+    Dialog(onDismissRequest = { actions.savePicks(picks.toList()); onClose() }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Column(
+            Modifier.fillMaxSize().background(AniColors.bg).verticalScroll(rememberScrollState()).padding(horizontal = if (tv) 48.dp else 16.dp, vertical = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(stringResource(R.string.home_libraries_title), style = MaterialTheme.typography.headlineSmall, color = AniColors.text)
+            Text(stringResource(R.string.home_libraries_note), style = MaterialTheme.typography.bodyMedium, color = AniColors.soft)
+            val list = found
+            if (list == null) {
+                CircularProgressIndicator(Modifier.size(22.dp), color = AniColors.acc, strokeWidth = 2.dp)
+            } else if (list.isEmpty()) {
+                Text(stringResource(R.string.home_libraries_none), style = MaterialTheme.typography.bodyMedium, color = AniColors.orange)
+            }
+            list?.forEachIndexed { i, c ->
+                val pick = picks.firstOrNull { it.path == c.path }
+                val shape = RoundedCornerShape(12.dp)
+                Column(
+                    Modifier.fillMaxWidth().clip(shape).background(if (pick != null) AniColors.s2 else AniColors.s1).border(1.dp, AniColors.line, shape).padding(12.dp),
+                ) {
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 44.dp).focusRing(8.dp, inset = true).then(if (i == 0) Modifier.firstFocus(tv) else Modifier)
+                            .clickable { if (pick != null) picks.remove(pick) else picks += LibraryPick(c.path, c.name) },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Checkbox(checked = pick != null, onCheckedChange = null, colors = CheckboxDefaults.colors(checkedColor = AniColors.acc, checkmarkColor = AniColors.on))
+                        HGap(8)
+                        Column(Modifier.weight(1f)) {
+                            Text(c.name, style = MaterialTheme.typography.titleSmall, color = AniColors.text)
+                            Text(stringResource(R.string.home_on_drive, c.drive), style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+                        }
+                    }
+                    if (pick != null) {
+                        Gap(6)
+                        Text(stringResource(R.string.home_kind), style = MaterialTheme.typography.labelMedium, color = AniColors.muted)
+                        Chips(
+                            listOf(
+                                "auto" to stringResource(R.string.home_kind_auto), "anime" to stringResource(R.string.home_kind_anime),
+                                "series" to stringResource(R.string.home_kind_series), "movies" to stringResource(R.string.home_kind_movies),
+                            ),
+                            pick.kind,
+                        ) { k -> picks[picks.indexOf(pick)] = pick.copy(kind = k) }
+                        Gap(4)
+                        Text(stringResource(R.string.home_titles), style = MaterialTheme.typography.labelMedium, color = AniColors.muted)
+                        Chips(
+                            listOf(
+                                "original" to stringResource(R.string.home_lang_original), "english" to stringResource(R.string.home_lang_english),
+                                "german" to stringResource(R.string.home_lang_german),
+                            ),
+                            pick.lang,
+                        ) { l -> picks[picks.indexOf(pick)] = pick.copy(lang = l) }
+                    }
+                }
+            }
+            Gap(4)
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                PrimaryButton(stringResource(R.string.home_libraries_save)) { actions.savePicks(picks.toList()); onClose() }
+                QuietButton(stringResource(R.string.common_cancel)) { onClose() }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Chips(options: List<Pair<String, String>>, selected: String, onPick: (String) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for ((value, label) in options) {
+            FilterChip(
+                selected = value == selected,
+                onClick = { onPick(value) },
+                modifier = Modifier.focusRing(8.dp),
+                label = { Text(label, maxLines = 1) },
+                colors = FilterChipDefaults.filterChipColors(
+                    containerColor = AniColors.s1, labelColor = AniColors.soft,
+                    selectedContainerColor = AniColors.acc.copy(alpha = 0.16f), selectedLabelColor = AniColors.acc,
+                ),
+            )
+        }
+    }
+}
+
+/** "Connect a phone": the QR code a phone scans in its setup (the share and folder only, never a password). */
+@Composable
+fun PhoneCodeDialog(code: String, onClose: () -> Unit) {
+    Dialog(onDismissRequest = onClose) {
+        val shape = RoundedCornerShape(16.dp)
+        Column(
+            Modifier.clip(shape).background(AniColors.s1).border(1.dp, AniColors.line2, shape).padding(20.dp).widthIn(max = 520.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(stringResource(R.string.home_phone_title), style = MaterialTheme.typography.titleLarge, color = AniColors.text)
+            if (code.isEmpty()) {
+                Text(stringResource(R.string.home_phone_none), style = MaterialTheme.typography.bodyMedium, color = AniColors.soft)
+            } else {
+                Box(Modifier.background(Color.White).padding(12.dp)) { QrImage(code, Modifier.size(240.dp)) }
+                Text(stringResource(R.string.home_phone_note), style = MaterialTheme.typography.bodyMedium, color = AniColors.soft)
+            }
+            PrimaryButton(stringResource(R.string.common_close), Modifier.firstFocus(true)) { onClose() }
+        }
+    }
+}
+
+@Composable
+fun QrImage(text: String, modifier: Modifier) {
+    val matrix = remember(text) {
+        QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, 0, 0, mapOf(EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.M, EncodeHintType.MARGIN to 0))
+    }
+    Canvas(modifier) {
+        val n = matrix.width
+        val cell = size.minDimension / n
+        for (y in 0 until n) for (x in 0 until n) {
+            if (matrix.get(x, y)) drawRect(Color.Black, Offset(x * cell, y * cell), Size(cell + 0.5f, cell + 0.5f))
+        }
+    }
+}
+
+interface UpdateActions {
+    fun check()
+    fun install()
+}
+
+/** Settings → About: is there a newer version? (Download and Android's installer from here.) */
+@Composable
+fun UpdateLine(state: UpdateState, actions: UpdateActions) {
+    Gap(8)
+    when {
+        state.downloading -> Text(stringResource(R.string.update_downloading, state.percent), style = MaterialTheme.typography.bodyMedium, color = AniColors.soft)
+        state.newer.isNotEmpty() -> {
+            Text(stringResource(R.string.update_ready, state.newer), style = MaterialTheme.typography.titleSmall, color = AniColors.green)
+            Gap(6)
+            PrimaryButton(stringResource(R.string.update_install)) { actions.install() }
+        }
+        state.checking -> Text(stringResource(R.string.update_checking), style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+        else -> QuietButton(stringResource(R.string.update_check)) { actions.check() }
+    }
+    when (state.error) {
+        AppUpdate.ERR_CHECK -> Text(stringResource(R.string.update_err_check), style = MaterialTheme.typography.bodySmall, color = AniColors.orange)
+        AppUpdate.ERR_DOWNLOAD -> Text(stringResource(R.string.update_err_download), style = MaterialTheme.typography.bodySmall, color = AniColors.orange)
+        AppUpdate.ERR_ALLOW -> Text(stringResource(R.string.update_err_allow), style = MaterialTheme.typography.bodySmall, color = AniColors.soft)
+        AppUpdate.ERR_CHECKSUM -> Text(stringResource(R.string.update_err_checksum), style = MaterialTheme.typography.bodySmall, color = AniColors.orange)
+        AppUpdate.ERR_UNCHECKED -> Text(stringResource(R.string.update_err_unchecked), style = MaterialTheme.typography.bodySmall, color = AniColors.orange)
+        AppUpdate.ERR_KEY -> Text(stringResource(R.string.update_err_key), style = MaterialTheme.typography.bodySmall, color = AniColors.orange)
+    }
+}
