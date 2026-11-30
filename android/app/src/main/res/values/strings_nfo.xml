@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nfo_kicker">Info files for Plex</string>
+    <string name="nfo_intro">This device can put the info files that Plex\'s "Plex NFO Series" and "Plex NFO Movie" agents read next to the videos on its own drives, the same files AniBox on the PC writes. Your own files and the PC\'s are never replaced, and every write can be undone.</string>
+    <string name="nfo_step_test">First: one test show</string>
+    <string name="nfo_step_test_note">Pick one show. You see what would be written before anything happens.</string>
+    <string name="nfo_none_ready">No show can get info files yet. Approve a show in Review first.</string>
+    <string name="nfo_pick_test">Pick a test show</string>
+    <string name="nfo_test_written">Test show: %1$s</string>
+    <string name="nfo_test_check">Refresh this show in your Plex library that uses info files (Plex NFO Series), then check its title, description and episodes.</string>
+    <string name="nfo_looks_right">It looks right</string>
+    <string name="nfo_undo_test">Undo the test</string>
+    <string name="nfo_other_test">Try another test show</string>
+    <string name="nfo_test_passed">Test passed with %1$s. You can now write whole libraries.</string>
+    <string name="nfo_lib_count">%1$d of %2$d shows can get info files</string>
+    <string name="nfo_preview">Preview</string>
+    <string name="nfo_undo_last">Undo the last write (%1$d files)</string>
+    <string name="nfo_waiting">%1$d shows wait, mostly: %2$s</string>
+    <string name="nfo_why_locked">locked</string>
+    <string name="nfo_why_pc_old">update AniBox on the PC first (then it tells this device which episodes you locked)</string>
+    <string name="nfo_why_approve">not approved in Review yet</string>
+    <string name="nfo_why_unsure">match not sure yet</string>
+    <string name="nfo_pick_title">Pick a test show</string>
+    <string name="nfo_pick_note">A small show is easiest to check in Plex.</string>
+    <string name="nfo_asks_first">asks first</string>
+    <string name="nfo_preview_title">Info files for %1$s</string>
+    <string name="nfo_preview_counts">New: %1$d · Updated: %2$d · Already there: %3$d · Left alone: %4$d</string>
+    <string name="nfo_ask_yes">Yes, also for the %1$d shows that ask first</string>
+    <string name="nfo_preview_again">Work it out again with that yes</string>
+    <string name="nfo_preview_note">Nothing is renamed, moved or deleted, and no folder is made. Each file is checked again right before it is written.</string>
+    <string name="nfo_write">Write %1$d files</string>
+    <string name="nfo_written">Done: %1$d new, %2$d updated, %3$d left alone.</string>
+    <string name="nfo_undone">Taken back: %1$d files. %2$d you changed since stay.</string>
+    <string name="nfo_act_foreign">your own files, left as they are</string>
+    <string name="nfo_act_edited">changed by you, left as they are</string>
+    <string name="nfo_act_locked">episodes you locked</string>
+    <string name="nfo_act_keep">written by AniBox on the PC, or the show doesn\'t allow changes</string>
+    <string name="nfo_act_ask">the show asks first</string>
+    <string name="nfo_act_unsure">not sure (episode number doesn\'t fit, or the match)</string>
+    <string name="nfo_act_no_number">no episode number in the file name</string>
+    <string name="nfo_act_error">can\'t be written here</string>
+</resources>
