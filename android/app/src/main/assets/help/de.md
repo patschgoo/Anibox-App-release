@@ -1,0 +1,362 @@
+# AniBox-Hilfe für die TV- und Handy-App (Deutsch). Gleiche Themen, Gruppen und Bildschirme wie en.md.
+# Knöpfe dieser App heißen hier wie in der deutschen App; Knöpfe von AniBox auf dem PC und von Plex Web
+# stehen auf Englisch, so wie sie dort heißen. Format: siehe en.md.
+
+# group start | Erste Schritte
+# group watching | Schauen
+# group channels | Sender
+# group away | Unterwegs
+# group shield | Die Shield
+# group lists | Listen und Plex
+# group fix | Wenn etwas nicht klappt
+
+## start | So fängst du an
+group: start
+screens: home, setup
+words: anfang start einrichten verbinden sync ordner qr code pc willkommen
+> AniBox liest die Bibliothek aus einem Ordner „AniBox Sync“ auf einer deiner Festplatten. Verbinde dich einmal damit.
+1. Am PC: AniBox → **Settings → Phone app** → einen Ordner auf einer Festplatte der Shield wählen.
+2. [phone] Hier AniBox öffnen, **QR-Code scannen** tippen und die Kamera auf den Code am PC halten.
+2. [tv] Auf der Shield **Die Festplatten an diesem Gerät nutzen** wählen: kein Passwort, die Videos gehen nicht übers Netz.
+3. [phone] **Benutzername** und **Passwort** der Freigabe einmal eintippen. Die Shield zeigt sie unter Einstellungen → Geräteeinstellungen → Speicher → Dateien im lokalen Netzwerk übertragen.
+4. Deine Serien erscheinen auf **Start** und in der **Mediathek**. -> home
+- [tv] Gar kein PC? **Ohne PC starten** legt den Sync-Ordner auf der ersten Festplatte an, und dieses Gerät führt die Bibliothek selbst.
+- [phone] Keine Kamera? **Text des Codes einfügen** oder **Selbst eintippen** (so wie Windows den Ordner zeigt: \\NAME\Freigabe\Ordner).
+- Das Passwort bleibt auf diesem Gerät, verschlüsselt mit einem Schlüssel, den nur dieses Gerät hat. Es kommt nie in den Sync-Ordner.
+see: sync, homebase, away
+
+## sync | Wie dieses Gerät und der PC gleich bleiben
+group: start
+screens: home, settings
+words: abgleich abgleichen sync pc fortschritt gesehen neueste bibliothek offline
+> Der PC schreibt die Bibliothek in den Sync-Ordner; dieses Gerät schreibt daneben, was du schaust.
+1. **Jetzt abgleichen** auf Start oder unter **Einstellungen → Sync-Ordner** liest die neueste Bibliothek. -> settings
+2. Was du hier schaust, kommt in den Sync-Ordner; der PC liest es, wenn er das nächste Mal läuft.
+- Auf jedem Gerät gewinnt die neueste Stelle. Der Abgleich markiert nie eine Folge als nicht gesehen; das machst nur du, von Hand.
+- „Nicht abgeglichen“: Die Bibliothek vom letzten Abgleich bleibt sichtbar, und was du schaust, wird gemerkt und später geschickt.
+- „App aktualisieren“: AniBox am PC ist neuer als diese App. Siehe Updates.
+- Zuordnungen, Sperren und Bestätigungen von hier gehen auch an den PC.
+see: start, review, updates
+
+## homebase | Die Shield führt die Bibliothek
+group: shield
+screens: settings
+only: tv
+words: shield bibliothek führen lesen festplatten ohne pc bibliotheken erkennen
+> Die Shield kann ihre eigenen Festplatten lesen, die Serien erkennen und die Bibliothek für deine Handys selbst schreiben.
+1. **Einstellungen → Bibliothek auf diesem Gerät** → **Dieses Gerät führt die Bibliothek** einschalten. -> settings
+2. **Bibliotheken …**: die Ordner mit deinen Serien oder Filmen ankreuzen, was jeder enthält und in welcher Sprache die Titel sein sollen.
+3. **Speichern und lesen**. Danach liest sie die Festplatten etwa einmal am Tag, solange AniBox offen ist, oder bei **Jetzt lesen**.
+4. **Handy-Code zeigen**: mit der Handy-App scannen, um ein Handy hinzuzufügen.
+- Beim ersten Mal lädt sie die Anime-Listen (etwa 60 MB, dann einmal pro Woche).
+- Online werden nur Seriennamen nachgeschlagen (AniList, Kitsu, Wikidata). Deine Videodateien werden nur gelesen.
+- Wenn der PC läuft, schreibt er die Bibliothek weiterhin; Serien, die die Shield gefunden hat, bleiben.
+see: review, infofiles, start
+
+## library | Zurechtfinden in der Mediathek
+group: start
+screens: library
+words: mediathek suchen filter sortieren sprache dub sub gesehen anime serien filme ova
+> Die Chips oben wechseln zwischen Anime, Serien und Filmen; **Filter** grenzt ein.
+1. **Mediathek** öffnen. -> library
+2. [tv] **Suchen** im Menü links öffnet das Suchfeld.
+2. [phone] Auf die Lupe tippen, um nach englischem oder japanischem Titel zu suchen.
+3. **Filter**: Bibliothek, Art (OVAs, Specials, ONAs …), gesehen, Sprache (deutscher Dub, englische Untertitel …) und Reihenfolge.
+- **Zurücksetzen** im Filter stellt alles zurück.
+see: show
+
+## show | Die Seite einer Serie
+group: start
+screens: show
+words: serie seite folgen fortsetzen abspielen von vorn gesehen markieren mehr fehlt tracking
+> Alles für eine Serie: abspielen, Folgen, deine Listen und was fehlt.
+1. **Fortsetzen** macht dort weiter, wo du aufgehört hast; **Von vorn** spielt die erste Folge.
+2. Eine Folge wählen, um sie abzuspielen, oder über **Mehr** als gesehen oder nicht gesehen markieren.
+3. [phone] **Am TV** spielt sie über CastApp auf dem Fernseher. **Aufs Handy laden** behält sie für unterwegs.
+- Die TV-Zeile sagt, ob der Fernseher sie so abspielt, oder warum nicht.
+- **Nicht auf deinen Laufwerken** zeigt andere Staffeln, OVAs und Filme der Serie.
+- **Zuordnung und Sperre** zeigt die MyAnimeList-Zuordnung und die Sperre. Siehe Zuordnungen auf „Prüfen“ kontrollieren.
+see: player, castapp, downloads, review
+
+## player | Eine Folge schauen
+group: watching
+screens: player
+words: player abspielen pause überspringen opening ending schlaf timer nächste schaust du noch spuren ton untertitel knöpfe fernbedienung
+> Der Player merkt sich die Stelle, überspringt Openings und spielt die nächste Folge von selbst.
+1. [tv] OK pausiert, Links und Rechts springen 10 Sekunden, Hoch oder Runter zeigt die Knöpfe, Zurück schließt.
+1. [phone] Aufs Bild tippen, um die Knöpfe zu zeigen.
+2. **Ton** und **Untertitel** wählen die Spur für diese Folge.
+3. **Opening überspringen** / **Ending überspringen** erscheint, während sie laufen.
+4. **Schlaf-Timer**: nach ein paar Minuten oder am Ende dieser Folge.
+- Nach drei Folgen am Stück fragt AniBox **Schaust du noch?**.
+- [phone] Verlässt du die App beim Abspielen, läuft das Video in einem kleinen Fenster weiter.
+- [phone] Über mobile Daten fragt AniBox erst: **Über mobile Daten abspielen**.
+see: langs, skip, subsonline
+
+## langs | Ton- und Untertitelsprachen
+group: watching
+screens: settings, player
+words: ton audio untertitel sprache dub sub japanisch deutsch englisch spur automatisch immer aus
+> Wähle deine Sprachen einmal; AniBox nimmt bei jeder Folge den passenden Ton und die passenden Untertitel.
+1. **Einstellungen → Wiedergabe → Tonsprachen** und **Untertitelsprachen**: die beste zuerst. -> settings
+2. **Untertitel**: **Automatisch** zeigt Untertitel in deinen Sprachen, außer der Ton ist schon diese Sprache; sonst **Immer** oder **Aus**.
+- Keine gewählt = wie AniBox am PC.
+see: player, subsonline
+
+## skip | Openings und Endings überspringen
+group: watching
+screens: settings, player
+words: überspringen opening ending intro outro abspann vorspann op ed
+> Während Openings und Endings erscheint ein Knopf zum Überspringen, oder AniBox überspringt sie von selbst.
+1. **Einstellungen → Wiedergabe**: **Openings von selbst überspringen** und **Endings von selbst überspringen**. -> settings
+- Es nutzt die Openings und Endings, die der PC gefunden hat (Kapitel, oder **Find opening and ending** am PC).
+see: player
+
+## subsonline | Untertitel online
+group: watching
+screens: player, settings
+words: untertitel online suchen jimaku opensubtitles schlüssel laden fehlen
+> Hat eine Folge keine Untertitel in deiner Sprache, kann der Player online danach suchen.
+1. **Einstellungen → Untertitel online → Auf dem Handy einrichten**: Code scannen und die Schlüssel auf dem Handy eintippen. -> settings
+2. Beim Abspielen: **Untertitel** → **Untertitel online suchen …** und einen wählen.
+- Jimaku hat japanische Untertitel für Anime, OpenSubtitles viele Sprachen. Beide sind kostenlos und freiwillig.
+- Deine Schlüssel bleiben versiegelt auf diesem Gerät; sie gehen weder an den PC noch in den Sync-Ordner.
+see: langs
+
+## profiles | Wer schaut, und PINs
+group: watching
+screens: settings
+words: profil profile wer familie kinder pin benutzer
+> Jedes Profil hat seinen eigenen Fortschritt; die Profile kommen von AniBox am PC.
+1. **Einstellungen → Wer schaut**: das Profil wählen. -> settings
+2. **Beim Start fragen, wer schaut** fragt jedes Mal, wenn AniBox aufgeht.
+- Ein Profil mit PIN fragt danach. Ein Kinderprofil sieht nur seine eigenen Serien.
+see: sync
+
+## channels | Deine Sender
+group: channels
+screens: home, channels
+words: sender kanal kanäle tv live einschalten programm hoch runter verpasst wiederholung neu sendepause werbung pause retro zurück zu live
+> Sender machst du in AniBox am PC; hier schaltest du ein, und die Folge läuft schon.
+1. Auf **Start** unter **Deine Sender** einen Sender wählen. -> home
+2. [tv] Kanal hoch und runter auf der Fernbedienung wechseln den Sender.
+2. [phone] Nächste und vorherige wechseln den Sender.
+3. **Verpasst?** spielt, was gerade zu Ende ging, von vorn.
+- Werbepausen, das Logo und der Retro-Look vom PC laufen hier auch.
+- Pause hält den Sender nicht an: Du schaust danach etwas hinterher. **Zurück zu live** springt dorthin, wo er gerade ist.
+- **Neu** und **Wiederholung** sagen, ob eine Folge zum ersten Mal läuft.
+see: plexlive
+
+## plexlive | Deine Sender in Plex Live TV
+group: channels
+screens: settings, channels
+only: tv
+words: plex live tv dvr tuner hdhomerun xmltv programm verbinden 8484 sender nicht gefunden schwarzes bild
+> Die Shield wird zu einem TV-Tuner für Plex, so erscheinen deine Sender in Plex Live TV, auch unterwegs.
+1. **Einstellungen → Deine Sender in Plex** → **Meine Sender in Plex zeigen** einschalten. -> settings
+2. In Plex Web am PC: **Settings → Live TV & DVR → Set up Plex DVR**.
+3. **Don't see your device?** → die Adresse von der Karte eintippen (zum Beispiel 192.168.1.20:8484) und Connect.
+4. Als Programmführer **XMLTV guide** wählen und die Guide-Adresse von der Karte eintippen (sie endet auf /xmltv.xml).
+5. Die Sender angekreuzt lassen, dann in Plex **Live TV** öffnen.
+- Solange es läuft, zeigt sich eine Benachrichtigung: Lass sie, AniBox muss für Plex weiterlaufen.
+- Ton, den Plex nicht nimmt, wird auf der Shield in AAC umgewandelt; deine Dateien bleiben, wie sie sind.
+- Untertitel kommen nicht in Plex Live TV an, und Videos in 10-Bit-H.264 (Hi10P), AV1, VP9, MPEG-2 oder XviD zeigen dort ein schwarzes Bild.
+- Zwei Plex-Zuschauer gleichzeitig; ein dritter bekommt „kein Tuner frei“.
+see: plextrouble, channels, burnin
+
+## plextrouble | Plex Live TV klappt nicht
+group: fix
+screens: settings
+only: tv
+words: plex live tv tuner nicht gefunden klappt nicht schwarz kein bild kein ton programm leer 503 belegt test
+> Teste zuerst den Tuner auf der Shield: Das prüft alles ohne Plex.
+1. **Einstellungen → Deine Sender in Plex → Tuner testen** (etwa 10 Sekunden). -> settings
+2. „Der Tuner antwortet nicht“: **Meine Sender in Plex zeigen** aus- und wieder einschalten.
+3. „Noch keine Sender“: in AniBox am PC einen Sender machen, dann in den **Phone app**-Einstellungen **Write now**.
+4. „Beide Tuner sind belegt“: Plex schaut oder nimmt auf; später nochmal testen.
+5. Immer noch nicht: **Was zuletzt passiert ist** auf der Karte zeigt, was Plex wollte. Dann **Einstellungen → Klappt etwas nicht? → Fehlerinfo senden**.
+- Plex findet die Shield nicht: ihre Adresse mit :8484 selbst eintippen; Plex' Suche übersieht Tuner oft.
+- Der Programmführer bleibt leer: Endet die Guide-Adresse auf /xmltv.xml? Dann in Plex den Guide neu laden.
+see: plexlive, checksetup
+
+## burnin | Untertitel in Plex Live TV (Test)
+group: channels
+screens: settings
+only: tv
+words: untertitel einbrennen eingebrannt plex live tv test tempo bild
+> Plex Live TV lässt getrennte Untertitel weg. Dieser Test prüft, ob die Shield sie schnell genug ins Bild zeichnen kann.
+1. **Einstellungen → Untertitel im Bild (Test) → Test starten**. -> settings
+2. Eine Serie wählen (gestylte Untertitel stehen oben). Der Test nimmt ihre erste Folge.
+3. Ergebnis lesen: „Es kommt mit“, „Gerade so“ oder „Es kommt nicht mit“. **Probe ansehen** zeigt eine Minute davon.
+- Für ein echtes Ergebnis läuft während des Tests auf einem anderen Gerät etwas in Plex.
+see: plexlive
+
+## castapp | Mit CastApp auf dem Fernseher spielen
+group: watching
+screens: show
+only: phone
+words: tv fernseher cast castapp am tv shield warteschlange
+> Das Handy schickt die Folgen an CastApp TV auf der Shield; der Fernseher spielt sie von deinen Festplatten.
+1. CastApp auf diesem Handy und CastApp TV auf der Shield installieren.
+2. Eine Serie öffnen, **Am TV** tippen und in CastApps Fenster den Fernseher wählen.
+3. **Läuft auf dem TV** steht in der Benachrichtigung; **Stopp** beendet es.
+- Was du auf dem Fernseher schaust, zählt hier wie jede Folge.
+- Die Serienseite sagt, wenn der Fernseher eine Datei nicht kann (Ton, Untertitel oder Bild).
+see: show, convert
+
+## downloads | Downloads für unterwegs
+group: away
+screens: show
+only: phone
+words: download offline flugzeug mobile daten speicher löschen
+> Behalte Folgen auf dem Handy, um sie ohne dein Heimnetz zu schauen.
+1. Eine Serie öffnen und bei einer Folge **Aufs Handy laden** wählen (am besten im WLAN zu Hause).
+2. Geladene Folgen zeigen **Auf diesem Handy** und spielen zuerst von dort.
+3. **Download löschen** macht den Platz wieder frei.
+see: away
+
+## away | Unterwegs schauen
+group: away
+screens: settings, setup
+words: unterwegs tailscale vpn mobile daten draußen reise fern adresse zuhause 100.
+> Deine Videos bleiben auf den Festplatten zu Hause. Unterwegs erreicht das Handy sie über Tailscale.
+1. Tailscale auf der Shield und auf diesem Handy installieren, mit demselben Konto.
+2. Auf der Shield in Tailscale **Subnet routing** für dein Heimnetz einschalten.
+3. Tailscale hier einschalten, bevor du losgehst.
+4. Wahlweise: **Einstellungen → Adressen der Geräte** merkt sich eine **Adresse im Heimnetz** und eine **Tailscale-Adresse** der Shield. -> settings
+- Die App probiert beide gleichzeitig und nimmt, was antwortet: zu Hause die Heimadresse, unterwegs die Tailscale-Adresse.
+- Die Einstellungen zeigen, wie es verbunden ist: „über dein Heimnetz“ oder „über Tailscale“.
+- Über mobile Daten braucht eine Folge etwa 0,3 bis 1,7 GB; Downloads zu Hause sparen Daten.
+see: downloads, addresses
+
+## addresses | Die Shield wird nicht gefunden
+group: fix
+screens: settings, setup
+words: adresse ip nicht gefunden name gerät freigabe anmelden passwort falsch gastnetz
+> Handys finden den Windows-Namen der Shield oft nicht. Tippe ihre Adresse einmal ein.
+1. **Einstellungen → Adressen der Geräte** → die Shield → ihre **Adresse im Heimnetz** eintippen, zum Beispiel 192.168.0.20. -> settings
+2. Die Geräteliste deines Routers zeigt die Adresse.
+3. Wieder nach Benutzername und Passwort gefragt? **Neu anmelden** hinter den Punkten bei **Sync-Ordner**.
+- [phone] Zu Hause dein WLAN nutzen (kein Gastnetz). Unterwegs: siehe Unterwegs schauen.
+see: away, checksetup
+
+## review | Zuordnungen auf „Prüfen“ kontrollieren
+group: lists
+screens: review, show
+words: prüfen zuordnung bestätigen später falsch ändern myanimelist sperre halb gesperrt offen erst fragen
+> Stelle sicher, dass jeder Ordner zum richtigen MyAnimeList-Eintrag gehört. Was du hier entscheidest, geht an den PC.
+1. **Prüfen** öffnen. -> review
+2. Einen Stapel wählen: **Zu prüfen**, **Später** oder **Bestätigt**.
+3. **Bestätigen**, wenn der Eintrag zum Ordner passt, **Später** für nachher, oder **Zuordnung ändern** für einen anderen.
+- Auf der Serienseite setzt **Zuordnung und Sperre** die Sperre: **Offen** (darf ändern), **Halb gesperrt** (ergänzt nur, was fehlt) oder **Gesperrt** (ändert nichts).
+- **Erst fragen**: Jede Änderung an der Serie braucht ein eigenes Ja.
+- Das ändert nur AniBox' eigene Listen, nie deine Dateien.
+see: show, infofiles
+
+## lists | MyAnimeList, AniList und Plex
+group: lists
+screens: settings, show
+words: myanimelist anilist mal plex anmelden tracking zählen gesehen markierungen liste
+> Melde dich auf diesem Gerät an, und Folgen, die du hier zu Ende schaust, zählen auf deinen Listen hoch.
+1. **Einstellungen → Deine Listen und Plex → Mit dem Handy anmelden**: Code scannen und auf dem Handy anmelden. -> settings
+2. Für jede Liste **Gesehene Folgen auf … zählen** einschalten.
+3. Plex: **Mit Code anmelden** und den Code auf plex.tv/link eintippen.
+4. **Gesehen-Markierungen jetzt abgleichen** markiert in AniBox und Plex als gesehen.
+- Der Fortschritt zählt nur hoch und nur bei Serien mit sicherer Zuordnung. Von deinen Listen wird nichts entfernt.
+- Auf der Serienseite zeigt und ändert **Tracking** den Eintrag.
+see: review
+
+## infofiles | Infodateien für Plex von der Shield
+group: shield
+screens: settings
+only: tv
+words: infodateien nfo plex nfo series agent schreiben test serie rückgängig
+> Die Shield kann die Infodateien, die Plex' Agent „Plex NFO Series“ liest, neben deine Folgen legen.
+1. **Einstellungen → Infodateien für Plex → Testserie aussuchen**. -> settings
+2. Die Vorschau ansehen, dann schreiben. Die Serie in deiner Plex-Bibliothek mit Infodateien aktualisieren und ansehen.
+3. **Sieht richtig aus**: Jetzt können ganze Bibliotheken Infodateien bekommen. **Test rückgängig machen** nimmt sie zurück.
+- Nur bestätigte Serien bekommen Dateien; gesperrte nichts. Dateien vom PC werden nie ersetzt.
+see: review, homebase
+
+## extras | Neue Folgen, was fehlt und Statistik
+group: lists
+screens: home, show
+words: neue folgen erschienen fehlt statistik sammlungen serie am stück
+> Start zeigt neu erschienene Folgen, deine Sammlungen und was du geschaut hast.
+- **Neue Folgen erschienen**: Sendetermine von AniList für Serien, die du schaust.
+- Angeheftete Sammlungen vom PC erscheinen als Reihen auf Start.
+- **Was du geschaut hast**: Folgen, Stunden und deine Serie am Stück, unten auf Start.
+- **Nicht auf deinen Laufwerken** auf einer Serienseite zeigt andere Staffeln, OVAs und Filme.
+see: show
+
+## where | Wo du es streamen kannst
+group: lists
+screens: show, library, home, settings
+words: wo streamen streaming netflix crunchyroll disney prime dienst land tmdb justwatch plan to watch
+> Die Seite einer Serie zeigt, welche Streamingdienste in deinem Land sie haben. Ein Knopf öffnet die App des Dienstes.
+1. **Einstellungen → Wo streamen**: schalte es an, dann **Am Handy einrichten** und füge dort deinen kostenlosen TMDB-Schlüssel ein. -> settings
+2. Hake **Deine Dienste** an. **Nur meine Dienste** lässt die anderen weg; **Leihen und Kaufen zeigen** nimmt Bezahlangebote dazu.
+3. Die Seite einer Serie zeigt **Wo streamen in** deinem Land, und welche Folgen nicht auf deinen Platten sind. -> library
+4. Die Suche in **Bibliothek** zeigt auch Serien, die du nicht hast; öffne eine für **Zu „Plan to watch“ hinzufügen**. -> library
+- Es fängt mit dem Land und den Diensten an, die du in AniBox auf dem PC gewählt hast. Der TMDB-Schlüssel bleibt auf diesem Gerät.
+- **Jetzt bei deinen Diensten** auf Home: etwas aus deinem Plan to watch oder aus „Was fehlt“ ist bei einem deiner Dienste angekommen.
+- Daten von JustWatch, über TMDB.
+see: lists, extras
+
+## convert | Ein Video spielt nicht
+group: fix
+screens: player, show, settings
+words: spielt nicht fehler schwarz ruckelt hi10p 10bit codec hardware decodierung dts truehd ton umwandeln
+> Meist liegt es am Format des Videos. Probier die Software-Decodierung, oder lass den PC eine TV-Kopie machen.
+1. **Einstellungen → Wiedergabe → Hardware-Decodierung** ausschalten und die Folge nochmal probieren. -> settings
+2. [phone] Ton oder Bild, das der Fernseher nicht kann (DTS, TrueHD, 10-Bit-H.264): stattdessen aus AniBox am PC auf den Fernseher spielen. Es wandelt den Ton beim Abspielen um und kann eine TV-Kopie machen (**Make copies**).
+2. [tv] Immer noch kein Bild: AniBox am PC kann eine TV-Kopie der Serie machen (**Make copies** im TV-Teil der Serie).
+- Die TV-Zeile einer Serienseite sagt, was der Fernseher nicht kann.
+see: checksetup, castapp
+
+## checksetup | Einrichtung prüfen und Fehlerinfo senden
+group: fix
+screens: settings
+words: einrichtung prüfen fehler bericht senden problem log hilfe
+> Ein Knopf prüft den Sync-Ordner, die Anmeldungen, die Festplatten, freien Platz und den Tuner.
+1. **Einstellungen → Meine Einrichtung prüfen → Jetzt prüfen**. -> settings
+2. **Bericht kopieren** oder **Bericht senden**: Namen und Adressen darin werden ersetzt.
+3. Immer noch nicht: **Einstellungen → Klappt etwas nicht? → Fehlerinfo senden**.
+- Kein Konto, keine Statistik, keine Absturzberichte: Es wird nichts geschickt, außer du schickst es.
+see: addresses, plextrouble
+
+## updates | Updates
+group: fix
+screens: settings
+words: update version neu installieren neuer über apk
+> AniBox sucht auf GitHub nach einer neuen Version und installiert sie über Android.
+1. **Einstellungen → Über → Nach Update suchen**. -> settings
+2. **Update installieren**. Android fragt einmal, ob AniBox Apps installieren darf.
+- Das Update wird nur installiert, wenn Prüfsumme und Schlüssel zur Veröffentlichung passen.
+see: sync
+
+## news:0.28.1 | Dein eigener Signaturschlüssel
+- AniBox ist jetzt mit deinem eigenen Schlüssel signiert. Deinstalliere das ältere AniBox einmal auf jedem Gerät und installiere dann dieses; danach laufen Updates wieder normal. -> updates
+
+## news:0.28.0 | Zwei Untertitelsprachen
+- **Zweite Untertitelsprache** unter Einstellungen → Player: eine zweite Sprache oben, die normalen Untertitel unten, wenn die Folge beide hat. In der Untertitelliste des Players wechselst du zwischen einer und zwei. -> player
+
+## news:0.27.0 | Dein Untertitel-Aussehen
+- **Aussehen der Untertitel** unter Einstellungen → Player: Größe, Position, Schrift, Farbe und Hintergrund schlichter Untertitel, dieselbe Auswahl wie am PC. -> player
+
+## news:0.26.0 | Schlauer auf TV und Handy
+- Auf dem TV: deine Serien in der Reihe **Weiterschauen** auf dem Startbildschirm des Shield; auswählen und es geht weiter. -> player
+- **Sprachsuche**: das Mikrofon in der Bibliothekssuche, auf dem TV die Mikrofontaste der Fernbedienung. -> library
+- **Schlaue Downloads** halten die nächsten Folgen auf dem Handy und löschen gesehene (Einstellungen). -> downloads
+- Ein **Hinweis**, wenn neue Folgen einer Serie kommen, die du schaust. -> extras
+- **AniSkip**-Openings für Folgen ohne Sprungmarken und ein **Schärferes Bild** (Anime4K) unter Einstellungen → Player. -> skip
+- Ein **Erster Test** in den Einstellungen: jeden Schritt probieren und einen Bericht senden. -> checksetup
+
+## news:0.25.0 | Wo streamen
+- **Wo streamen**: welche Streamingdienste in deinem Land eine Serie haben, auf ihrer Seite, in der Suche und auf Home. -> where
+- Der **Filter** der Bibliothek kann nur zeigen, was bei deinen Diensten läuft. -> where
+
+## news:0.24.0 | Hilfe in der App
+- Eine Seite **Hilfe** mit allen Themen, für TV und Handy. -> start
+- Das **?** neben dem Seitentitel öffnet die Hilfe zu dieser Seite; auf dem TV auch die Menütaste der Fernbedienung. -> library
+- Hilfe auf Englisch und Deutsch, nach der Sprache des Geräts.

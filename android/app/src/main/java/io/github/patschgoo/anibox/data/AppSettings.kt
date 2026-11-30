@@ -1,0 +1,355 @@
+package io.github.patschgoo.anibox.data
+
+import android.content.Context
+import android.content.SharedPreferences
+import androidx.core.content.edit
+import io.github.patschgoo.anibox.net.AddressBook
+import io.github.patschgoo.anibox.net.Found
+import io.github.patschgoo.anibox.net.Reach
+import io.github.patschgoo.anibox.player.Languages
+import io.github.patschgoo.anibox.player.ShowLanguage
+import io.github.patschgoo.anibox.sync.LanguagePrefs
+import io.github.patschgoo.anibox.sync.QrCode
+import io.github.patschgoo.anibox.sync.SyncTarget
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import org.json.JSONException
+import org.json.JSONObject
+
+/** A saved host address and how it was found (shown in Settings). */
+data class HostAddress(val host: String, val address: String, val how: Found, val tailscale: String = "")
+
+/**
+ * The app's settings (no passwords: those are in [io.github.patschgoo.anibox.net.Credentials]).
+ * Languages left empty follow the PC's choice from library.json.
+ */
+class AppSettings(context: Context) : AddressBook {
+    private val prefs: SharedPreferences = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    private val _version = MutableStateFlow(0)
+
+    /** Goes up on every change (the Settings screen redraws). */
+    val version: StateFlow<Int> = _version.asStateFlow()
+
+    private fun changed() {
+        _version.value += 1
+    }
+
+    var target: SyncTarget?
+        get() {
+            val host = prefs.getString("host", "") ?: ""
+            val share = prefs.getString("share", "") ?: ""
+            if (host.isEmpty() || share.isEmpty()) return null
+            return SyncTarget(
+                host, share, prefs.getString("path", "") ?: "", prefs.getString("pc", "") ?: "",
+                prefs.getString("address", "") ?: "", prefs.getString("tailscale", "") ?: "",
+            )
+        }
+        set(t) {
+            prefs.edit {
+                putString("host", t?.host ?: "")
+                putString("share", t?.share ?: "")
+                putString("path", t?.path ?: "")
+                putString("pc", t?.pc ?: "")
+                putString("address", t?.address ?: "")
+                putString("tailscale", t?.tailscale ?: "")
+            }
+            changed()
+        }
+
+    // -- host addresses ----------------------------------------------------------------------------------
+
+    fun addresses(): List<HostAddress> {
+        val o = json("addresses")
+        return o.keys().asSequence().mapNotNull { h ->
+            val e = o.optJSONObject(h) ?: return@mapNotNull null
+            val (home, ts) = slots(e)
+            val how = runCatching { Found.valueOf(e.optString("how", "SAVED")) }.getOrDefault(Found.SAVED)
+            HostAddress(e.optString("host", h), home, how, ts)
+        }.filter { it.address.isNotEmpty() || it.tailscale.isNotEmpty() }.sortedBy { it.host.lowercase() }.toList()
+    }
+
+    /** An entry's home and Tailscale address, sorted by kind (older versions kept either one under "address"). */
+    private fun slots(e: JSONObject): Pair<String, String> {
+        val values = listOf(e.optString("address", ""), e.optString("tailscale", "")).map { it.trim() }.filter { QrCode.isIpv4(it) }
+        return (values.firstOrNull { !Reach.isTailscale(it) } ?: "") to (values.firstOrNull { Reach.isTailscale(it) } ?: "")
+    }
+
+    override fun savedFor(host: String): List<String> {
+        val key = host.trim().lowercase()
+        val o = json("addresses")
+        val out = LinkedHashSet<String>()
+        o.optJSONObject(key)?.let { slots(it).toList().filterTo(out) { it.isNotEmpty() } }
+        // the host is one of a device's addresses (the code named it by its home address): its other one too
+        if (QrCode.isIpv4(key)) for (h in o.keys()) {
+            val (home, ts) = slots(o.optJSONObject(h) ?: continue)
+            if (home == key || ts == key) listOf(home, ts).filterTo(out) { it.isNotEmpty() }
+        }
+        return out.toList()
+    }
+
+    /** Saves [address] in its slot (home or Tailscale, by the address itself); the other slot stays. */
+    override fun remember(host: String, address: String, how: Found) {
+        val a = address.trim()
+        if (!QrCode.isIpv4(a)) return
+        val (home, ts) = entry(host)
+        if (Reach.isTailscale(a)) put(host, home, a, how) else put(host, a, ts, how)
+    }
+
+    /** Settings → Host addresses: both typed at once ("" = none). */
+    fun setAddresses(host: String, home: String, tailscale: String) = put(host, home.trim(), tailscale.trim(), Found.SAVED)
+
+    private fun entry(host: String): Pair<String, String> =
+        json("addresses").optJSONObject(host.trim().lowercase())?.let { slots(it) } ?: ("" to "")
+
+    private fun put(host: String, home: String, tailscale: String, how: Found) {
+        val o = json("addresses")
+        if (home.isEmpty() && tailscale.isEmpty()) {
+            o.remove(host.trim().lowercase())
+        } else {
+            val e = JSONObject().put("host", host.trim()).put("address", home).put("how", how.name)
+            if (tailscale.isNotEmpty()) e.put("tailscale", tailscale)
+            o.put(host.trim().lowercase(), e)
+        }
+        prefs.edit { putString("addresses", o.toString()) }
+        changed()
+    }
+
+    fun forgetAddress(host: String) {
+        val o = json("addresses")
+        o.remove(host.trim().lowercase())
+        prefs.edit { putString("addresses", o.toString()) }
+        changed()
+    }
+
+    // -- playback ----------------------------------------------------------------------------------------
+
+    /** Your own audio languages ("" = the PC's). */
+    var audioLangs: String
+        get() = prefs.getString("audio_langs", "") ?: ""
+        set(v) {
+            prefs.edit { putString("audio_langs", Languages.clean(v).joinToString(",")) }
+            changed()
+        }
+
+    var subLangs: String
+        get() = prefs.getString("sub_langs", "") ?: ""
+        set(v) {
+            prefs.edit { putString("sub_langs", Languages.clean(v).joinToString(",")) }
+            changed()
+        }
+
+    /** "auto" | "on" | "off", or "" = the PC's. */
+    var subsMode: String
+        get() = prefs.getString("subs", "") ?: ""
+        set(v) {
+            prefs.edit { putString("subs", if (v in setOf("auto", "on", "off")) v else "") }
+            changed()
+        }
+
+    /** The PC profile whose progress this phone shows and writes ("main" unless picked). */
+    var profile: String
+        get() = prefs.getString("profile", "main") ?: "main"
+        set(v) {
+            prefs.edit { putString("profile", v) }
+            changed()
+        }
+
+    var autoplay: Boolean
+        get() = prefs.getBoolean("autoplay", true)
+        set(v) {
+            prefs.edit { putBoolean("autoplay", v) }
+            changed()
+        }
+
+    /** Seconds to go back when resuming (the PC's "resume_back", 10 by default). */
+    var resumeBack: Int
+        get() = prefs.getInt("resume_back", 10)
+        set(v) {
+            prefs.edit { putInt("resume_back", v.coerceIn(0, 60)) }
+            changed()
+        }
+
+    /** Openings/endings the PC found are skipped without a press (else a Skip button shows). */
+    var skipOpenings: Boolean
+        get() = prefs.getBoolean("skip_openings", false)
+        set(v) {
+            prefs.edit { putBoolean("skip_openings", v) }
+            changed()
+        }
+
+    var skipEndings: Boolean
+        get() = prefs.getBoolean("skip_endings", false)
+        set(v) {
+            prefs.edit { putBoolean("skip_endings", v) }
+            changed()
+        }
+
+    /** Smart downloads: a watched download goes, the next episodes of that show come (0.26.0). */
+    var smartDownloads: Boolean
+        get() = prefs.getBoolean("smart_downloads", false)
+        set(v) { prefs.edit { putBoolean("smart_downloads", v) }; changed() }
+
+    /** How many unwatched episodes of a show smart downloads keep on this device. */
+    var downloadsAhead: Int
+        get() = prefs.getInt("downloads_ahead", 2)
+        set(v) { prefs.edit { putInt("downloads_ahead", v.coerceIn(1, 10)) }; changed() }
+
+    /** A notice when the library has new episodes of shows you're watching (0.26.0). */
+    var newEpisodeNotices: Boolean
+        get() = prefs.getBoolean("new_episode_notices", true)
+        set(v) { prefs.edit { putBoolean("new_episode_notices", v) }; changed() }
+
+    /** Opening and ending times other viewers shared on aniskip.com, for files without chapters (0.26.0). */
+    var aniskip: Boolean
+        get() = prefs.getBoolean("aniskip", false)
+        set(v) { prefs.edit { putBoolean("aniskip", v) }; changed() }
+
+    /** Anime4K in the player: "off", "sharp", "soft" or "light" (0.26.0, like the PC's 1.50). */
+    var upscale: String
+        get() = prefs.getString("upscale", "off") ?: "off"
+        set(v) { prefs.edit { putString("upscale", v) }; changed() }
+
+    /** A second subtitle language shown at the top (0.28.0, like the PC's 1.52): a code like "en", "" = off. */
+    var secondSubLang: String
+        get() = prefs.getString("sub_second_lang", "") ?: ""
+        set(v) { prefs.edit { putString("sub_second_lang", v) }; changed() }
+
+    /** The one/two switch in the player's subtitle list (the language stays set). */
+    var secondSubOn: Boolean
+        get() = prefs.getBoolean("sub_second_on", true)
+        set(v) { prefs.edit { putBoolean("sub_second_on", v) }; changed() }
+
+    /** The subtitle look in the player (0.27.0, like the PC's 1.51): size, colour, background, position, font; "" = mpv's own. */
+    var subLook: io.github.patschgoo.anibox.player.SubLook
+        get() = io.github.patschgoo.anibox.player.SubLook(
+            prefs.getString("sub_size", "") ?: "", prefs.getString("sub_colour", "") ?: "", prefs.getString("sub_back", "") ?: "",
+            prefs.getString("sub_pos", "") ?: "", prefs.getString("sub_font", "") ?: "",
+        )
+        set(v) {
+            val l = v.clean()
+            prefs.edit {
+                putString("sub_size", l.size); putString("sub_colour", l.colour); putString("sub_back", l.back)
+                putString("sub_pos", l.pos); putString("sub_font", l.font)
+            }
+            changed()
+        }
+
+    /** Banners and episode pictures loaded from their web address (AniList, Kitsu, TMDB), like the PC window. */
+    var onlinePictures: Boolean
+        get() = prefs.getBoolean("online_pictures", true)
+        set(v) {
+            prefs.edit { putBoolean("online_pictures", v) }
+            changed()
+        }
+
+    var hardwareDecoding: Boolean
+        get() = prefs.getBoolean("hwdec", true)
+        set(v) {
+            prefs.edit { putBoolean("hwdec", v) }
+            changed()
+        }
+
+    // -- this device keeps the library (the Shield as home base) ------------------------------------------
+
+    /** On: this device reads its own drives and writes library.json itself (Settings → "This Shield keeps the library"). */
+    /** "Who's watching?" when the app starts and there's more than one profile. */
+    var askWho: Boolean
+        get() = prefs.getBoolean("ask_who", true)
+        set(v) {
+            prefs.edit { putBoolean("ask_who", v) }
+        }
+
+    var homeBase: Boolean
+        get() = prefs.getBoolean("home_base", false)
+        set(v) {
+            prefs.edit { putBoolean("home_base", v) }
+            changed()
+        }
+
+    /** The library folders picked on this device's drives. */
+    var homePicks: List<io.github.patschgoo.anibox.home.LibraryPick>
+        get() = try {
+            val a = org.json.JSONArray(prefs.getString("home_picks", "[]") ?: "[]")
+            (0 until a.length()).mapNotNull { i ->
+                val o = a.optJSONObject(i) ?: return@mapNotNull null
+                val path = o.optString("path")
+                if (path.isEmpty()) null else io.github.patschgoo.anibox.home.LibraryPick(
+                    path, o.optString("name").ifEmpty { java.io.File(path).name }, o.optString("kind", "auto"), o.optString("lang", "original"),
+                )
+            }
+        } catch (_: JSONException) {
+            emptyList()
+        }
+        set(v) {
+            val a = org.json.JSONArray()
+            v.forEach { a.put(JSONObject().put("path", it.path).put("name", it.name).put("kind", it.kind).put("lang", it.lang)) }
+            prefs.edit { putString("home_picks", a.toString()) }
+            changed()
+        }
+
+    /** When this device last read its drives (ms), and what came of it (one line, for Settings). */
+    var homeLastRun: Long
+        get() = prefs.getLong("home_last", 0)
+        set(v) {
+            prefs.edit { putLong("home_last", v) }
+            changed()
+        }
+
+    var homeLastResult: String
+        get() = prefs.getString("home_result", "") ?: ""
+        set(v) {
+            prefs.edit { putString("home_result", v) }
+            changed()
+        }
+
+    /** Updates: when the app last looked for a new version (ms), and the newest one it saw. */
+    var updateChecked: Long
+        get() = prefs.getLong("update_checked", 0)
+        set(v) = prefs.edit { putLong("update_checked", v) }
+
+    var updateSeen: String
+        get() = prefs.getString("update_seen", "") ?: ""
+        set(v) {
+            prefs.edit { putString("update_seen", v) }
+            changed()
+        }
+
+    data class Effective(val audio: List<String>, val subs: List<String>, val mode: String)
+
+    /** The languages in use: your own, else the PC's, else AniBox's defaults. */
+    fun effectiveLanguages(pc: LanguagePrefs?): Effective {
+        val audio = Languages.clean(audioLangs).ifEmpty { pc?.audioLangs?.let { Languages.clean(it.joinToString(",")) }.orEmpty() }
+            .ifEmpty { DEFAULT_AUDIO }
+        val subs = Languages.clean(subLangs).ifEmpty { pc?.subLangs?.let { Languages.clean(it.joinToString(",")) }.orEmpty() }
+            .ifEmpty { DEFAULT_SUBS }
+        val mode = subsMode.ifEmpty { pc?.subs ?: "auto" }
+        return Effective(audio, subs, mode)
+    }
+
+    /** The audio/subtitle language you last picked for a show on this phone. */
+    fun showLanguage(showId: String): ShowLanguage {
+        val e = json("show_langs").optJSONObject(showId) ?: return ShowLanguage()
+        return ShowLanguage(e.optString("audio", ""), e.optString("sub", ""))
+    }
+
+    fun setShowLanguage(showId: String, audio: String? = null, sub: String? = null) {
+        val o = json("show_langs")
+        val e = o.optJSONObject(showId) ?: JSONObject()
+        audio?.let { e.put("audio", it) }
+        sub?.let { e.put("sub", it) }
+        o.put(showId, e)
+        prefs.edit { putString("show_langs", o.toString()) }
+    }
+
+    private fun json(name: String): JSONObject = try {
+        JSONObject(prefs.getString(name, "{}") ?: "{}")
+    } catch (_: JSONException) {
+        JSONObject()
+    }
+
+    companion object {
+        val DEFAULT_AUDIO = listOf("jpn", "ger", "eng")
+        val DEFAULT_SUBS = listOf("ger", "eng")
+    }
+}
