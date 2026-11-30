@@ -1,0 +1,557 @@
+package io.github.patschgoo.anibox
+
+import io.github.patschgoo.anibox.ui.Txt
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import io.github.patschgoo.anibox.data.SyncStatus
+import io.github.patschgoo.anibox.net.Found
+import io.github.patschgoo.anibox.net.Reach
+import io.github.patschgoo.anibox.net.Problem
+import io.github.patschgoo.anibox.net.SignIn
+import io.github.patschgoo.anibox.net.SmbProblem
+import io.github.patschgoo.anibox.sync.LibraryResult
+import io.github.patschgoo.anibox.sync.QrCode
+import io.github.patschgoo.anibox.sync.QrResult
+import io.github.patschgoo.anibox.sync.SyncTarget
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import io.github.patschgoo.anibox.debug.DebugLog
+import io.github.patschgoo.anibox.net.LocalDrives
+import io.github.patschgoo.anibox.data.Downloads
+import io.github.patschgoo.anibox.net.Use
+import io.github.patschgoo.anibox.player.Sidecars
+import io.github.patschgoo.anibox.sync.Episode
+import java.io.IOException
+
+/** The setup's steps: how to get the folder, then the sign-in. */
+enum class SetupStep { CHOOSE, SCAN, PASTE, TYPE, SIGN_IN }
+
+data class SetupState(
+    val step: SetupStep = SetupStep.CHOOSE,
+    val target: SyncTarget? = null,
+    val user: String = "",
+    val busy: Boolean = false,
+    val error: String? = null,
+    val problem: Problem? = null,
+    /** The host wasn't found: the sign-in step also asks for its address. */
+    val askAddress: Boolean = false,
+    /** Coming from Settings → "Sign in again" / "Change the folder" (Back returns to the app). */
+    val fromSettings: Boolean = false,
+    /** A drive is plugged into this device (the Shield): offer "Use this device's own drives". */
+    val localDrives: Boolean = false,
+    /** "Use this device's own drives" found no sync folder: offer "Start without a PC". */
+    val noSyncFolder: Boolean = false,
+)
+
+class MainViewModel(app: Application) : AndroidViewModel(app) {
+    val graph = app.graph
+    val library = graph.sync.library
+
+    /** Opened from outside: the TV home screen's Continue watching (play) or the remote's search (text). */
+    sealed class Outside { data class Play(val show: String, val episode: String) : Outside(); data class Open(val show: String) : Outside(); data class Search(val text: String) : Outside() }
+    val outside = MutableStateFlow<Outside?>(null)
+    fun fromOutside(intent: android.content.Intent?) {
+        if (intent == null) return
+        io.github.patschgoo.anibox.tv.WatchNext.parse(intent.data)?.let { (s, e) -> outside.value = Outside.Play(s, e); return }
+        intent.data?.takeIf { it.scheme == "anibox" && it.authority == "show" }?.getQueryParameter("show")?.let { outside.value = Outside.Open(it); return }
+        if (intent.action == android.content.Intent.ACTION_SEARCH || intent.action == "com.google.android.gms.actions.SEARCH_ACTION") {
+            val q = intent.getStringExtra(android.app.SearchManager.QUERY)?.trim().orEmpty()
+            if (q.isNotEmpty()) outside.value = Outside.Search(q)
+        }
+    }
+    val progress = graph.store.state
+    val status = graph.sync.status
+    val settingsVersion = graph.settings.version
+
+    private val _setup = MutableStateFlow(SetupState(localDrives = LocalDrives.volumes().isNotEmpty()))
+    val setup: StateFlow<SetupState> = _setup.asStateFlow()
+
+    private val _setupOpen = MutableStateFlow(graph.settings.target == null)
+
+    /** True while the setup is shown (no folder yet, or opened again from Settings). */
+    val setupOpen: StateFlow<Boolean> = _setupOpen.asStateFlow()
+
+    private var syncJob: Job? = null
+
+    init {
+        // Lines that couldn't be sent wait in the queue: try again now and then.
+        viewModelScope.launch {
+            while (isActive) {
+                delay(120_000)
+                if (graph.store.pending().isNotEmpty()) graph.sync.flush()
+            }
+        }
+    }
+
+    fun setProfile(id: String) {
+        if (graph.sync.needsPin(id)) {
+            _pinFor.value = graph.sync.profiles.firstOrNull { it.id == id }
+            return
+        }
+        graph.sync.switchProfile(id)
+        syncNow()
+    }
+
+    // -- who's watching -------------------------------------------------------------------------------------
+
+    private val _whoOpen = MutableStateFlow(false)
+    /** "Who's watching?" is shown (at start, with more than one profile). */
+    val whoOpen: StateFlow<Boolean> = _whoOpen.asStateFlow()
+    private val _pinFor = MutableStateFlow<io.github.patschgoo.anibox.sync.ProfileInfo?>(null)
+    /** The profile whose PIN is being asked for. */
+    val pinFor: StateFlow<io.github.patschgoo.anibox.sync.ProfileInfo?> = _pinFor.asStateFlow()
+    private var whoAsked = false
+
+    /** Once per start, as soon as the library is there. */
+    fun maybeAskWho() {
+        if (whoAsked || graph.sync.library.value == null) return
+        whoAsked = true
+        val profiles = graph.sync.profiles
+        val current = graph.sync.library.value?.let { graph.store.profile }
+        if (profiles.size > 1 && (graph.settings.askWho || profiles.none { it.id == current && !it.hasPin })) _whoOpen.value = true
+    }
+
+    fun pickWho(id: String) {
+        if (graph.sync.needsPin(id)) {
+            _pinFor.value = graph.sync.profiles.firstOrNull { it.id == id }
+            return
+        }
+        graph.sync.switchProfile(id)
+        _whoOpen.value = false
+        syncNow()
+    }
+
+    fun closeWho() { _whoOpen.value = false }
+
+    /** True when the PIN was right (then that profile watches). */
+    suspend fun enterPin(pin: String): Boolean {
+        val p = _pinFor.value ?: return false
+        val ok = withContext(Dispatchers.Default) { graph.sync.unlock(p.id, pin) }
+        if (ok) {
+            _pinFor.value = null
+            _whoOpen.value = false
+            syncNow()
+        }
+        return ok
+    }
+
+    fun cancelPin() { _pinFor.value = null }
+
+    // -- decisions (matches, review, locks, Ask first, titles, collections, hiding) and History with Undo ------
+
+    private fun nowS() = System.currentTimeMillis() / 1000.0
+
+    private fun dec(kind: String, show: String = "", value: String = "", library: String = "", confirmAsk: Boolean = false,
+                    col: String = "", name: String = "", profile: String = "") =
+        io.github.patschgoo.anibox.sync.Decision(nowS(), graph.home.deviceName(), kind, show, library, value, confirmAsk, col, name, profile)
+
+    private fun showName(id: String): String = graph.sync.library.value?.show(id)?.title ?: id.substringAfterLast('\\')
+
+    /** A decision from the Match and lock box, Review or Locks per library; it goes into History with its Undo. */
+    fun decide(kind: String, show: String = "", value: String = "", library: String = "", confirmAsk: Boolean = false) {
+        val D = io.github.patschgoo.anibox.sync.Decision
+        val lib = graph.sync.library.value
+        val s = lib?.show(show)
+        val undo: List<io.github.patschgoo.anibox.sync.Decision> = when (kind) {
+            D.LOCK -> s?.let { listOf(dec(D.LOCK, show, it.lock, confirmAsk = true)) }
+            D.ASK -> s?.let { listOf(dec(D.ASK, show, if (it.ask) "1" else "0", confirmAsk = true)) }
+            D.LATER -> s?.let { listOf(dec(D.LATER, show, if (it.review == "later") "1" else "0")) }
+            D.MATCH -> s?.malId?.let { listOf(dec(D.MATCH, show, it)) }
+            D.TITLE -> s?.let { listOf(dec(D.TITLE, show, it.titlePick, confirmAsk = true)) }
+            D.LIBRARY -> lib?.shows?.filter { it.library == library }?.map { dec(D.LOCK, it.id, it.lock, confirmAsk = true) }
+            else -> null
+        }.orEmpty()
+        val name = showName(show)
+        val title = when (kind) {
+            D.LOCK -> Txt.sOr(R.string.hist_lock, "%1\$s: %2\$s", name, lockWord(value))
+            D.ASK -> Txt.sOr(if (value == "1") R.string.hist_ask_on else R.string.hist_ask_off, if (value == "1") "%1\$s asks first" else "%1\$s no longer asks first", name)
+            D.LATER -> Txt.sOr(if (value == "1") R.string.hist_later_on else R.string.hist_later_off, if (value == "1") "%1\$s: later" else "%1\$s: back from later", name)
+            D.MATCH -> Txt.sOr(R.string.hist_match, "%1\$s: match changed", name)
+            D.SURE -> Txt.sOr(R.string.hist_sure, "%1\$s: match confirmed", name)
+            D.APPROVE -> Txt.sOr(R.string.hist_approve, "%1\$s: approved", name)
+            D.TITLE -> Txt.sOr(R.string.hist_title, "%1\$s: title %2\$s", name, titleWord(value))
+            D.LIBRARY -> Txt.sOr(R.string.hist_library, "Every show in %1\$s: %2\$s", library, lockWord(value))
+            else -> "$kind $name"
+        }
+        change(title, "", listOf(dec(kind, show, value, library, confirmAsk)), undo, ask = s?.ask == true)
+        DebugLog.i("decide", "$kind ${show.ifEmpty { library }} = $value${if (confirmAsk) " (asked)" else ""}")
+    }
+
+    /** Several decisions as one change, with one Undo in History. */
+    fun change(title: String, detail: String, decisions: List<io.github.patschgoo.anibox.sync.Decision>,
+               undo: List<io.github.patschgoo.anibox.sync.Decision>, ask: Boolean = false) {
+        if (decisions.isEmpty()) return
+        decisions.forEach { graph.sync.decide(it) }
+        graph.history.add(io.github.patschgoo.anibox.data.HistoryEntry(
+            io.github.patschgoo.anibox.data.HistoryLog.newId(), nowS(), title, detail, graph.store.profile, undo, emptyMap(), ask,
+        ))
+        syncNow()
+    }
+
+    private fun lockWord(v: String) = when (v) {
+        "open" -> Txt.sOr(R.string.dec_lock_open, "Open")
+        "semi" -> Txt.sOr(R.string.dec_lock_semi, "Semi-locked")
+        else -> Txt.sOr(R.string.dec_lock_locked, "Locked")
+    }
+
+    fun titleWord(v: String) = when (v) {
+        "original" -> Txt.sOr(R.string.title_original, "Romaji")
+        "english" -> Txt.sOr(R.string.title_english, "English")
+        "german" -> Txt.sOr(R.string.title_german, "German")
+        else -> Txt.sOr(R.string.title_library, "Library default")
+    }
+
+    /** The title language of [ids] (the selection bar or a show's page). Locked shows are left out; shows that ask
+     * first only with [confirmAsk]. Returns how many changed. */
+    fun setTitles(ids: Collection<String>, pick: String, confirmAsk: Boolean): Int {
+        val D = io.github.patschgoo.anibox.sync.Decision
+        val lib = graph.sync.library.value ?: return 0
+        val shows = ids.mapNotNull { lib.show(it) }.filter { it.lock != "locked" && it.malId != null && (!it.ask || confirmAsk) && it.titlePick != pick }
+        if (shows.isEmpty()) return 0
+        val title = if (shows.size == 1) Txt.sOr(R.string.hist_title, "%1\$s: title %2\$s", shows[0].title, titleWord(pick))
+        else Txt.sOr(R.string.hist_title_many, "%1\$d shows: title %2\$s", shows.size, titleWord(pick))
+        change(title, "", shows.map { dec(D.TITLE, it.id, pick, confirmAsk = confirmAsk) }, shows.map { dec(D.TITLE, it.id, it.titlePick, confirmAsk = true) },
+            ask = shows.any { it.ask })
+        return shows.size
+    }
+
+    /** A lock for several shows: tightening always, loosening a show that asks first only with [confirmAsk]. */
+    fun setLocks(ids: Collection<String>, state: String, confirmAsk: Boolean): Int {
+        val D = io.github.patschgoo.anibox.sync.Decision
+        val lib = graph.sync.library.value ?: return 0
+        val shows = ids.mapNotNull { lib.show(it) }.filter { it.lock != state && (D.rank(state) >= D.rank(it.lock) || !it.ask || confirmAsk) }
+        if (shows.isEmpty()) return 0
+        change(Txt.sOr(R.string.hist_lock_many, "%1\$d shows: %2\$s", shows.size, lockWord(state)), "",
+            shows.map { dec(D.LOCK, it.id, state, confirmAsk = confirmAsk) }, shows.map { dec(D.LOCK, it.id, it.lock, confirmAsk = true) }, ask = shows.any { it.ask })
+        return shows.size
+    }
+
+    /** Adds shows to a hand-picked collection, or to a new one called [newName] (then [colId] is ignored). */
+    fun addToCollection(ids: Collection<String>, colId: String, newName: String = ""): Int {
+        val D = io.github.patschgoo.anibox.sync.Decision
+        val lib = graph.sync.library.value ?: return 0
+        val name = newName.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ").take(120)
+        val out = ArrayList<io.github.patschgoo.anibox.sync.Decision>()
+        val undo = ArrayList<io.github.patschgoo.anibox.sync.Decision>()
+        val col: String
+        val colName: String
+        if (name.isNotEmpty()) {
+            col = D.newCollectionId(); colName = name
+            out += dec(D.COLLECTION, value = "new", col = col, name = name)
+            undo += dec(D.COLLECTION, value = "delete", col = col)
+        } else {
+            val c = lib.collections.firstOrNull { it.id == colId && it.byHand } ?: return 0
+            col = c.id; colName = c.name
+        }
+        val have = lib.collections.firstOrNull { it.id == col }?.shows.orEmpty().toSet()
+        val adds = ids.filter { it !in have && lib.show(it) != null }
+        adds.forEach { out += dec(D.COLLECTION, it, "add", col = col); if (name.isEmpty()) undo += dec(D.COLLECTION, it, "remove", col = col) }
+        if (out.isEmpty()) return 0
+        change(if (name.isNotEmpty()) Txt.sOr(R.string.hist_col_new, "Collection “%1\$s” made", colName)
+        else Txt.sOr(R.string.hist_col_add, "“%2\$s”: %1\$d added", adds.size, colName), "", out, undo)
+        return adds.size
+    }
+
+    fun removeFromCollection(ids: Collection<String>, colId: String): Int {
+        val D = io.github.patschgoo.anibox.sync.Decision
+        val c = graph.sync.library.value?.collections?.firstOrNull { it.id == colId && it.byHand } ?: return 0
+        val gone = ids.filter { it in c.shows }
+        if (gone.isEmpty()) return 0
+        change(Txt.sOr(R.string.hist_col_remove, "“%2\$s”: %1\$d taken out", gone.size, c.name), "",
+            gone.map { dec(D.COLLECTION, it, "remove", col = c.id) }, gone.map { dec(D.COLLECTION, it, "add", col = c.id) })
+        return gone.size
+    }
+
+    fun renameCollection(colId: String, newName: String) {
+        val D = io.github.patschgoo.anibox.sync.Decision
+        val c = graph.sync.library.value?.collections?.firstOrNull { it.id == colId } ?: return
+        val name = newName.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ").take(120)
+        if (name.isEmpty() || name == c.name) return
+        change(Txt.sOr(R.string.hist_col_rename, "Collection renamed to “%1\$s”", name), c.name,
+            listOf(dec(D.COLLECTION, value = "rename", col = c.id, name = name)), listOf(dec(D.COLLECTION, value = "rename", col = c.id, name = c.name)))
+    }
+
+    fun pinCollection(colId: String, pin: Boolean) {
+        val D = io.github.patschgoo.anibox.sync.Decision
+        val c = graph.sync.library.value?.collections?.firstOrNull { it.id == colId } ?: return
+        change(Txt.sOr(if (pin) R.string.hist_col_pin else R.string.hist_col_unpin, if (pin) "“%1\$s” on Home" else "“%1\$s” off Home", c.name), "",
+            listOf(dec(D.COLLECTION, value = if (pin) "pin" else "unpin", col = c.id)),
+            listOf(dec(D.COLLECTION, value = if (pin) "unpin" else "pin", col = c.id)))
+    }
+
+    /** Deletes a collection (only the list; the shows stay). Undo makes it again with the same shows. */
+    fun deleteCollection(colId: String) {
+        val D = io.github.patschgoo.anibox.sync.Decision
+        val c = graph.sync.library.value?.collections?.firstOrNull { it.id == colId } ?: return
+        val again = D.newCollectionId()
+        val undo = if (!c.byHand) emptyList() else listOf(dec(D.COLLECTION, value = "new", col = again, name = c.name)) +
+            c.shows.map { dec(D.COLLECTION, it, "add", col = again) } + (if (c.pinned) listOf(dec(D.COLLECTION, value = "pin", col = again)) else emptyList())
+        change(Txt.sOr(R.string.hist_col_delete, "Collection “%1\$s” deleted", c.name), "", listOf(dec(D.COLLECTION, value = "delete", col = c.id)), undo)
+    }
+
+    /** Hides shows from a kids profile, or shows them to it again. */
+    fun hideFor(ids: Collection<String>, profileId: String, hide: Boolean): Int {
+        val D = io.github.patschgoo.anibox.sync.Decision
+        val p = graph.sync.profiles.firstOrNull { it.id == profileId && it.kids } ?: return 0
+        val todo = ids.filter { (it in p.hidden) != hide }
+        if (todo.isEmpty()) return 0
+        val v = if (hide) "1" else "0"
+        val back = if (hide) "0" else "1"
+        change(Txt.sOr(if (hide) R.string.hist_hide else R.string.hist_unhide, if (hide) "Hidden from %2\$s: %1\$d" else "Shown again to %2\$s: %1\$d", todo.size, p.name), "",
+            todo.map { dec(D.HIDE, it, v, profile = p.id) }, todo.map { dec(D.HIDE, it, back, profile = p.id) })
+        return todo.size
+    }
+
+    /** History → Undo: the lists go back (with fresh times, so they win), the episodes get their progress back. */
+    fun undo(entry: io.github.patschgoo.anibox.data.HistoryEntry): String? {
+        if (!entry.canUndo) return null
+        if (entry.rows.isNotEmpty() && !io.github.patschgoo.anibox.sync.ProgressStore.sameProfile(entry.profile.ifEmpty { "main" }, graph.store.profile)) {
+            return Txt.sOr(R.string.hist_other_profile, "That was done in another profile. Switch to it first.")
+        }
+        val t = nowS()
+        entry.undo.forEachIndexed { i, d -> graph.sync.decide(d.copy(t = t + i * 0.001, device = graph.home.deviceName())) }
+        var kept = 0
+        if (entry.rows.isNotEmpty()) {
+            kept = graph.store.restore(entry.rows, entry.t).second
+            viewModelScope.launch { graph.store.save(); graph.sync.flush() }
+        }
+        graph.history.markUndone(entry.id, t)
+        syncNow()
+        return if (kept > 0) Txt.sOr(R.string.hist_kept, "Undone. %1\$d episodes you played since keep their new progress.", kept) else null
+    }
+
+    suspend fun titles(download: Boolean) = graph.home.titleList(download)
+
+    fun syncNow() {
+        if (syncJob?.isActive == true || graph.settings.target == null) return
+        syncJob = viewModelScope.launch { graph.sync.sync() }
+    }
+
+    /** The app came to the front: sync again if the last good sync is more than a minute old. */
+    fun syncIfStale() {
+        if (System.currentTimeMillis() - graph.sync.lastSuccess > 60_000) syncNow()
+        graph.home.runIfDue()
+        graph.update.checkIfDue()
+    }
+
+    fun setWatched(keys: Collection<String>, watched: Boolean) {
+        val before = keys.associateWith { graph.store.get(it) }
+        graph.store.setWatched(keys, watched)
+        val title = Txt.sOr(if (watched) R.string.hist_watched else R.string.hist_unwatched,
+            if (watched) "Marked watched: %1\$d episodes" else "Marked not watched: %1\$d episodes", keys.size)
+        val shows = keys.mapNotNull { graph.sync.library.value?.episode(it)?.first?.title }.distinct()
+        remember(title, shows.take(3).joinToString(", ") + if (shows.size > 3) " …" else "", before)
+        viewModelScope.launch {
+            graph.store.save()
+            graph.sync.flush()
+        }
+    }
+
+    private fun remember(title: String, detail: String, rows: Map<String, io.github.patschgoo.anibox.sync.LocalProgress?>) {
+        graph.history.add(io.github.patschgoo.anibox.data.HistoryEntry(
+            io.github.patschgoo.anibox.data.HistoryLog.newId(), graph.store.now(), title, detail, graph.store.profile, emptyList(), rows,
+        ))
+    }
+
+    /**
+     * "Start again from here" (the PC's 1.11): this episode and every later one count as not watched again,
+     * earlier ones stay watched, Continue starts here. Kept in History with Undo; your lists aren't lowered.
+     */
+    fun startAgain(show: io.github.patschgoo.anibox.sync.Show, key: String) {
+        val i = show.episodes.indexOfFirst { it.key == key }
+        if (i < 0) return
+        val keys = show.episodes.drop(i).map { it.key }
+        val before = keys.associateWith { graph.store.get(it) }
+        graph.store.setWatched(keys, false)
+        remember(Txt.sOr(R.string.hist_restart, "%1\$s again from %2\$s", show.title, show.episodes[i].label), "", before)
+        viewModelScope.launch {
+            graph.store.save()
+            graph.sync.flush()
+        }
+    }
+
+    // -- downloads ----------------------------------------------------------------------------------------
+
+    val downloads = graph.downloads.states
+
+    /** Keeps [e] on this phone (the video and its subtitle files), one download after the other. */
+    fun download(e: Episode) {
+        graph.downloads.start({ graph.downloadRequest(e) }, e.key)
+    }
+
+    fun removeDownload(key: String) = graph.downloads.remove(key)
+
+    // -- setup ------------------------------------------------------------------------------------------
+
+    fun openSetup(signInOnly: Boolean) {
+        val t = graph.settings.target
+        _setup.value = if (signInOnly && t != null) {
+            SetupState(step = SetupStep.SIGN_IN, target = t, user = graph.credentials.forHost(t.host)?.user ?: "", fromSettings = true)
+        } else {
+            SetupState(fromSettings = t != null)
+        }.copy(localDrives = LocalDrives.volumes().isNotEmpty())
+        _setupOpen.value = true
+    }
+
+    fun closeSetup() {
+        if (graph.settings.target != null) _setupOpen.value = false
+    }
+
+    fun setupStep(step: SetupStep) {
+        _setup.value = _setup.value.copy(step = step, error = null, problem = null)
+    }
+
+    /** Back inside the setup: true when it was handled. */
+    fun setupBack(): Boolean {
+        val s = _setup.value
+        if (s.busy) return true
+        return when (s.step) {
+            SetupStep.CHOOSE -> if (s.fromSettings) { closeSetup(); true } else false
+            SetupStep.SIGN_IN -> if (s.fromSettings && s.target == graph.settings.target) { closeSetup(); true } else { setupStep(SetupStep.CHOOSE); true }
+            else -> { setupStep(SetupStep.CHOOSE); true }
+        }
+    }
+
+    /** The text of the QR code (scanned or pasted). Returns an error message, or null when it was taken. */
+    fun useQrText(text: String): String? = when (val r = QrCode.parse(text)) {
+        is QrResult.Bad -> r.message.also { _setup.value = _setup.value.copy(error = it) }
+        is QrResult.Ok -> {
+            useTarget(r.target)
+            null
+        }
+    }
+
+    fun useTyped(host: String, share: String, folder: String): String? {
+        val h = host.trim().trim('\\', '/')
+        val s = share.trim().trim('\\', '/')
+        if (h.isEmpty()) return Txt.sOr(R.string.err_type_host, "Type the Shield's name or address.")
+        if (s.isEmpty()) return Txt.sOr(R.string.err_type_share, "Type the share's name (the drive's name as Windows shows it).")
+        val ip = QrCode.isIpv4(h)
+        val ts = ip && Reach.isTailscale(h)
+        useTarget(SyncTarget(h, s, SyncTarget.syncFolder(folder), address = if (ip && !ts) h else "", tailscale = if (ts) h else ""))
+        return null
+    }
+
+    /** Settings → "Use this device's own drives" (A2/A3): finds the sync folder on a plugged-in drive, no password. */
+    fun useLocal() {
+        if (_setup.value.busy) return
+        _setup.value = _setup.value.copy(busy = true, error = null, problem = null)
+        viewModelScope.launch {
+            val found = withContext(Dispatchers.IO) { LocalDrives.targets() }
+            val t = found.firstOrNull()
+            if (t == null) {
+                _setup.value = _setup.value.copy(
+                    busy = false,
+                    noSyncFolder = true,
+                    error = "No AniBox Sync folder was found on this device's drives. On the PC, pick the sync folder on one of " +
+                        "the Shield's drives (Settings → Phone app), let it write once, then try again.",
+                )
+                return@launch
+            }
+            finishLocal(t)
+        }
+    }
+
+    /** "Start without a PC": this device makes its own sync folder and keeps the library itself. */
+    fun startWithoutPc() {
+        if (_setup.value.busy) return
+        _setup.value = _setup.value.copy(busy = true, error = null, problem = null)
+        viewModelScope.launch {
+            val err = graph.home.startWithoutPc()
+            if (err != null) {
+                _setup.value = _setup.value.copy(busy = false, error = err)
+                return@launch
+            }
+            _setup.value = SetupState()
+            _setupOpen.value = false
+        }
+    }
+
+    private suspend fun finishLocal(t: SyncTarget) {
+        DebugLog.i("setup", "Using this device's own drive for the sync folder")
+        graph.sync.connectLocal(t)
+        _setup.value = SetupState()
+        _setupOpen.value = false
+        graph.sync.sync()
+    }
+
+    private fun useTarget(t: SyncTarget) {
+        // The folder is on a drive plugged in here: nothing to sign in to.
+        if (LocalDrives.has(t)) {
+            viewModelScope.launch { finishLocal(t) }
+            return
+        }
+        val user = graph.credentials.forHost(t.host)?.user ?: _setup.value.user
+        _setup.value = _setup.value.copy(step = SetupStep.SIGN_IN, target = t, user = user, error = null, problem = null, askAddress = false)
+    }
+
+    /** Tests the folder with this sign-in; on success saves both and syncs. */
+    fun connect(user: String, password: String, address: String) {
+        val s = _setup.value
+        val t = s.target ?: return
+        if (s.busy) return
+        val typed = address.trim()
+        if (typed.isNotEmpty()) {
+            if (!QrCode.isIpv4(typed)) {
+                _setup.value = s.copy(error = Txt.sOr(R.string.err_type_address, "Type the address as four numbers with dots, for example 192.168.0.20."))
+                return
+            }
+            graph.settings.remember(t.host, typed, Found.SAVED)
+            graph.shares.reset(t.host)
+        }
+        _setup.value = s.copy(busy = true, error = null, problem = null, user = user)
+        viewModelScope.launch {
+            val signIn = SignIn(user.trim(), password)
+            val (problem, message) = try {
+                when (val r = graph.sync.test(t, signIn)) {
+                    is LibraryResult.Ok -> null to null
+                    is LibraryResult.TooNew -> Problem.OTHER to Txt.sOr(R.string.status_too_new, "This library is newer than the app: update the app.")
+                    is LibraryResult.Broken -> Problem.OTHER to r.reason
+                }
+            } catch (e: SmbProblem) {
+                e.problem to (e.message ?: Txt.sOr(R.string.err_didnt_work, "That didn't work."))
+            } catch (e: IOException) {
+                Problem.OTHER to (e.message ?: Txt.sOr(R.string.err_didnt_work, "That didn't work."))
+            } catch (e: RuntimeException) {
+                Problem.OTHER to (e.message ?: e.javaClass.simpleName)
+            }
+            if (message != null) {
+                if (problem == Problem.HOST_NOT_FOUND || problem == Problem.NO_ANSWER) graph.shares.reset(t.host)
+                _setup.value = _setup.value.copy(
+                    busy = false,
+                    error = message,
+                    problem = problem,
+                    // A name: type its address. An address: type the device's other one (home or Tailscale),
+                    // both are kept and the app takes whichever answers.
+                    askAddress = _setup.value.askAddress || problem == Problem.HOST_NOT_FOUND || problem == Problem.NO_ANSWER,
+                )
+                return@launch
+            }
+            if (!graph.sync.connect(t, signIn)) {
+                _setup.value = _setup.value.copy(busy = false, error = Txt.sOr(R.string.err_keystore, "This phone couldn't keep the password safely (its key store doesn't work). Nothing was saved."))
+                return@launch
+            }
+            _setup.value = SetupState()
+            _setupOpen.value = false
+            graph.sync.sync()
+        }
+    }
+
+    /** Settings → "Sign in again": forgets every saved password and asks for the sync share's. */
+    fun signInAgain() {
+        graph.credentials.clear()
+        graph.shares.reset()
+        openSetup(signInOnly = true)
+    }
+
+    /** The player says a share refused the sign-in: its own user name and password. */
+    fun lastStatusProblem(): Problem? = (status.value as? SyncStatus.Failed)?.problem
+}
