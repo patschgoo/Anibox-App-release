@@ -3,8 +3,11 @@
 # A new version arrives on a branch "upload/v<version>" with the app's source (android/), the README
 # and notes.md. This workflow then:
 #   1. builds the APK from that source (tests first),
-#   2. creates the release v<version> with AniBox.apk, its .sha256 file and the source as a zip
-#      (the app contains libmpv, which is GPL-3.0-or-later, so the source goes with every APK),
+#   2. creates the release v<version> with AniBox-<version>.apk and its .sha256 file, the same APK as
+#      AniBox.apk with its .sha256 file, and the source as a zip (the app contains libmpv, which is
+#      GPL-3.0-or-later, so the source goes with every APK). The fixed name AniBox.apk must stay: the
+#      Downloader link .../releases/latest/download/AniBox.apk, the app's version lookup and the update
+#      check of AniBox for Android 0.32.0 and older use it.
 #   3. puts the README and this workflow's state on main and deletes the upload branch.
 name: Release
 
@@ -61,10 +64,11 @@ jobs:
         run: |
           set -e
           mkdir out
-          cp android/app/build/outputs/apk/debug/*.apk out/AniBox.apk
-          (cd out && sha256sum AniBox.apk > AniBox.apk.sha256)
+          cp android/app/build/outputs/apk/debug/*.apk "out/AniBox-$V.apk"
+          cp "out/AniBox-$V.apk" out/AniBox.apk
+          (cd out && sha256sum "AniBox-$V.apk" > "AniBox-$V.apk.sha256" && sha256sum AniBox.apk > AniBox.apk.sha256)
           git archive --format=zip --prefix="AniBox-android-$V-source/" -o "out/AniBox-android-$V-source.zip" HEAD android README.md
-          gh release create "v$V" out/AniBox.apk out/AniBox.apk.sha256 "out/AniBox-android-$V-source.zip" \
+          gh release create "v$V" "out/AniBox-$V.apk" "out/AniBox-$V.apk.sha256" out/AniBox.apk out/AniBox.apk.sha256 "out/AniBox-android-$V-source.zip" \
             --title "AniBox for Android $V" --notes-file notes.md --latest --target "$GITHUB_SHA"
       - name: README to main, remove the upload branch
         run: |
