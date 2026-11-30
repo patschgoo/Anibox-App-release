@@ -354,7 +354,7 @@ words: update version new install newer about apk
 see: sync
 
 ## news:0.32.1 | Version in the file name
-- Each release's app file now has its version in the name, like AniBox-0.32.1.apk. AniBox.apk is still there too, so the Downloader address and updates in Settings keep working. -> settings
+- Each release's app file now has its version in the name, like AniBox-0.32.1.apk. AniBox.apk is still there too, so the Downloader address and updates in Settings keep working. -> updates
 
 ## news:0.32.0 | More like this and Surprise me
 - A show's page ends with **More like this**: shows AniList recommends, yours first, with All, On my server, New to me or Server + my services. Your pick is kept. -> show

@@ -350,7 +350,7 @@ words: update version neu installieren neuer über apk
 see: sync
 
 ## news:0.32.1 | Version im Dateinamen
-- Die App-Datei jedes Release trägt jetzt die Version im Namen, z. B. AniBox-0.32.1.apk. AniBox.apk gibt es weiter, damit die Downloader-Adresse und Updates in den Einstellungen funktionieren. -> settings
+- Die App-Datei jedes Release trägt jetzt die Version im Namen, z. B. AniBox-0.32.1.apk. AniBox.apk gibt es weiter, damit die Downloader-Adresse und Updates in den Einstellungen funktionieren. -> updates
 
 ## news:0.32.0 | Mehr wie das und Überrasch mich
 - Die Seite einer Serie endet mit **Mehr wie das**: Serien, die AniList empfiehlt, deine zuerst, mit Alle, Auf meinem Server, Neu für mich oder Server + meine Dienste. Deine Wahl bleibt. -> show
