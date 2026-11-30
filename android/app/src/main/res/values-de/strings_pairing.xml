@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pair_found_kicker">In deinem WLAN gefunden</string>
+    <string name="pair_found_use">Bibliothek von %1$s nutzen</string>
+    <string name="pair_code_field">Oder tipp den Code vom anderen Bildschirm ein</string>
+    <string name="pair_code_six">Tipp die 6 Ziffern ein, die auf dem anderen Bildschirm stehen.</string>
+    <string name="pair_code_not_found">Gerade ist kein Gerät mit diesem Code in diesem WLAN. Öffne AniBox dort, warte kurz und versuch es noch mal.</string>
+    <string name="pair_code_no_folder">Auf diesem Gerät ist noch keine Bibliothek eingerichtet. Richte sie dort zuerst ein.</string>
+    <string name="pair_pick_title">Ordner auswählen</string>
+    <string name="pair_pick_hint">Laufwerk und Ordner aus einer Liste wählen.</string>
+    <string name="pair_pick_local_note">Wähl den AniBox-Sync-Ordner oder den Ordner, in dem AniBox einen anlegen soll.</string>
+    <string name="pair_pick_share_note">Das Passwort hat gepasst. Wähl den AniBox-Sync-Ordner auf „%1$s“.</string>
+    <string name="pair_make_here">AniBox-Sync-Ordner hier anlegen</string>
+    <string name="pair_use_folder">Diesen Ordner nutzen</string>
+    <string name="pair_up">Einen Ordner hoch</string>
+    <string name="pair_sync_here">AniBox-Sync-Ordner</string>
+    <string name="pair_no_drives">Keine Laufwerke gefunden. Ist das Laufwerksgehäuse eingeschaltet?</string>
+    <string name="pair_no_folders">Hier sind keine Ordner.</string>
+    <string name="pair_link_title">Handy oder PC verbinden</string>
+    <string name="pair_link_code">Code</string>
+    <string name="pair_link_note">Scann den QR-Code in der AniBox-App auf dem Handy oder tipp dort den Code ein. Er sagt nur, wo die Bibliothek liegt, nie ein Passwort.</string>
+    <string name="pair_link_no_folder">Dieses Gerät hat noch keine Bibliothek, deshalb gibt es keinen QR-Code. Der Code funktioniert, sobald es eine hat.</string>
+    <string name="pair_link_hidden">„Dieses Gerät deinen anderen Geräten zeigen“ ist aus, deshalb funktioniert der Code gerade nicht.</string>
+    <string name="pair_seen_kicker">AniBox in deinem WLAN</string>
+    <string name="pair_seen_none">Noch kein anderes AniBox in diesem WLAN gefunden.</string>
+    <string name="pair_card_kicker">Handys, PCs und Fernseher</string>
+    <string name="pair_card_seen">In deinem WLAN: %1$s</string>
+    <string name="pair_show_me">Dieses Gerät deinen anderen Geräten zeigen</string>
+    <string name="pair_show_me_note">Solange AniBox offen ist, sehen andere AniBox-Apps in deinem WLAN den Namen dieses Geräts, seinen Code und wo seine Bibliothek liegt. Nie ein Passwort.</string>
+</resources>
