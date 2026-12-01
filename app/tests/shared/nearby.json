@@ -1,0 +1,159 @@
+{
+ "codes": [
+  {
+   "id": "abc123",
+   "code": "143157"
+  },
+  {
+   "id": "pc1",
+   "code": "814745"
+  },
+  {
+   "id": "0f3a9c2e7b1d4e56",
+   "code": "759382"
+  },
+  {
+   "id": "SHIELD",
+   "code": "568974"
+  }
+ ],
+ "txt": {
+  "id": "abc123",
+  "kind": "tv",
+  "name": "SHIELD",
+  "ver": "0.33.0",
+  "host": "SHIELD",
+  "share": "External USB drive-1a2b3c4d",
+  "path": "NVIDIA_SHIELD/Anime/AniBox Sync",
+  "addr": "192.0.2.10"
+ },
+ "ids": [
+  {
+   "raw": "ab-12 cd",
+   "clean": "ab12cd"
+  },
+  {
+   "raw": "äb1ü",
+   "clean": "b1"
+  },
+  {
+   "raw": "０１２",
+   "clean": ""
+  }
+ ],
+ "refused": [
+  {
+   "host": "?\\C:",
+   "share": "D"
+  },
+  {
+   "host": "SHIELD",
+   "share": "C:"
+  },
+  {
+   "host": "a\\b",
+   "share": "D"
+  },
+  {
+   "host": "SHIELD",
+   "share": ".."
+  }
+ ],
+ "paths": [
+  {
+   "raw": "x/../NVIDIA_SHIELD/./AniBox Sync",
+   "clean": "x/NVIDIA_SHIELD/AniBox Sync"
+  }
+ ],
+ "longPath": "ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ",
+ "pair": {
+  "secret": "482913",
+  "salt": "5eed5eed",
+  "txt": {
+   "v": "1",
+   "id": "abc123",
+   "kind": "tv",
+   "name": "SHIELD",
+   "ver": "0.35.0",
+   "pv": "2",
+   "host": "SHIELD",
+   "share": "External USB drive-1a2b3c4d",
+   "path": "NVIDIA_SHIELD/Anime",
+   "addr": "192.0.2.10",
+   "salt": "5eed5eed",
+   "proof": "547d5d1e88c1e754"
+  },
+  "canonical": "v2|abc123|tv|SHIELD|SHIELD|External USB drive-1a2b3c4d|NVIDIA_SHIELD/Anime|192.0.2.10||",
+  "proof": "547d5d1e88c1e754",
+  "wrong": "482914",
+  "note": "PBKDF2-HMAC-SHA256(code, salt+id, 100000, 32 bytes) as key; HMAC-SHA256(key, canonical v2 = v2|id|kind|name|host|share|path|addr|ts|pc) first 16 hex digits; only with pv=2, salt [0-9A-Za-z]{4,32}, proof [0-9a-f]{16}",
+  "oldV1": {
+   "v": "1",
+   "id": "abc123",
+   "kind": "tv",
+   "name": "SHIELD",
+   "host": "SHIELD",
+   "share": "External USB drive-1a2b3c4d",
+   "path": "NVIDIA_SHIELD/Anime",
+   "addr": "192.0.2.10",
+   "salt": "5eed5eed",
+   "proof": "ce9f76ba18ec3093"
+  },
+  "badProofs": [
+   {
+    "salt": "5eed5eed",
+    "proof": "547D5D1E88C1E754"
+   },
+   {
+    "salt": "5eed5eed",
+    "proof": "547d5d1e"
+   },
+   {
+    "salt": "5eed5eed",
+    "proof": "çççççççççççççççç"
+   },
+   {
+    "salt": "5e/d5eed",
+    "proof": "547d5d1e88c1e754"
+   },
+   {
+    "salt": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "proof": "547d5d1e88c1e754"
+   },
+   {
+    "salt": "",
+    "proof": "547d5d1e88c1e754"
+   }
+  ],
+  "closedTxt": {
+   "v": "1",
+   "id": "abc123",
+   "kind": "tv",
+   "name": "SHIELD",
+   "ver": "0.35.0",
+   "pv": "2",
+   "host": "SHIELD",
+   "share": "External USB drive-1a2b3c4d",
+   "path": "NVIDIA_SHIELD/Anime",
+   "addr": "192.0.2.10"
+  }
+ },
+ "unicast_answer_hex": "000084000000000100000002075f616e69626f78045f746370056c6f63616c00000c800100000078002510416e69426f78206f6e20534849454c44075f616e69626f78045f746370056c6f63616c0010416e69426f78206f6e20534849454c44075f616e69626f78045f746370056c6f63616c00001080010000007800ae03763d310969643d616263313233076b696e643d74760b6e616d653d534849454c440a7665723d302e33352e300470763d320b686f73743d534849454c442173686172653d45787465726e616c205553422064726976652d316132623363346418706174683d4e56494449415f534849454c442f416e696d650f616464723d3139322e302e322e31300d73616c743d35656564356565641670726f6f663d3534376435643165383863316537353410416e69426f78206f6e20534849454c44075f616e69626f78045f746370056c6f63616c000021800100000078001400000000c1f406534849454c44056c6f63616c00",
+ "unicast_answer_from": "192.0.2.10",
+ "replay": {
+  "txt": {
+   "v": "1",
+   "id": "abc123",
+   "kind": "tv",
+   "name": "SHIELD",
+   "ver": "0.35.0",
+   "pv": "2",
+   "host": "SHIELD",
+   "share": "External USB drive-1a2b3c4d",
+   "path": "NVIDIA_SHIELD/Anime",
+   "salt": "5eed5eed",
+   "proof": "547d5d1e88c1e754"
+  },
+  "from": "192.0.2.66"
+ }
+}
