@@ -1,0 +1,69 @@
+{
+ "codes": [
+  {
+   "id": "abc123",
+   "code": "143157"
+  },
+  {
+   "id": "pc1",
+   "code": "814745"
+  },
+  {
+   "id": "0f3a9c2e7b1d4e56",
+   "code": "759382"
+  },
+  {
+   "id": "SHIELD",
+   "code": "568974"
+  }
+ ],
+ "txt": {
+  "id": "abc123",
+  "kind": "tv",
+  "name": "SHIELD",
+  "ver": "0.33.0",
+  "host": "SHIELD",
+  "share": "External USB drive-1a2b3c4d",
+  "path": "NVIDIA_SHIELD/Anime/AniBox Sync",
+  "addr": "192.0.2.10"
+ },
+ "ids": [
+  {
+   "raw": "ab-12 cd",
+   "clean": "ab12cd"
+  },
+  {
+   "raw": "äb1ü",
+   "clean": "b1"
+  },
+  {
+   "raw": "０１２",
+   "clean": ""
+  }
+ ],
+ "refused": [
+  {
+   "host": "?\\C:",
+   "share": "D"
+  },
+  {
+   "host": "SHIELD",
+   "share": "C:"
+  },
+  {
+   "host": "a\\b",
+   "share": "D"
+  },
+  {
+   "host": "SHIELD",
+   "share": ".."
+  }
+ ],
+ "paths": [
+  {
+   "raw": "x/../NVIDIA_SHIELD/./AniBox Sync",
+   "clean": "x/NVIDIA_SHIELD/AniBox Sync"
+  }
+ ],
+ "longPath": "ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ"
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Final review fixes (Android 0.34.0). -->
+<resources>
+    <string name="pair_code_none_seen">This device sees no other AniBox on the Wi-Fi, so the code can\'t be found. Your router may keep devices apart. Scan the QR code instead, or type the folder by hand.</string>
+    <string name="setup_found_on">Found on the Wi-Fi: %1$s. Sign in only if this is your own device.</string>
+    <string name="party_start_failed">The party page couldn\'t start (%1$s).</string>
+</resources>

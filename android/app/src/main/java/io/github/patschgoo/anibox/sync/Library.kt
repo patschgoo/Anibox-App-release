@@ -1,0 +1,421 @@
+package io.github.patschgoo.anibox.sync
+
+import io.github.patschgoo.anibox.net.Reach
+import org.json.JSONException
+import org.json.JSONObject
+
+/** library.json (format 1), as AniBox on the PC writes it (app/anibox/routes_phonesync.py `_ps_library`). */
+data class Library(
+    val format: Int,
+    val version: String,
+    val generated: Double,
+    val pc: String,
+    val libraries: List<LibrarySection>,
+    val shares: List<ShareInfo>,
+    val prefs: LanguagePrefs?,
+    val shows: List<Show>,
+    /** Who's watching (profiles without a PIN on the PC). Empty from an older PC. */
+    val profiles: List<ProfileInfo> = emptyList(),
+    /** How many profiles the PC left out because they have a PIN (the phone can't ask for one). */
+    val profilesLeftOut: Int = 0,
+    /** Profiles with a PIN (PC 1.40.0 on): this app asks for the PIN before it shows their shows. */
+    val pinProfiles: List<ProfileInfo> = emptyList(),
+    /** How far the PC read each device's decisions journal (bytes): what comes after is shown on top. */
+    val decisionsRead: Map<String, Long> = emptyMap(),
+    /** The public Client IDs of your own MyAnimeList/AniList apps (from the PC), for signing in on this device. */
+    val listClients: Map<String, String> = emptyMap(),
+    /** The PC marks episodes locked by hand (1.41.1 on); before that this device can't know them. */
+    val episodeLocks: Boolean = false,
+    /** Your collections from the PC (1.41.2 on), their shows in order. */
+    val collections: List<CollectionInfo> = emptyList(),
+    /** Your own TV channels from the PC (1.41.3 on), each with the PC's schedule as it was then. */
+    val channels: List<ChannelInfo> = emptyList(),
+    /** Your channel clips for breaks (PC 1.48 on), copied into the sync folder's clips/. */
+    val clips: List<io.github.patschgoo.anibox.extras.ChClip> = emptyList(),
+    /** Chapter starts (seconds) the PC knows for episodes that get a break inside. */
+    val chapters: Map<String, List<Double>> = emptyMap(),
+    /** The PC's Where to watch picks (PC 1.49.1 on), used here until you pick your own. */
+    val watch: WatchPrefs? = null,
+) {
+    /** Every profile this app may offer: without a PIN, then with one. */
+    val allProfiles: List<ProfileInfo> get() = profiles + pinProfiles.filter { p -> profiles.none { it.id == p.id } }
+
+    /** What [profile] may see: a kids profile only its shows, everyone else everything. */
+    fun forProfile(profile: ProfileInfo?): Library = when {
+        profile == null && (profilesLeftOut > 0 || pinProfiles.isNotEmpty()) -> copy(shows = emptyList()) // every profile has a PIN: show nothing
+        profile == null -> this
+        profile.shows == null && profile.hidden.isEmpty() -> this
+        // hidden from a kids profile on the phone (0.30.0) counts at once, before the PC has read it
+        else -> copy(shows = shows.filter { (profile.shows == null || it.id in profile.shows) && it.id !in profile.hidden })
+    }
+
+    /**
+     * Who watches on this device: the saved profile while the PC still offers it; otherwise the most limited one
+     * (a kids profile first), never everything for a profile the PC no longer lists. Null: no profiles at all
+     * (an older PC: everyone is "main"), or every profile has a PIN.
+     */
+    fun pickProfile(saved: String, unlocked: Set<String> = emptySet()): ProfileInfo? {
+        val all = allProfiles
+        if (all.isEmpty()) return null
+        all.firstOrNull { ProgressStore.sameProfile(it.id, saved) && (!it.hasPin || it.id in unlocked) }?.let { return it }
+        return profiles.firstOrNull { it.kids } ?: profiles.firstOrNull()
+    }
+
+    private val showsById: Map<String, Show> by lazy { shows.associateBy { it.id } }
+    private val sharesById: Map<String, ShareInfo> by lazy { shares.associateBy { it.id } }
+    private val episodeIndex: Map<String, Pair<Show, Int>> by lazy {
+        val m = HashMap<String, Pair<Show, Int>>()
+        for (s in shows) s.episodes.forEachIndexed { i, e -> m[e.key] = s to i }
+        m
+    }
+
+    fun show(id: String): Show? = showsById[id]
+    fun share(id: String?): ShareInfo? = id?.let { sharesById[it] }
+    fun episode(key: String): Pair<Show, Int>? = episodeIndex[key]
+
+    /** True when the phone can open the episode: on a share this library lists (not "only on the PC"). */
+    fun playable(e: Episode): Boolean = !e.local && e.path.isNotEmpty() && share(e.share) != null
+
+    fun kindOf(library: String): String = libraries.firstOrNull { it.name == library }?.kind ?: ""
+}
+
+/** A profile from the PC. [shows]: the only shows a kids profile may see (null: no limit). */
+data class ProfileInfo(
+    val id: String, val name: String, val emoji: String = "", val kids: Boolean = false, val shows: Set<String>? = null,
+    /** The PC's salted hash of the PIN ("pbkdf2_sha256$…"), "" = no PIN. */
+    val pin: String = "",
+    /** How it looks (PC 1.56 on; null from an older PC). */
+    val look: ProfileLook? = null,
+    /** Shows hidden from this kids profile (PC 1.56 on). */
+    val hidden: Set<String> = emptySet(),
+) {
+    val hasPin: Boolean get() = pin.isNotEmpty()
+    val label: String get() = listOf(emoji, name).filter { it.isNotEmpty() }.joinToString(" ")
+}
+
+/**
+ * How a profile looks (the PC's 1.55 profile page): its [color] ("#RRGGBB"), the [frame] round its avatar (color,
+ * gold, frost, none), its [banner] (color, aurora, ice, night, ember, sakura, picture), whether the app takes its
+ * colour ([tint]), the pictures (names in the sync folder's posters/, "" = none), the light/dark, text size and
+ * Simple mode it picked on the PC ([theme], [text], [simple]) and since when it watches ([since], unix seconds).
+ */
+data class ProfileLook(
+    val color: String = "", val frame: String = "color", val banner: String = "color", val tint: Boolean = true,
+    val photo: String = "", val bannerPicture: String = "",
+    val theme: String = "dark", val text: String = "normal", val simple: Boolean = false, val since: Double = 0.0,
+)
+
+/** A library as the PC shows it: [kind] is "anime", "series" or "movies". */
+data class LibrarySection(val name: String, val kind: String)
+
+/** A collection made on the PC; [pinned] = shown on Home. */
+/** A channel from the PC and the schedule the PC had for it (null: none yet). */
+data class ChannelInfo(val def: io.github.patschgoo.anibox.extras.ChannelDef, val playout: io.github.patschgoo.anibox.extras.ChState?)
+
+/** [kind] "hand" (picked by hand: the phone may change it) or "smart" (fills itself on the PC). */
+data class CollectionInfo(val id: String, val name: String, val pinned: Boolean, val shows: List<String>, val kind: String = "hand") {
+    val byHand: Boolean get() = kind != "smart"
+}
+
+/**
+ * A share the episodes are on; [address] is the host's home-network IPv4 address as the PC (or the
+ * Shield itself) found it, [tailscale] its Tailscale address (both optional).
+ */
+data class ShareInfo(val id: String, val host: String, val share: String, val address: String = "", val tailscale: String = "")
+
+/** Where to watch as set on the PC: [country] "" = the device's own; [services] TMDB's provider numbers. */
+data class WatchPrefs(val on: Boolean, val country: String, val services: List<Int>, val onlyMine: Boolean, val paid: Boolean)
+
+/** The PC's preferred languages (codes as mpv takes them) and subtitle mode "auto" | "on" | "off". */
+data class LanguagePrefs(val audioLangs: List<String>, val subLangs: List<String>, val subs: String)
+
+data class Show(
+    val id: String,
+    val library: String,
+    val folder: String,
+    val title: String,
+    val originalTitle: String = "",
+    val englishTitle: String = "",
+    val sortTitle: String = "",
+    val malId: String? = null,
+    val anilistId: String? = null,
+    /** MyAnimeList's type as the PC has it ("TV", "MOVIE", "OVA" …) or the own info's kind. */
+    val type: String = "",
+    /** "anime", "series" or "movie". */
+    val kind: String = "",
+    /** For anime: tv, movie, ova, special, ona, music (lower case), else "". */
+    val atype: String = "",
+    val year: Int? = null,
+    val description: String = "",
+    val genres: List<String> = emptyList(),
+    val studio: String = "",
+    val poster: String = "",
+    /** MyAnimeList's length of one episode in seconds, if known. */
+    val episodeLength: Double? = null,
+    /** AniList's wide picture (https), or "". */
+    val banner: String = "",
+    /** Sound and subtitle languages ("ja", "de" …) and the PC's badges ("DUB DE", "SUB DE·EN"). */
+    val audio: List<String> = emptyList(),
+    val subs: List<String> = emptyList(),
+    val badges: List<String> = emptyList(),
+    /** Subtitles some TVs can't show (ASS, PGS, VobSub). */
+    val subWarn: Boolean = false,
+    /** The PC's "Plays on the TV?" check: "plex"/"castapp" -> "ok", "slow", "convert" … (only what was checked). */
+    val tv: Map<String, String> = emptyMap(),
+    /** "open", "semi" or "locked": the app never changes files; a lock picked here goes to the PC as a decision. */
+    val lock: String = "open",
+    /** The match is by hand or sure (the folder name is the entry's title). */
+    val certain: Boolean = false,
+    val manual: Boolean = false,
+    /** Changes to this show need a separate yes (Ask first). */
+    val ask: Boolean = false,
+    /** The PC's Review pile: needs, new, nomatch, later, approved, locked ("" = not told). */
+    val review: String = "",
+    /** "home": this device found the show itself (no PC has it yet). */
+    val by: String = "",
+    /** The PC's TMDB entry for Where to watch, "tv:1234" or "movie:99" ("" = not known there). */
+    val tmdb: String = "",
+    /** The show's own title language ("original", "english", "german"; "" = its library's). */
+    val titlePick: String = "",
+    /** Its title in each language (PC 1.56 on; "" where there is none), the library's language, and whether
+     * your own typed title wins over every pick. */
+    val titles: Map<String, String> = emptyMap(),
+    val libraryLang: String = "original",
+    val ownTitle: Boolean = false,
+    val episodes: List<Episode> = emptyList(),
+)
+
+/** An opening ("opening") or ending ("ending") from the PC, in seconds. */
+data class SkipMark(val kind: String, val start: Double, val end: Double)
+
+data class Episode(
+    /** `<library>\<show folder>\<file>` (backslashes), the same key as on the PC. */
+    val key: String,
+    val file: String,
+    val season: Int? = null,
+    val number: Double? = null,
+    val label: String = "",
+    val title: String = "",
+    /** Seconds, as AniBox measured it (null when unknown). */
+    val duration: Double? = null,
+    /** Id from [Library.shares] and the path inside that share (forward slashes). */
+    val share: String? = null,
+    val path: String = "",
+    /** Only on the PC (a local drive there): the phone can't play it. */
+    val local: Boolean = false,
+    val plot: String = "",
+    /** An episode picture (https), or "". */
+    val image: String = "",
+    /** Openings/endings the PC found by sound. */
+    val skip: List<SkipMark> = emptyList(),
+    /** Locked by hand on the PC: no info file is written for it. */
+    val locked: Boolean = false,
+) {
+    val fileName: String get() = file.substringAfterLast('/')
+}
+
+sealed class LibraryResult {
+    data class Ok(val library: Library) : LibraryResult()
+
+    /** library.json is newer than this app understands. */
+    data class TooNew(val format: Int) : LibraryResult()
+    data class Broken(val reason: String) : LibraryResult()
+}
+
+object LibraryParser {
+    const val FORMAT = 1
+    private val posterName = Regex("^[A-Za-z0-9._-]{1,120}$")
+
+    fun parse(text: String): LibraryResult {
+        val root = try {
+            JSONObject(text.removePrefix("\uFEFF"))
+        } catch (e: JSONException) {
+            return LibraryResult.Broken("library.json can't be read (${e.message?.take(80)}).")
+        }
+        val format = root.int("format") ?: return LibraryResult.Broken("library.json has no format number.")
+        if (format > FORMAT) return LibraryResult.TooNew(format)
+        if (format < 1) return LibraryResult.Broken("library.json has an unknown format ($format).")
+        val shares = root.arr("shares").objects().mapNotNull { s ->
+            val id = s.str("id")
+            if (id.isEmpty()) {
+                null
+            } else {
+                val given = listOf(s.str("address"), s.str("tailscale")).filter { QrCode.isIpv4(it) }
+                ShareInfo(
+                    id, s.str("host"), s.str("share"),
+                    given.firstOrNull { !Reach.isTailscale(it) } ?: "", given.firstOrNull { Reach.isTailscale(it) } ?: "",
+                )
+            }
+        }
+        val prefs = root.obj("prefs")?.let { p ->
+            LanguagePrefs(
+                audioLangs = p.arr("audioLangs").strings().map { it.trim().lowercase() }.filter { it.isNotEmpty() },
+                subLangs = p.arr("subLangs").strings().map { it.trim().lowercase() }.filter { it.isNotEmpty() },
+                subs = p.str("subs").takeIf { it in setOf("auto", "on", "off") } ?: "auto",
+            )
+        }
+        val shows = root.arr("shows").objects().mapNotNull { parseShow(it) }
+        return LibraryResult.Ok(
+            Library(
+                format = format,
+                version = root.str("version"),
+                generated = root.num("generated") ?: 0.0,
+                pc = root.str("pc"),
+                libraries = root.arr("libraries").objects().mapNotNull { l ->
+                    l.str("name").takeIf { it.isNotEmpty() }?.let { LibrarySection(it, l.str("kind")) }
+                },
+                shares = shares,
+                prefs = prefs,
+                shows = shows,
+                profilesLeftOut = (root.num("profilesLeftOut") ?: 0.0).toInt().coerceAtLeast(0),
+                profiles = profiles(root.arr("profiles"), pin = false),
+                pinProfiles = profiles(root.arr("pinProfiles"), pin = true),
+                decisionsRead = root.obj("decisionsRead")?.let { r ->
+                    r.keys().asSequence().associateWith { r.optLong(it, 0L) }
+                } ?: emptyMap(),
+                listClients = root.obj("lists")?.let { r ->
+                    listOf("malClientId", "anilistClientId").associateWith { r.optString(it).trim().take(200) }.filterValues { it.isNotEmpty() }
+                } ?: emptyMap(),
+                episodeLocks = root.bool("episodeLocks"),
+                collections = root.arr("collections").objects().mapNotNull { c ->
+                    val id = c.str("id")
+                    if (id.isEmpty()) null else CollectionInfo(id, c.str("name").ifEmpty { id }.take(120), c.bool("pinned"), c.arr("shows").strings(),
+                        c.str("kind").takeIf { it == "smart" } ?: "hand")
+                },
+                channels = root.arr("channels").objects().mapNotNull { c ->
+                    io.github.patschgoo.anibox.extras.Channels.parse(c)?.let { d ->
+                        ChannelInfo(d, c.obj("playout")?.let { p -> try { io.github.patschgoo.anibox.extras.Channels.stateFromJson(p) } catch (_: Exception) { null } })
+                    }
+                }.distinctBy { it.def.id }.sortedBy { it.def.number },
+                clips = root.arr("clips").objects().mapNotNull { c ->
+                    val id = c.str("id")
+                    val file = c.str("file")
+                    if (!Regex("[0-9a-f]{12}").matches(id) || !Regex("[0-9a-f]{12}-[0-9a-f]{8}\\.[a-z0-9]{1,5}").matches(file)) null
+                    else io.github.patschgoo.anibox.extras.ChClip(id, c.str("kind"), c.optDouble("seconds", 0.0).takeIf { it.isFinite() } ?: 0.0, file, c.bool("picture"))
+                },
+                watch = root.obj("watch")?.let { w ->
+                    WatchPrefs(
+                        w.bool("on"), w.str("country").uppercase().takeIf { Regex("[A-Z]{2}").matches(it) } ?: "",
+                        w.arr("services")?.let { a -> (0 until a.length()).mapNotNull { i -> a.optInt(i, -1).takeIf { it > 0 } } }.orEmpty().take(300),
+                        if (w.has("onlyMine")) w.bool("onlyMine") else true, w.bool("paid"),
+                    )
+                },
+                chapters = root.obj("chapters")?.let { o ->
+                    o.keys().asSequence().take(50_000).mapNotNull { k ->
+                        o.optJSONArray(k)?.let { a -> k to (0 until a.length()).map { a.optDouble(it) }.filter { it.isFinite() } }
+                    }.toMap()
+                } ?: emptyMap(),
+            ),
+        )
+    }
+
+    private fun profiles(a: org.json.JSONArray?, pin: Boolean): List<ProfileInfo> = a.objects().mapNotNull { p ->
+        val id = p.str("id").take(60)
+        val hash = p.str("pin").takeIf { Pin.looksRight(it) } ?: ""
+        if (id.isEmpty() || (pin && hash.isEmpty())) null else ProfileInfo(
+            id, p.str("name").ifEmpty { id }, p.str("emoji"), p.bool("kids"),
+            if (p.bool("kids")) p.arr("shows").strings().toSet() else null,
+            if (pin) hash else "",
+            p.obj("look")?.let { look(it) },
+            if (p.bool("kids")) p.arr("hidden").strings().toSet() else emptySet(),
+        )
+    }
+
+    private val colorRe = Regex("#[0-9A-Fa-f]{6}")
+
+    private fun look(o: JSONObject): ProfileLook {
+        val ui = o.obj("ui")
+        val pic = { k: String -> o.str(k).takeIf { posterName.matches(it) && !it.startsWith(".") } ?: "" }
+        return ProfileLook(
+            color = o.str("color").takeIf { colorRe.matches(it) } ?: "",
+            frame = o.str("frame").takeIf { it in setOf("color", "gold", "frost", "none") } ?: "color",
+            banner = o.str("banner").takeIf { it in setOf("color", "aurora", "ice", "night", "ember", "sakura", "picture") } ?: "color",
+            tint = if (o.has("tint")) o.bool("tint") else true,
+            photo = pic("photo"),
+            bannerPicture = pic("bannerPicture"),
+            theme = ui?.str("theme")?.takeIf { it in setOf("dark", "light", "system") } ?: "dark",
+            text = ui?.str("text")?.takeIf { it in setOf("normal", "large", "larger") } ?: "normal",
+            simple = ui?.bool("simple") ?: false,
+            since = o.num("since")?.takeIf { it > 0 } ?: 0.0,
+        )
+    }
+
+    private fun parseShow(o: JSONObject): Show? {
+        val id = o.str("id")
+        if (id.isEmpty()) return null
+        val folder = o.str("folder").ifEmpty { id.substringAfterLast('\\') }
+        val episodes = o.arr("episodes").objects().mapNotNull { parseEpisode(it) }
+        val year = o.num("year")?.toInt()?.takeIf { it in 1800..3000 }
+        return Show(
+            id = id,
+            library = o.str("library").ifEmpty { id.substringBefore('\\') },
+            folder = folder,
+            title = o.str("title").ifEmpty { folder },
+            originalTitle = o.str("originalTitle"),
+            englishTitle = o.str("englishTitle"),
+            sortTitle = o.str("sortTitle"),
+            malId = o.strOrNull("mal_id"),
+            anilistId = o.strOrNull("anilist_id"),
+            type = o.str("type"),
+            kind = o.str("kind"),
+            atype = o.str("atype").lowercase(),
+            year = year,
+            description = o.str("description"),
+            genres = o.arr("genres").strings(),
+            studio = o.str("studio"),
+            poster = o.str("poster").takeIf { posterName.matches(it) && !it.startsWith(".") } ?: "",
+            episodeLength = o.num("episodeLength")?.takeIf { it > 0 },
+            banner = o.str("banner").takeIf { it.startsWith("https://") } ?: "",
+            audio = o.arr("audio").strings(),
+            subs = o.arr("subs").strings(),
+            badges = o.arr("badges").strings(),
+            subWarn = o.bool("subWarn"),
+            tv = o.obj("tv")?.let { t -> t.keys().asSequence().associateWith { t.optString(it) }.filterValues { it.isNotEmpty() } } ?: emptyMap(),
+            lock = o.str("lock").takeIf { it in setOf("open", "semi", "locked") } ?: "open",
+            certain = o.bool("certain"),
+            manual = o.bool("manual"),
+            ask = o.bool("ask"),
+            review = o.str("review").takeIf { it in setOf("needs", "new", "nomatch", "later", "approved", "locked") } ?: "",
+            by = o.str("by"),
+            tmdb = o.str("tmdb").takeIf { Regex("(tv|movie):\\d{1,10}").matches(it) } ?: "",
+            titlePick = o.str("titlePick").takeIf { it in setOf("original", "english", "german") } ?: "",
+            titles = o.obj("titles")?.let { t -> listOf("original", "english", "german").associateWith { t.optString(it).trim().take(300) } }
+                ?.filterValues { it.isNotEmpty() } ?: emptyMap(),
+            libraryLang = o.str("libraryLang").takeIf { it in setOf("original", "english", "german") } ?: "original",
+            ownTitle = o.bool("ownTitle"),
+            episodes = episodes,
+        )
+    }
+
+    private fun parseEpisode(o: JSONObject): Episode? {
+        val key = o.str("key")
+        if (key.isEmpty()) return null
+        val local = o.bool("local")
+        // "..": only a changed sync folder has it, and it could reach outside the share or drive (review R18)
+        if (o.str("path").split('/', '\\').any { it == ".." }) return null
+        return Episode(
+            key = key,
+            file = o.str("file").ifEmpty { key.substringAfterLast('\\') },
+            season = o.num("season")?.toInt(),
+            number = o.num("number"),
+            label = o.str("label").ifEmpty { o.str("file").substringAfterLast('/') },
+            title = o.str("title"),
+            duration = o.num("duration")?.takeIf { it > 0 },
+            share = if (local) null else o.strOrNull("share"),
+            path = if (local) "" else SyncTarget.filePath(o.str("path")),
+            local = local,
+            plot = o.str("plot"),
+            image = o.str("image").takeIf { it.startsWith("https://") } ?: "",
+            skip = o.arr("skip")?.let { a ->
+                (0 until a.length()).mapNotNull { i ->
+                    val m = a.optJSONArray(i) ?: return@mapNotNull null
+                    val start = m.optDouble(1, Double.NaN)
+                    val end = m.optDouble(2, Double.NaN)
+                    if (m.length() < 3 || start.isNaN() || end.isNaN() || end <= start) null
+                    else SkipMark(m.optString(0), start, end)
+                }
+            } ?: emptyList(),
+            locked = o.bool("locked"),
+        )
+    }
+}
