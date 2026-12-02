@@ -1,0 +1,207 @@
+package io.github.patschgoo.anibox.net.link
+
+import java.net.Inet4Address
+import java.net.InetAddress
+import java.net.InetSocketAddress
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+
+/** bencode, as the BitTorrent network writes it (the PC's linkdht.py). Strings are bytes. */
+object Bencode {
+    fun encode(v: Any?): ByteArray = java.io.ByteArrayOutputStream().also { enc(v, it) }.toByteArray()
+
+    private fun enc(v: Any?, o: java.io.ByteArrayOutputStream) {
+        when (v) {
+            is Boolean -> enc(if (v) 1L else 0L, o)
+            is Int -> enc(v.toLong(), o)
+            is Long -> o.write("i${v}e".toByteArray(Charsets.US_ASCII))
+            is String -> enc(v.toByteArray(Charsets.UTF_8), o)
+            is ByteArray -> { o.write("${v.size}:".toByteArray(Charsets.US_ASCII)); o.write(v) }
+            is List<*> -> { o.write('l'.code); v.forEach { enc(it, o) }; o.write('e'.code) }
+            is Map<*, *> -> {
+                o.write('d'.code)
+                val keys = v.keys.map { k -> (if (k is String) k.toByteArray(Charsets.UTF_8) else k as ByteArray) to v[k] }
+                for ((k, x) in keys.sortedWith { a, b -> compareBytes(a.first, b.first) }) { enc(k, o); enc(x, o) }
+                o.write('e'.code)
+            }
+            else -> throw IllegalArgumentException("can't bencode $v")
+        }
+    }
+
+    private fun compareBytes(a: ByteArray, b: ByteArray): Int {
+        for (i in 0 until minOf(a.size, b.size)) {
+            val d = (a[i].toInt() and 0xFF) - (b[i].toInt() and 0xFF)
+            if (d != 0) return d
+        }
+        return a.size - b.size
+    }
+
+    /** Maps come back with String keys (Latin-1, so any byte survives); strings as ByteArray. */
+    fun decode(d: ByteArray): Any {
+        val (v, end) = dec(d, 0, 0)
+        if (end != d.size) throw IllegalArgumentException("trailing bytes")
+        return v
+    }
+
+    private fun dec(d: ByteArray, i0: Int, depth: Int): Pair<Any, Int> {
+        if (depth > 16 || i0 >= d.size) throw IllegalArgumentException("bad bencode")
+        var i = i0
+        return when (d[i].toInt().toChar()) {
+            'i' -> {
+                val j = (i until d.size).firstOrNull { d[it] == 'e'.code.toByte() } ?: throw IllegalArgumentException("bad int")
+                String(d, i + 1, j - i - 1, Charsets.US_ASCII).toLong() to j + 1
+            }
+            'l' -> {
+                val out = ArrayList<Any>()
+                i++
+                while (i < d.size && d[i] != 'e'.code.toByte()) { val (v, n) = dec(d, i, depth + 1); out += v; i = n }
+                if (i >= d.size) throw IllegalArgumentException("bad list")
+                out to i + 1
+            }
+            'd' -> {
+                val out = LinkedHashMap<String, Any>()
+                i++
+                while (i < d.size && d[i] != 'e'.code.toByte()) {
+                    val (k, n) = dec(d, i, depth + 1)
+                    if (k !is ByteArray) throw IllegalArgumentException("bad key")
+                    val (v, n2) = dec(d, n, depth + 1)
+                    out[String(k, Charsets.ISO_8859_1)] = v
+                    i = n2
+                }
+                if (i >= d.size) throw IllegalArgumentException("bad dict")
+                out to i + 1
+            }
+            in '0'..'9' -> {
+                val j = (i until d.size).firstOrNull { d[it] == ':'.code.toByte() } ?: throw IllegalArgumentException("bad string")
+                val n = String(d, i, j - i, Charsets.US_ASCII).toInt()
+                if (n < 0 || j + 1 + n > d.size) throw IllegalArgumentException("bad length")
+                d.copyOfRange(j + 1, j + 1 + n) to j + 1 + n
+            }
+            else -> throw IllegalArgumentException("bad bencode")
+        }
+    }
+}
+
+/**
+ * The free public meeting point: BitTorrent's public address book (mainline DHT, BEP 5), asked through the link's own
+ * UDP socket ([send]); a read-only node (BEP 43) that answers nothing. The same rules as the PC's linkdht.py.
+ */
+class LinkDht(
+    @Volatile var send: (ByteArray, InetSocketAddress) -> Unit,
+    private val bootstrap: List<Pair<String, Int>> = BOOTSTRAP,
+    private val resolve: (String) -> List<String> = ::resolve4,
+) {
+    val nodeId: ByteArray = LinkCrypto.random(20)
+    private class Slot(val addr: InetSocketAddress) { val done = CountDownLatch(1); @Volatile var answer: Map<String, Any>? = null }
+    private val waiting = ConcurrentHashMap<String, Slot>()
+    private var tid = (Math.random() * 65535).toInt()
+    private val good = LinkedHashMap<InetSocketAddress, ByteArray>()
+    @Volatile var seenAs: InetSocketAddress? = null
+    @Volatile var lastOk = 0L
+    @Volatile var lastError = ""
+
+    fun onPacket(data: ByteArray, from: InetSocketAddress) {
+        val msg = try { Bencode.decode(data) } catch (_: Exception) { return } as? Map<*, *> ?: return
+        if ((msg["y"] as? ByteArray)?.contentEquals("r".toByteArray()) != true) return
+        val t = msg["t"] as? ByteArray ?: return
+        val slot = waiting.remove(String(t, Charsets.ISO_8859_1)) ?: return
+        if (slot.addr.address != from.address) return
+        @Suppress("UNCHECKED_CAST")
+        val r = msg["r"] as? Map<String, Any> ?: return
+        (msg["ip"] as? ByteArray)?.takeIf { it.size == 6 }?.let { seenAs = compact(it) }
+        slot.answer = r
+        slot.done.countDown()
+    }
+
+    private fun query(addr: InetSocketAddress, q: String, args: Map<String, Any>): Slot {
+        val t: ByteArray
+        synchronized(this) {
+            tid = (tid + 1) and 0xFFFF
+            t = byteArrayOf((tid shr 8).toByte(), tid.toByte())
+        }
+        val slot = Slot(addr)
+        waiting[String(t, Charsets.ISO_8859_1)] = slot
+        val a = HashMap(args)
+        a["id"] = nodeId
+        try {
+            send(Bencode.encode(mapOf("t" to t, "y" to "q", "q" to q, "a" to a, "ro" to 1L)), addr)
+        } catch (e: Exception) {
+            lastError = e.message ?: e.toString()
+        }
+        return slot
+    }
+
+    private fun distance(a: ByteArray, b: ByteArray): java.math.BigInteger =
+        java.math.BigInteger(1, ByteArray(20) { (a[it].toInt() xor b[it].toInt()).toByte() })
+
+    /** Who wrote under [infohash]; with [announcePort] also writes this device there. Blocking, up to ~20 s. */
+    fun lookup(infohash: ByteArray, announcePort: Int = 0): List<InetSocketAddress> {
+        val began = System.currentTimeMillis()
+        val cands = LinkedHashMap<InetSocketAddress, ByteArray?>()
+        synchronized(good) { good.entries.toList().takeLast(40) }.forEach { cands[it.key] = it.value }
+        for ((host, port) in bootstrap) for (ip in resolve(host)) cands.putIfAbsent(InetSocketAddress(ip, port), null)
+        val asked = HashSet<InetSocketAddress>()
+        val tokens = LinkedHashMap<InetSocketAddress, ByteArray>()
+        val peers = LinkedHashSet<InetSocketAddress>()
+        val far = java.math.BigInteger.ONE.shiftLeft(170)
+        var queries = 0
+        while (queries < MAX_QUERIES && System.currentTimeMillis() - began < LOOKUP_MS) {
+            val order = cands.entries.sortedBy { e -> e.value?.let { distance(it, infohash) } ?: far }.map { it.key }
+            val todo = order.take(K * 2).filter { it !in asked }.take(ALPHA)
+            if (todo.isEmpty() || (order.take(K).count { it in tokens } >= K && order.take(K).all { it in asked })) break
+            val slots = todo.map { asked += it; queries++; query(it, "get_peers", mapOf("info_hash" to infohash)) }
+            val end = System.currentTimeMillis() + 1500
+            for (s in slots) s.done.await((end - System.currentTimeMillis()).coerceAtLeast(0), TimeUnit.MILLISECONDS)
+            for (s in slots) {
+                waiting.values.remove(s)
+                val r = s.answer
+                if (r == null) { cands.remove(s.addr); continue }
+                (r["id"] as? ByteArray)?.takeIf { it.size == 20 }?.let { nid ->
+                    cands[s.addr] = nid
+                    synchronized(good) {
+                        good[s.addr] = nid
+                        while (good.size > 200) good.remove(good.keys.first())
+                    }
+                }
+                (r["token"] as? ByteArray)?.let { tokens[s.addr] = it }
+                (r["values"] as? List<*>)?.forEach { v -> (v as? ByteArray)?.takeIf { it.size == 6 }?.let { peers += compact(it) } }
+                (r["nodes"] as? ByteArray)?.let { blob ->
+                    var i = 0
+                    while (i + 26 <= blob.size) {
+                        val nid = blob.copyOfRange(i, i + 20)
+                        val a = compact(blob.copyOfRange(i + 20, i + 26))
+                        val ip = a.address.hostAddress.orEmpty()
+                        if (a.port in 1..65535 && !ip.startsWith("0.") && !ip.startsWith("127.") && a !in asked) cands.putIfAbsent(a, nid)
+                        i += 26
+                    }
+                }
+            }
+        }
+        if (tokens.isNotEmpty()) { lastOk = System.currentTimeMillis(); lastError = "" }
+        else if (lastError.isEmpty()) lastError = "no answer from the public address book"
+        if (announcePort > 0) {
+            for (a in tokens.keys.sortedBy { k -> cands[k]?.let { distance(it, infohash) } ?: far }.take(K)) {
+                query(a, "announce_peer", mapOf("info_hash" to infohash, "port" to announcePort.toLong(), "implied_port" to 1L, "token" to tokens.getValue(a)))
+            }
+        }
+        return peers.toList()
+    }
+
+    companion object {
+        val BOOTSTRAP = listOf("router.bittorrent.com" to 6881, "dht.transmissionbt.com" to 6881, "router.utorrent.com" to 6881, "dht.libtorrent.org" to 25401)
+        const val K = 8
+        const val ALPHA = 6
+        const val MAX_QUERIES = 90
+        const val LOOKUP_MS = 20_000L
+
+        fun compact(b: ByteArray): InetSocketAddress =
+            InetSocketAddress(InetAddress.getByAddress(b.copyOf(4)), ((b[4].toInt() and 0xFF) shl 8) or (b[5].toInt() and 0xFF))
+
+        fun resolve4(host: String): List<String> = try {
+            InetAddress.getAllByName(host).filterIsInstance<Inet4Address>().mapNotNull { it.hostAddress }.distinct()
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+}

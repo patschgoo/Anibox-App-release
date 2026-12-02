@@ -1,0 +1,335 @@
+package io.github.patschgoo.anibox.data
+
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.os.Build
+import android.provider.Settings
+import io.github.patschgoo.anibox.BuildConfig
+import io.github.patschgoo.anibox.R
+import io.github.patschgoo.anibox.debug.DebugLog
+import io.github.patschgoo.anibox.home.Builder
+import io.github.patschgoo.anibox.home.HomeEngine
+import io.github.patschgoo.anibox.home.LibraryPick
+import io.github.patschgoo.anibox.net.LocalDrives
+import io.github.patschgoo.anibox.net.Reach
+import io.github.patschgoo.anibox.sync.SyncTarget
+import io.github.patschgoo.anibox.ui.Txt
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.io.File
+import java.io.IOException
+import java.net.Inet4Address
+
+/** What "This Shield keeps the library" is doing (for Settings). */
+data class HomeState(
+    val running: Boolean = false,
+    val phase: String = "",
+    val done: Int = 0,
+    val total: Int = 0,
+    val error: String? = null,
+)
+
+/** A folder on this device's drives that can be a library. */
+data class HomeCandidate(val path: String, val name: String, val drive: String)
+
+/**
+ * The Shield as home base (step 1): on a device with its own drives, AniBox reads them itself, recognises the shows
+ * and writes library.json into the AniBox Sync folder (see [HomeEngine]). Runs when asked, and by itself once a day
+ * while the app is open. The PC, when it runs, still writes its own library.json; the next run here builds on it.
+ */
+class HomeBase(
+    private val context: Context,
+    private val settings: AppSettings,
+    private val sync: SyncRepository,
+    private val scope: CoroutineScope,
+) {
+    private val engine = HomeEngine(File(context.filesDir, "home"))
+    private val mutex = Mutex()
+    private val _state = MutableStateFlow(HomeState())
+    val state: StateFlow<HomeState> = _state.asStateFlow()
+
+    @Volatile private var titleCache: Pair<Map<String, io.github.patschgoo.anibox.home.TitleEntry>, io.github.patschgoo.anibox.home.Matcher>? = null
+
+    /** Called after a run that found new episodes, with the shows that got them (for "Show Plex the new episodes"). */
+    @Volatile var onNewEpisodes: ((List<io.github.patschgoo.anibox.sync.Show>, io.github.patschgoo.anibox.sync.Library) -> Unit)? = null
+
+    init {
+        // 0.36.0: when the chosen Sync folder is elsewhere, this device keeps a backup copy on its own first drive
+        sync.localBackup = { backupPlace() }
+    }
+
+    /**
+     * Where this device's backup copy of the Sync folder goes ("AniBox Sync" in the folder holding the libraries
+     * on the first readable drive, or a Sync folder already there), with how other devices reach it. Null when
+     * there are no drives here or the chosen Sync folder is on them.
+     */
+    fun backupPlace(): Pair<File, io.github.patschgoo.anibox.sync.SyncCopy>? {
+        val t = settings.target ?: return null
+        if (LocalDrives.root(t.share) != null) return null
+        val volume = LocalDrives.volumes().firstOrNull { it.canRead() && it.canWrite() } ?: return null
+        val existing = LocalDrives.syncFolders().firstOrNull { it.first.canonicalPath == volume.canonicalPath }
+        val dir = existing?.let { File(it.first, it.second) } ?: File(engine.base(volume), SyncTarget.SYNC_DIR)
+        val rel = dir.relativeTo(volume).invariantSeparatorsPath
+        val address = ownAddress()
+        val place = io.github.patschgoo.anibox.sync.SyncCopy(
+            id = "", kind = "share", host = deviceName(), share = shareName(volume), path = rel,
+            address = if (io.github.patschgoo.anibox.sync.QrCode.isIpv4(address)) address else "",
+        )
+        return dir to place
+    }
+
+    /** The anime lists are on this device (a library run fetched them). */
+    fun hasTitles(): Boolean = titleCache != null || engine.titlesFile.isFile
+
+    /** The anime lists and their matcher, for Review and Match by hand; [download] fetches them (about 60 MB) when missing. */
+    suspend fun titleList(download: Boolean): Pair<Map<String, io.github.patschgoo.anibox.home.TitleEntry>, io.github.patschgoo.anibox.home.Matcher>? =
+        withContext(Dispatchers.IO) {
+            titleCache ?: run {
+                if (!engine.titlesFile.isFile && !download) return@withContext null
+                val t = engine.titles(false) { }
+                (t to io.github.patschgoo.anibox.home.Matcher(t)).also { titleCache = it }
+            }
+        }
+
+    /** True on a device with drives plugged in (the Shield): only then is there anything to keep. */
+    fun available(): Boolean = LocalDrives.volumes().isNotEmpty()
+
+    /** The sync folder, when it's on one of this device's drives. */
+    fun syncFolder(t: SyncTarget? = settings.target): File? {
+        val target = t ?: return null
+        val root = LocalDrives.root(target.share) ?: return null
+        return File(root, target.path)
+    }
+
+    /** The name the network knows this device by (Settings → Device name), as the share's host. */
+    fun deviceName(): String =
+        (try { Settings.Global.getString(context.contentResolver, "device_name") } catch (_: Exception) { null })
+            ?.trim()?.ifEmpty { null } ?: Build.MODEL ?: "SHIELD"
+
+    /**
+     * This device's own home-network IPv4 address, or "". With Tailscale on, the active network is
+     * Tailscale's, so the networks are looked through for the one that isn't a VPN.
+     */
+    @Suppress("DEPRECATION") // allNetworks: the plain list is all that's needed here
+    fun ownAddress(): String = try {
+        val cm = context.getSystemService(ConnectivityManager::class.java)
+        val nets = listOfNotNull(cm?.activeNetwork) + (cm?.allNetworks?.toList().orEmpty())
+        nets.asSequence()
+            .filter { cm?.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) != true }
+            .flatMap { cm?.getLinkProperties(it)?.linkAddresses.orEmpty().asSequence() }
+            .mapNotNull { it.address as? Inet4Address }
+            .firstOrNull { !it.isLoopbackAddress && !Reach.isTailscale(it.hostAddress.orEmpty()) }?.hostAddress.orEmpty()
+    } catch (_: Exception) {
+        ""
+    }
+
+    /** This device's Tailscale address (100.64/10) while the Tailscale app is on here, or "". */
+    fun ownTailscale(): String = try {
+        java.net.NetworkInterface.getNetworkInterfaces()?.toList().orEmpty().asSequence()
+            .filter { runCatching { it.isUp }.getOrDefault(false) }
+            .flatMap { it.inetAddresses.toList().asSequence() }
+            .mapNotNull { (it as? Inet4Address)?.hostAddress }
+            .firstOrNull { Reach.isTailscale(it) }.orEmpty()
+    } catch (_: Exception) {
+        ""
+    }
+
+    /** The share name this device gives a drive on the network ("External USB drive-1a2b3c4d"). */
+    fun shareName(volume: File): String = "External USB drive-" + (LocalDrives.idOf(volume) ?: volume.name)
+
+    /** library.json's share entry for each readable drive: the PC's own entry when it has one, else one made here. */
+    private fun drives(previous: JSONObject?): List<HomeEngine.Drive> {
+        val known = previous?.optJSONArray("shares")
+        val host = deviceName()
+        val address = ownAddress()
+        val tailscale = ownTailscale()
+        return LocalDrives.volumes().filter { it.canRead() }.map { v ->
+            var share: JSONObject? = null
+            if (known != null) for (i in 0 until known.length()) {
+                val s = known.optJSONObject(i) ?: continue
+                if (LocalDrives.root(s.optString("share"))?.canonicalPath == v.canonicalPath) { share = JSONObject(s.toString()); break }
+            }
+            val s = share ?: shareName(v).let { name ->
+                JSONObject().put("id", Builder.shareId(host, name)).put("host", host).put("share", name)
+            }
+            if (address.isNotEmpty() && io.github.patschgoo.anibox.sync.QrCode.isIpv4(address)) s.put("address", address)
+            if (tailscale.isNotEmpty()) s.put("tailscale", tailscale)
+            HomeEngine.Drive(v, s)
+        }
+    }
+
+    /** Folders that can be libraries, on every drive plugged in here. */
+    suspend fun candidates(): List<HomeCandidate> = withContext(Dispatchers.IO) {
+        val volumes = LocalDrives.volumes().filter { it.canRead() }
+        engine.candidates(volumes).mapNotNull { f ->
+            val v = volumes.firstOrNull { inside(f, it) } ?: return@mapNotNull null
+            HomeCandidate(f.path, f.name, v.name)
+        }
+    }
+
+    /** Ticks the libraries the PC already shows (or every folder, without a PC), the first time. */
+    suspend fun suggestPicks(): List<LibraryPick> {
+        val have = settings.homePicks
+        if (have.isNotEmpty()) return have
+        val pcLibs = sync.library.value?.libraries?.associate { it.name to it.shows }.orEmpty()
+        val all = candidates()
+        val picked = if (pcLibs.isNotEmpty()) all.filter { it.name in pcLibs } else all
+        return picked.map { LibraryPick(it.path, it.name, shows = pcLibs[it.name] ?: "folders") }
+    }
+
+    /** Turns it on (and picks libraries, the first time); the first run starts at once. */
+    fun enable(on: Boolean) {
+        settings.homeBase = on
+        if (on) scope.launch {
+            if (settings.homePicks.isEmpty()) settings.homePicks = suggestPicks()
+            run(force = false)
+        }
+    }
+
+    /** Once a day by itself while the app is open (and the drives answer). */
+    fun runIfDue() {
+        if (!settings.homeBase || _state.value.running) return
+        if (System.currentTimeMillis() - settings.homeLastRun < DAY_MS) return
+        scope.launch { run(force = false) }
+    }
+
+    fun runNow(forceLists: Boolean = false) {
+        if (_state.value.running) return
+        scope.launch { run(forceLists) }
+    }
+
+    /**
+     * "Start without a PC": makes `<drive>/<folder holding the libraries>/AniBox Sync` on the first drive, uses it as
+     * this device's sync folder and turns this on. Returns an error message, or null.
+     */
+    suspend fun startWithoutPc(at: File? = null): String? = withContext(Dispatchers.IO) {
+        try {
+            makeHere(at)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            // 0.36.2: the user's Shield and phone closed here; now the reason shows and goes to the debug log
+            DebugLog.e("home", "Start without a PC failed: ${e.stackTraceToString().take(4000)}")
+            Txt.sOr(R.string.setup_failed, "That didn't work (%1\$s). Send debug info below so it can be fixed.", e.message ?: e.javaClass.simpleName)
+        }
+    }
+
+    private suspend fun makeHere(at: File?): String? {
+        // [at]: the folder picked in "Pick the folder" (the AniBox Sync folder goes inside it).
+        val volume = (if (at != null) LocalDrives.volumes().firstOrNull { inside(at, it) } else LocalDrives.volumes().firstOrNull { it.canRead() })
+            ?: return Txt.sOr(R.string.home_err_no_drive, "No drive on this device can be read. Allow AniBox to read the drives first.")
+        val base = at ?: engine.base(volume)
+        val dir = if (base.name.equals(SyncTarget.SYNC_DIR, ignoreCase = true)) base else File(base, SyncTarget.SYNC_DIR)
+        if (!dir.isDirectory && !dir.mkdirs()) {
+            return Txt.sOr(R.string.home_err_cant_write, "AniBox couldn't make a folder on this drive. Allow AniBox all files access in Android's settings, then try again.")
+        }
+        val rel = dir.relativeTo(volume).invariantSeparatorsPath
+        val target = SyncTarget(deviceName(), shareName(volume), rel, deviceName(), ownAddress(), ownTailscale())
+        sync.connectLocal(target)
+        settings.homeBase = true
+        if (settings.homePicks.isEmpty()) settings.homePicks = suggestPicks()
+        DebugLog.i("home", "Started without a PC: sync folder made on this device's drive")
+        scope.launch { run(force = false) }
+        return null
+    }
+
+    /** [f] is on drive [volume] (by path first: canonical paths can differ on Android's storage mounts). */
+    private fun inside(f: File, volume: File): Boolean =
+        f.absolutePath.startsWith(volume.absolutePath + "/") || f.absolutePath == volume.absolutePath ||
+            runCatching { f.canonicalPath.startsWith(volume.canonicalPath + "/") }.getOrDefault(false)
+
+    private suspend fun run(force: Boolean) = mutex.withLock {
+        val dir = syncFolder()
+        if (dir == null) {
+            _state.value = HomeState(error = Txt.sOr(R.string.home_err_no_sync, "The sync folder isn't on this device's drives, so this device can't keep the library."))
+            return@withLock
+        }
+        val picks = settings.homePicks
+        if (picks.isEmpty()) {
+            _state.value = HomeState(error = Txt.sOr(R.string.home_err_no_picks, "Pick at least one library first."))
+            return@withLock
+        }
+        _state.value = HomeState(running = true, phase = Txt.sOr(R.string.home_phase_start, "Starting"))
+        val began = System.currentTimeMillis()
+        val keysBefore = sync.library.value?.shows?.flatMap { s -> s.episodes.map { it.key } }?.toHashSet()
+        try {
+            val outcome = withContext(Dispatchers.IO) {
+                val previous = File(dir, "library.json").takeIf { it.isFile }?.let { try { JSONObject(it.readText()) } catch (_: Exception) { null } }
+                engine.run(
+                    picks, drives(previous), dir,
+                    Builder.Device(deviceName(), "AniBox for Android", BuildConfig.VERSION_NAME),
+                    forceLists = force,
+                    hand = sync.decided?.shows.orEmpty().filter { it.by == Builder.BY && it.manual }.associate { it.id to (it.malId ?: "") },
+                ) { p -> _state.value = HomeState(running = true, phase = phaseText(p), done = p.done, total = p.total) }
+            }
+            DebugLog.i("home", "Library run done in ${System.currentTimeMillis() - began} ms: ${outcome.shows} shows, ${outcome.newShows} new, " +
+                "${outcome.newEpisodes} new episodes, unread ${outcome.unread.size}, written ${outcome.written}; ${outcome.notes.joinToString(" ")}")
+            settings.homeLastRun = System.currentTimeMillis()
+            settings.homeLastResult = summary(outcome)
+            _state.value = HomeState()
+            sync.sync()
+            val after = sync.library.value
+            if (outcome.newEpisodes > 0 && keysBefore != null && after != null) {
+                val fresh = after.shows.filter { s -> s.episodes.any { it.key !in keysBefore } }
+                if (fresh.isNotEmpty()) onNewEpisodes?.invoke(fresh, after)
+            }
+        } catch (e: IOException) {
+            DebugLog.w("home", "Library run failed", e)
+            _state.value = HomeState(error = e.message ?: Txt.sOr(R.string.home_err_failed, "Reading the drives didn't work."))
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            // 0.36.2: anything else (not only RuntimeException) is shown, not a closed app
+            DebugLog.e("home", "Library run failed: ${e.stackTraceToString().take(4000)}")
+            _state.value = HomeState(error = e.message ?: e.javaClass.simpleName)
+        }
+    }
+
+    private fun phaseText(p: HomeEngine.Progress): String = when (p.phase) {
+        HomeEngine.PHASE_DOWNLOAD -> Txt.sOr(R.string.home_phase_download, "Downloading the anime lists (about 60 MB, once a week)")
+        HomeEngine.PHASE_LISTS -> Txt.sOr(R.string.home_phase_lists, "Reading the anime lists")
+        HomeEngine.PHASE_READ -> Txt.sOr(R.string.home_phase_read, "Reading %1\$s", p.name)
+        HomeEngine.PHASE_WRITE -> Txt.sOr(R.string.home_phase_write, "Writing the library")
+        HomeEngine.PHASE_ANILIST -> Txt.sOr(R.string.home_phase_anilist, "Show info from AniList")
+        HomeEngine.PHASE_KITSU -> Txt.sOr(R.string.home_phase_kitsu, "Episode titles from Kitsu")
+        HomeEngine.PHASE_POSTERS -> Txt.sOr(R.string.home_phase_posters, "Posters")
+        else -> p.phase
+    }
+
+    private fun summary(o: HomeEngine.Outcome): String {
+        val parts = ArrayList<String>()
+        parts += Txt.sOr(R.string.home_sum_shows, "%1\$d shows", o.shows)
+        if (o.newShows > 0) parts += Txt.sOr(R.string.home_sum_new_shows, "%1\$d new shows", o.newShows)
+        if (o.newEpisodes > 0) parts += Txt.sOr(R.string.home_sum_new_eps, "%1\$d new episodes", o.newEpisodes)
+        if (o.unread.isNotEmpty()) parts += Txt.sOr(R.string.home_sum_unread, "couldn't read: %1\$s", o.unread.joinToString(", "))
+        return parts.joinToString(" · ") // the sites' notes go to the debug log
+    }
+
+    /** What a phone's QR code holds to reach this device's sync folder (no password). */
+    fun phoneCode(): String? {
+        val t = settings.target ?: return null
+        if (syncFolder(t) == null) return null
+        val share = sync.library.value?.shares?.firstOrNull { it.share.equals(t.share, ignoreCase = true) }
+        val o = JSONObject().put("v", 1).put("type", SyncTarget.QR_TYPE)
+            .put("host", share?.host?.ifEmpty { null } ?: t.host).put("share", t.share).put("path", t.path).put("pc", deviceName())
+        val address = ownAddress()
+        if (address.isNotEmpty()) o.put("address", address)
+        // Away from home the phone reaches this device through Tailscale: both go in the code.
+        val tailscale = ownTailscale()
+        if (tailscale.isNotEmpty()) o.put("tailscale", tailscale)
+        return o.toString()
+    }
+
+    companion object {
+        const val DAY_MS = 20L * 3600 * 1000
+    }
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kopien des Sync-Ordners (0.36.0, „Jedes Gerät ein Host“, Schritt 1). -->
+<resources>
+    <string name="copies_using_other">Der Sync-Ordner auf %1$s ist nicht erreichbar. Die Kopie auf %2$s wird benutzt.</string>
+    <string name="copies_own_copy">Die eigene Kopie dieses Geräts wird benutzt: Du siehst die Mediathek vom letzten Abgleich; was du schaust, wird gemerkt und später geschickt.</string>
+    <string name="copies_backup">Sicherungskopie auf dem Laufwerk dieses Geräts</string>
+    <string name="copies_backup_note">Der Sync-Ordner liegt auf einem anderen Gerät. AniBox hält eine Kopie davon auf dem ersten Laufwerk dieses Geräts, damit deine Handys die Mediathek auch finden, wenn das andere Gerät aus ist.</string>
+    <string name="copies_known">Bekannte Kopien: %1$s</string>
+    <string name="devices_on">Auf %1$s</string>
+    <string name="devices_off_one">Auf %1$s · gerade aus</string>
+    <string name="devices_group">Läuft jetzt</string>
+    <string name="devices_everything">Alles</string>
+    <string name="devices_plays_now">Nur was jetzt läuft</string>
+    <string name="share_kicker">Meine Dateien teilen</string>
+    <string name="share_switch">Meine Dateien teilen</string>
+    <string name="share_note">Deine anderen Geräte können die Videos aus einem Ordner dieses Geräts abspielen, solange AniBox hier offen ist. Nur zu Hause oder über dein Tailscale, mit einem Schlüssel aus dem Sync-Ordner. Es wird nichts geändert.</string>
+    <string name="share_pick_first">Wähle den Ordner, den du teilen willst.</string>
+    <string name="share_pick">Ordner wählen</string>
+    <string name="share_change">Ordner ändern</string>
+    <string name="share_remove">Ordner entfernen</string>
+    <string name="share_no_picker">Dieses Gerät hat keine Ordnerauswahl.</string>
+    <plurals name="share_count">
+        <item quantity="one">%1$d Video aus %2$s geteilt</item>
+        <item quantity="other">%1$d Videos aus %2$s geteilt</item>
+    </plurals>
+    <string name="share_host_off">%1$s antwortet gerade nicht. Dort muss AniBox offen sein und „Meine Dateien teilen“ an.</string>
+</resources>
