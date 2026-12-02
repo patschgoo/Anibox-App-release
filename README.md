@@ -5,7 +5,7 @@ progress shared with AniBox on the PC.
 
 **Download:** [AniBox.apk](https://github.com/patschgoo/Anibox-App-release/releases/latest/download/AniBox.apk)
 (on the Shield or another Android TV: the Downloader app with that address). Each release also has the
-same file with its version in the name, e.g. `AniBox-0.36.4.apk`, on the
+same file with its version in the name, e.g. `AniBox-0.41.0.apk`, on the
 [Releases page](https://github.com/patschgoo/Anibox-App-release/releases).
 
 This is a **test version**. It installs as "AniBox (test)" and is signed with a public test key, so a later
