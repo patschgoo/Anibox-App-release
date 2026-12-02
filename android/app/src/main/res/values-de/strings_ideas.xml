@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_search">Namen sagen</string>
+    <string name="voice_search_hint">Sag den Namen einer Serie</string>
+
+    <string name="ideas_aniskip">Openings über AniSkip überspringen</string>
+    <string name="ideas_aniskip_note">Bei Folgen ohne Sprungmarken fragt AniBox aniskip.com, wo Opening und Ending liegen. Gesendet werden nur die MyAnimeList-Nummer und die Folgennummer.</string>
+    <string name="ideas_upscale">Schärferes Bild (Anime4K)</string>
+    <string name="ideas_upscale_off">Aus</string>
+    <string name="ideas_upscale_sharp">Scharf</string>
+    <string name="ideas_upscale_soft">Weich</string>
+    <string name="ideas_upscale_light">Leicht</string>
+    <string name="ideas_upscale_note">Lässt ältere oder niedrig aufgelöste Anime schärfer aussehen. Braucht einen starken Grafikchip: auf dem Shield zuerst Leicht probieren.</string>
+    <string name="ideas_smart_downloads">Schlaue Downloads</string>
+    <string name="ideas_smart_downloads_note">Für Serien, von denen du etwas geladen hast: hält die nächsten Folgen auf dem Handy und löscht gesehene Downloads. Neue Downloads nur über WLAN.</string>
+    <plurals name="ideas_ahead">
+        <item quantity="one">%d voraus</item>
+        <item quantity="other">%d voraus</item>
+    </plurals>
+    <string name="ideas_notices">Hinweise auf neue Folgen</string>
+    <string name="ideas_notices_note">Ein Hinweis, wenn neue Folgen einer Serie, die du schaust, in der Bibliothek auftauchen.</string>
+    <plurals name="ideas_new_eps">
+        <item quantity="one">%d neue Folge</item>
+        <item quantity="other">%d neue Folgen</item>
+    </plurals>
+
+    <string name="first_test_kicker">Erster Test</string>
+    <string name="first_test_intro">Probier jeden Schritt einmal und sag, ob er klappt. Am Ende kopierst oder sendest du den Bericht.</string>
+    <string name="first_test_count">%1$d von %2$d Schritten beantwortet</string>
+    <string name="first_test_open">Test starten</string>
+    <string name="first_test_close">Test schließen</string>
+    <string name="first_test_look">Darauf achten: %1$s</string>
+    <string name="first_test_ok">Klappt</string>
+    <string name="first_test_problem">Problem</string>
+    <string name="first_test_skipped">Überspringen</string>
+    <string name="first_test_note">Was ist passiert? (optional)</string>
+    <string name="first_test_reset">Von vorn</string>
+
+    <string name="first_test_sync">Bibliothek aus dem Sync-Ordner</string>
+    <string name="first_test_sync_do">Öffne die Bibliothek und zieh nach unten zum Aktualisieren.</string>
+    <string name="first_test_sync_look">deine Serien mit Postern und die Zeit des letzten Exports.</string>
+    <string name="first_test_play">Eine Folge abspielen</string>
+    <string name="first_test_play_do">Öffne eine Serie und spiel eine Folge eine Minute lang.</string>
+    <string name="first_test_play_look">Bild, Ton und Untertitel; sie geht dort weiter, wo du aufgehört hast.</string>
+    <string name="first_test_skip">Opening überspringen</string>
+    <string name="first_test_skip_do">Schalte AniSkip unter Einstellungen → Player ein und spiel eine Folge mit Opening.</string>
+    <string name="first_test_skip_look">ein Knopf „Opening überspringen“ während des Openings.</string>
+    <string name="first_test_upscale">Schärferes Bild</string>
+    <string name="first_test_upscale_do">Stell Schärferes Bild unter Einstellungen → Player auf Leicht und spiel eine ältere Serie.</string>
+    <string name="first_test_upscale_look">ein schärferes Bild ohne Ruckeln.</string>
+    <string name="first_test_row">Reihe „Weiterschauen“</string>
+    <string name="first_test_row_do">Schau einen Teil einer Folge und geh dann auf den Startbildschirm des Shield.</string>
+    <string name="first_test_row_look">die Serie in der Reihe „Weiterschauen“; Auswählen spielt weiter.</string>
+    <string name="first_test_voice">Sprachsuche</string>
+    <string name="first_test_voice_do">Tipp auf das Mikrofon in der Bibliothekssuche (oder halte die Mikrofontaste der Fernbedienung) und sag den Namen einer Serie.</string>
+    <string name="first_test_voice_look">die Serie in den Ergebnissen.</string>
+    <string name="first_test_castapp">Auf dem Fernseher abspielen</string>
+    <string name="first_test_castapp_do">Öffne auf dem Handy eine Folge und wähle Auf TV.</string>
+    <string name="first_test_castapp_look">sie läuft auf CastApp TV und der Fortschritt kommt zurück.</string>
+    <string name="first_test_downloads">Schlaue Downloads</string>
+    <string name="first_test_downloads_do">Schalte Schlaue Downloads in den Einstellungen ein und warte im WLAN.</string>
+    <string name="first_test_downloads_look">die nächsten Folgen unter Downloads.</string>
+    <string name="first_test_notices">Hinweise auf neue Folgen</string>
+    <string name="first_test_notices_do">Füg am PC eine neue Folge einer Serie hinzu, die du schaust, und exportiere erneut.</string>
+    <string name="first_test_notices_look">ein Hinweis auf dem Handy; Antippen öffnet die Serie.</string>
+    <string name="first_test_away">Unterwegs</string>
+    <string name="first_test_away_do">Schalte WLAN aus und Tailscale ein und spiel eine Folge.</string>
+    <string name="first_test_away_look">sie läuft über mobile Daten.</string>
+    <string name="first_test_lists">MyAnimeList / AniList</string>
+    <string name="first_test_lists_do">Schau eine Folge einer Serie auf deiner Liste zu Ende.</string>
+    <string name="first_test_lists_look">die Folgenzahl steigt auf der Website.</string>
+    <string name="first_test_check">Einrichtung prüfen</string>
+    <string name="first_test_check_do">Öffne Einstellungen → Einrichtung prüfen.</string>
+    <string name="first_test_check_look">keine roten Zeilen, oder ein klarer Grund für jede.</string>
+</resources>
