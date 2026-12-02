@@ -1,0 +1,441 @@
+package io.github.patschgoo.anibox.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Cast
+import androidx.compose.material.icons.filled.Sync
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import io.github.patschgoo.anibox.R
+import io.github.patschgoo.anibox.data.SyncStatus
+import io.github.patschgoo.anibox.library.Browse
+import io.github.patschgoo.anibox.library.Sort
+import io.github.patschgoo.anibox.library.Watching
+import io.github.patschgoo.anibox.net.Problem
+import io.github.patschgoo.anibox.sync.Episode
+import io.github.patschgoo.anibox.sync.Library
+import io.github.patschgoo.anibox.sync.LocalProgress
+import io.github.patschgoo.anibox.sync.Show
+import java.text.DateFormat
+import java.util.Date
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun HomeScreen(
+    library: Library?,
+    progress: Map<String, LocalProgress>,
+    status: SyncStatus,
+    onSync: () -> Unit,
+    onSignInAgain: () -> Unit,
+    onPlay: (Show, Episode) -> Unit,
+    onShow: (Show) -> Unit,
+    onLibrary: (String) -> Unit,
+    /** Play on TV through CastApp (phone only; null hides the button). */
+    onTv: ((Show, Episode) -> Unit)? = null,
+    /** The show opened last: its card gets the remote's focus again when coming back (TV). */
+    focusShow: String? = null,
+    /** New episodes out (below Continue watching). */
+    notices: @Composable () -> Unit = {},
+    /** At the bottom: your statistics. */
+    footer: @Composable () -> Unit = {},
+    /** Under the top bar: "Good evening, Mia" with the profile's banner (0.30.0). */
+    greeting: @Composable () -> Unit = {},
+    /** Surprise me (map A29): the dice button; null hides it. */
+    onSurprise: (() -> Unit)? = null,
+) {
+    val tv = LocalTv.current
+    val playable: (Episode) -> Boolean = { e -> library?.canPlay(e) == true }
+    val cont = remember(library, progress) { library?.let { Watching.continueWatching(it.shows, progress, 20, playable) }.orEmpty() }
+    PullToRefreshBox(isRefreshing = status == SyncStatus.Running, onRefresh = onSync, modifier = Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
+        // The remote starts on the show opened last, else on the first card.
+        val target = cont.indexOfFirst { it.show.id == focusShow }.takeIf { it >= 0 } ?: 0
+        item {
+            Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 12.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (tv) {
+                    // The side menu shows the name already.
+                    Text(stringResource(R.string.tab_home), style = MaterialTheme.typography.headlineSmall, color = AniColors.text)
+                } else {
+                    Logo()
+                    HGap(10)
+                    Text(stringResource(R.string.brand), style = MaterialTheme.typography.headlineSmall, color = AniColors.text)
+                }
+                Spacer(Modifier.weight(1f))
+                if (onSurprise != null && library?.shows?.isNotEmpty() == true) SurpriseButton(onSurprise)
+                HelpButton("home")
+                IconButton(modifier = Modifier.focusRing(24.dp), onClick = onSync, enabled = status != SyncStatus.Running) {
+                    if (status == SyncStatus.Running) {
+                        CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = AniColors.acc)
+                    } else {
+                        Icon(Icons.Filled.Sync, contentDescription = stringResource(R.string.common_sync_now), tint = AniColors.soft)
+                    }
+                }
+            }
+        }
+        item { greeting() }
+        item { SyncLine(status, library?.generated) }
+        item { StatusBanner(status, onSync, onSignInAgain) }
+        if (library == null) {
+            item {
+                Column(Modifier.padding(20.dp)) {
+                    Text(
+                        stringResource(if (status == SyncStatus.Running) R.string.home_loading else R.string.home_no_library),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = AniColors.muted,
+                    )
+                }
+            }
+            return@LazyColumn
+        }
+        if (cont.isNotEmpty()) {
+            // The show watched last gets a big card; the others follow in a row, like the PC's Home.
+            item {
+                Hero(cont.first(), progress, onPlay, onShow, onTv, Modifier.firstFocus(tv && target == 0, focusShow))
+            }
+            val rest = cont.drop(1)
+            if (rest.isNotEmpty()) {
+                item {
+                    Text(
+                        stringResource(R.string.home_also_watching),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = AniColors.text,
+                        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 10.dp),
+                    )
+                }
+                item {
+                    LazyRow(
+                        state = androidx.compose.foundation.lazy.rememberLazyListState((target - 1).coerceAtLeast(0)),
+                        contentPadding = PaddingValues(horizontal = 20.dp),
+                        horizontalArrangement = Arrangement.spacedBy(tvOr(16, 10)),
+                    ) {
+                        itemsIndexed(rest, key = { _, c -> c.show.id }) { i, c ->
+                            ContinueCard(c, progress, onPlay, onShow, Modifier.firstFocus(tv && i + 1 == target, focusShow))
+                        }
+                    }
+                }
+            }
+        } else {
+            item {
+                Text(
+                    stringResource(R.string.home_nothing_started),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AniColors.muted,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
+                )
+            }
+        }
+        item(key = "notices") { notices() }
+        // collections you pinned to Home on the PC, in their own order
+        for (c in library.collections.filter { it.pinned }) {
+            val byId = library.shows.associateBy { it.id }
+            val shows = c.shows.mapNotNull { byId[it] }
+            if (shows.isEmpty()) continue
+            item(key = "col-" + c.id) {
+                LibraryRow(c.name, stringResource(R.string.ext_collection), shows, progress, onShow, false, keepOrder = true, onAll = null)
+            }
+        }
+        for (section in library.libraries) {
+            val shows = library.shows.filter { it.library == section.name }
+            if (shows.isEmpty()) continue
+            val first = tv && cont.isEmpty() && section == library.libraries.firstOrNull { l -> library.shows.any { it.library == l.name } }
+            item(key = "lib-" + section.name) {
+                LibraryRow(section.name, kindLabel(section.kind), shows, progress, onShow, first) { onLibrary(section.name) }
+            }
+        }
+        item(key = "footer") { footer() }
+    }
+    }
+}
+
+@Composable
+fun kindLabel(kind: String): String = when (kind) {
+    "anime" -> stringResource(R.string.kind_anime)
+    "movies" -> stringResource(R.string.kind_movies)
+    "series" -> stringResource(R.string.kind_series)
+    else -> ""
+}
+
+/** One quiet line under the header: when the library came from the PC, instead of a pill. */
+@Composable
+private fun SyncLine(status: SyncStatus, generated: Double?) {
+    val now = System.currentTimeMillis()
+    val shared = generated?.takeIf { it > 0 }?.let { (it * 1000).toLong() }
+    val (text, color) = when {
+        status == SyncStatus.Running -> stringResource(R.string.status_running) to AniColors.muted
+        status is SyncStatus.Failed || status is SyncStatus.TooNew -> return
+        status is SyncStatus.Done && shared != null -> stringResource(R.string.home_up_to_date, sharedWhen(shared, now)) to AniColors.muted
+        status is SyncStatus.Done -> stringResource(R.string.status_done, DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(status.time))) to AniColors.muted
+        else -> return
+    }
+    Row(Modifier.padding(horizontal = 20.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(7.dp).clip(CircleShape).background(if (status is SyncStatus.Running) AniColors.acc else AniColors.green))
+        HGap(8)
+        Text(text, style = MaterialTheme.typography.bodySmall, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
+private fun sharedWhen(at: Long, now: Long): String {
+    val time = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(at))
+    val day = 86_400_000L
+    val startOfToday = java.util.Calendar.getInstance().apply {
+        timeInMillis = now; set(java.util.Calendar.HOUR_OF_DAY, 0); set(java.util.Calendar.MINUTE, 0)
+        set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
+    }.timeInMillis
+    return when {
+        at >= startOfToday -> stringResource(R.string.home_today_at, time)
+        at >= startOfToday - day -> stringResource(R.string.home_yesterday_at, time)
+        else -> DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(at))
+    }
+}
+
+/** The big "Continue watching" card: banner (or poster), title, the next episode, Resume and Play on TV. */
+@Composable
+private fun Hero(
+    c: Watching.Card,
+    progress: Map<String, LocalProgress>,
+    onPlay: (Show, Episode) -> Unit,
+    onShow: (Show) -> Unit,
+    onTv: ((Show, Episode) -> Unit)?,
+    focus: Modifier = Modifier,
+) {
+    val next = c.next ?: return
+    val state = Watching.state(next.episode, progress)
+    val shape = RoundedCornerShape(18.dp)
+    val started = next.start > 0 && state.duration > 0
+    val tv = LocalTv.current
+    Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp)) {
+        Kicker(stringResource(R.string.home_continue), Modifier.padding(start = 4.dp, bottom = 8.dp))
+        Box(
+            Modifier.fillMaxWidth().clip(shape).background(AniColors.s1).border(1.dp, AniColors.line, shape),
+        ) {
+            if (c.show.banner.isNotEmpty()) {
+                NetImage(c.show.banner, Modifier.matchParentSize())
+            }
+            Box(
+                Modifier.matchParentSize().background(
+                    androidx.compose.ui.graphics.Brush.horizontalGradient(
+                        listOf(AniColors.bg.copy(alpha = 0.94f), AniColors.bg.copy(alpha = 0.78f), AniColors.bg.copy(alpha = 0.35f)),
+                    ),
+                ),
+            )
+            Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Poster(c.show.poster, c.show.title, Modifier.width(tvOr(104, 84)).aspectRatio(2f / 3f).then(if (tv) Modifier else Modifier.clickable { onShow(c.show) }), corner = 10)
+                HGap(14)
+                Column(Modifier.weight(1f)) {
+                    Text(c.show.title, style = MaterialTheme.typography.titleLarge, color = AniColors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Gap(2)
+                    val spoil = Labs.hides(next.episode.key, false)  // spoiler-free mode: "Episode 5" only (LabsUi.kt)
+                    val ep = listOf(next.episode.label, if (spoil) "" else next.episode.title).filter { it.isNotEmpty() }.joinToString(" · ")
+                    val left = if (started) stringResource(R.string.home_min_left, minutes(state.duration - next.start))
+                        else pluralStringResource(R.plurals.episodes_watched, c.total, c.watched, c.total)
+                    if (tv) {
+                        // The TV has the width: episode and what's left on one line.
+                        Text("$ep · $left", style = MaterialTheme.typography.bodyMedium, color = AniColors.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    } else {
+                        Text(ep, style = MaterialTheme.typography.bodyMedium, color = AniColors.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(left, style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+                    }
+                    if (started) {
+                        Gap(6)
+                        ProgressLine(state.fraction, Modifier.fillMaxWidth())
+                    }
+                    Gap(10)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        PrimaryButton(
+                            if (started) stringResource(R.string.home_resume) else stringResource(R.string.common_play),
+                            focus.weight(1f, fill = false),
+                        ) { onPlay(c.show, next.episode) }
+                        if (onTv != null) {
+                            HGap(8)
+                            SquareButton(Icons.Filled.Cast, stringResource(R.string.show_play_on_tv)) { onTv(c.show, next.episode) }
+                        }
+                        if (tv) {
+                            HGap(12)
+                            QuietButton(stringResource(R.string.show_episodes)) { onShow(c.show) }
+                        }
+                    }
+                }
+                if (tv && next.episode.image.isNotEmpty() && !Labs.hides(next.episode.key, false)) {
+                    HGap(18)
+                    NetImage(next.episode.image, Modifier.width(232.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(12.dp)), stripes = false)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ContinueCard(
+    c: Watching.Card,
+    progress: Map<String, LocalProgress>,
+    onPlay: (Show, Episode) -> Unit,
+    onShow: (Show) -> Unit,
+    focus: Modifier = Modifier,
+) {
+    val next = c.next ?: return
+    val state = Watching.state(next.episode, progress)
+    val started = next.start > 0 && state.duration > 0
+    val line = if (started) {
+        stringResource(R.string.home_left, next.episode.label, minutes(state.duration - next.start))
+    } else {
+        stringResource(R.string.home_next, next.episode.label)
+    }
+    if (LocalTv.current) {
+        // On the TV: a wide, low card (the row stays short, so the first library row peeks in below). OK plays.
+        val shape = RoundedCornerShape(14.dp)
+        Row(
+            focus.width(300.dp).focusRing(14.dp, grow = 1.02f).clip(shape).background(AniColors.s1).border(1.dp, AniColors.line, shape)
+                .clickable { onPlay(c.show, next.episode) }.padding(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Poster(c.show.poster, c.show.title, Modifier.width(54.dp).aspectRatio(2f / 3f), corner = 8)
+            HGap(14)
+            Column(Modifier.weight(1f)) {
+                Text(c.show.title, style = MaterialTheme.typography.titleSmall, color = AniColors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Gap(2)
+                Text(line, style = MaterialTheme.typography.bodySmall, color = AniColors.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (started) {
+                    Gap(8)
+                    ProgressLine(state.fraction, Modifier.fillMaxWidth())
+                }
+            }
+        }
+        return
+    }
+    // On the phone: small cards, so four fit across. The poster plays; the title below opens the show.
+    Column(Modifier.width(84.dp)) {
+        Box(focus.focusRing().clickable { onPlay(c.show, next.episode) }) {
+            Poster(c.show.poster, c.show.title, Modifier.fillMaxWidth().aspectRatio(2f / 3f), corner = 10)
+            Box(
+                Modifier
+                    .align(Alignment.Center)
+                    .size(34.dp)
+                    .clip(CircleShape)
+                    .background(Color.Black.copy(alpha = 0.55f))
+                    .border(1.dp, AniColors.acc.copy(alpha = 0.7f), CircleShape),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.Filled.PlayArrow, contentDescription = stringResource(R.string.common_play), tint = AniColors.acc, modifier = Modifier.size(20.dp)) }
+            if (started) {
+                ProgressLine(state.fraction, Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(6.dp))
+            }
+        }
+        Gap(6)
+        Column(Modifier.focusRing(8.dp).clickable { onShow(c.show) }) {
+            Text(c.show.title, style = MaterialTheme.typography.bodySmall, color = AniColors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(line, style = MaterialTheme.typography.labelSmall, color = AniColors.muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+@Composable
+private fun LibraryRow(
+    name: String,
+    kind: String,
+    shows: List<Show>,
+    progress: Map<String, LocalProgress>,
+    onShow: (Show) -> Unit,
+    focusFirst: Boolean,
+    keepOrder: Boolean = false,
+    onAll: (() -> Unit)?,
+) {
+    val sorted = remember(shows, progress) { (if (keepOrder) shows else Browse.sort(shows, Sort.RECENT, progress)).take(20) }
+    Column(Modifier.padding(top = 22.dp)) {
+        Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                if (kind.isNotEmpty() && !kind.equals(name, ignoreCase = true)) Kicker(kind)
+                Text(name, style = MaterialTheme.typography.titleLarge, color = AniColors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(pluralStringResource(R.plurals.shows, shows.size, shows.size), style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+            }
+            if (onAll != null) TextButton(modifier = Modifier.focusRing(20.dp), onClick = onAll) { Text(stringResource(R.string.home_see_all)) }
+        }
+        Gap(8)
+        LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            itemsIndexed(sorted, key = { _, s -> s.id }) { i, s ->
+                Column(Modifier.width(110.dp).firstFocus(focusFirst && i == 0).focusRing(10.dp).clickable { onShow(s) }) {
+                    Poster(s.poster, s.title, Modifier.fillMaxWidth().aspectRatio(2f / 3f), corner = 10)
+                    Gap(6)
+                    Text(s.title, style = MaterialTheme.typography.bodySmall, color = AniColors.soft, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun StatusPill(status: SyncStatus) {
+    when (status) {
+        SyncStatus.Never -> {}
+        SyncStatus.Running -> Pill(stringResource(R.string.status_running))
+        is SyncStatus.Done -> Pill(stringResource(R.string.status_done, DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(status.time))), color = AniColors.green)
+        is SyncStatus.TooNew -> Pill(stringResource(R.string.status_too_new_short), color = AniColors.orange)
+        is SyncStatus.Failed -> Pill(stringResource(R.string.status_failed), color = AniColors.orange)
+    }
+}
+
+@Composable
+fun StatusBanner(status: SyncStatus, onRetry: () -> Unit, onSignInAgain: () -> Unit) {
+    val (text, problem) = when (status) {
+        is SyncStatus.TooNew -> stringResource(R.string.status_too_new) to null
+        is SyncStatus.Failed -> status.message to status.problem
+        // 0.36.0: the chosen Sync folder is down, another copy answered
+        is SyncStatus.Done -> if (status.via.isNotEmpty()) stringResource(R.string.copies_using_other, status.down, status.via) to null else return
+        else -> return
+    }
+    val shape = RoundedCornerShape(12.dp)
+    Column(
+        Modifier
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .fillMaxWidth()
+            .clip(shape)
+            .background(AniColors.orange.copy(alpha = 0.07f))
+            .border(1.dp, AniColors.orange.copy(alpha = 0.3f), shape)
+            .padding(14.dp),
+    ) {
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = AniColors.text)
+        if (status is SyncStatus.Failed) {
+            Gap(2)
+            Text(stringResource(R.string.copies_own_copy), style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+            Row {
+                TextButton(modifier = Modifier.focusRing(20.dp), onClick = onRetry) { Text(stringResource(R.string.common_try_again)) }
+                if (problem == Problem.WRONG_SIGN_IN) TextButton(modifier = Modifier.focusRing(20.dp), onClick = onSignInAgain) { Text(stringResource(R.string.settings_sign_in_again)) }
+            }
+        }
+    }
+}

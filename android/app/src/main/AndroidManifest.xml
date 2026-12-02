@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- The Shield's network shares (SMB) and the player's own server on 127.0.0.1. No other internet use. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Finding the Shield by its Windows name (a NetBIOS question to the Wi-Fi network). -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <!-- Scanning the PC's QR code; asked for only when you tap "Scan the QR code". -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- On the Shield: reading the drives plugged into it (asked for only when you pick "Use this device's own drives"). -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
+    <!-- "Playing on TV": AniBox stays running while CastApp reads the episodes through it (a notification shows it). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- "Show my channels in Plex": the tuner comes back after a restart and keeps the device awake while Plex watches. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Settings → About → "Install the update": hands the downloaded AniBox.apk to Android's own installer. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <!-- Also an Android TV app (the Shield): its own row on the TV home screen, a remote instead of touch. -->
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <!-- A Shield on a network cable works too. -->
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+
+    <application
+        android:name=".AniBoxApp"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:banner="@drawable/tv_banner"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AniBox"
+        android:networkSecurityConfig="@xml/network_security_config"
+        tools:targetApi="36">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+            <!-- The TV home screen's Continue watching row opens AniBox at an episode (tv/WatchNext.kt). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="anibox" android:host="play" />
+                <data android:host="show" />
+            </intent-filter>
+            <!-- The remote's search and Google Assistant ("search for … in AniBox") open the Library search. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.google.android.gms.actions.SEARCH_ACTION" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="android.app.searchable" android:resource="@xml/searchable" />
+        </activity>
+
+        <!-- Full screen, landscape; rotating or folding doesn't restart it (the place in the episode is kept). -->
+        <activity
+            android:name=".player.PlayerActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|navigation|uiMode|density"
+            android:theme="@style/Theme.AniBox.Player"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+
+        <!-- The subtitle burn-in test's sample clip. -->
+        <activity
+            android:name=".player.SampleActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AniBox.Player" />
+
+        <!-- "Send debug info": lets the app you pick read the one report file (cache/debug/), nothing else. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.debug.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/debug_paths" />
+        </provider>
+
+        <!-- Posters for the TV home screen's Continue watching row (files/watchnext/ only). -->
+        <provider
+            android:name=".tv.WatchNextFiles"
+            android:authorities="${applicationId}.watchnext"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/watchnext_paths" />
+        </provider>
+
+        <!-- "Play on TV": CastApp reads the episodes through these addresses (it alone gets the read grant). -->
+        <provider
+            android:name=".cast.CastFilesProvider"
+            android:authorities="${applicationId}.cast.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <service
+            android:name=".cast.TvCastService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- "Show my channels in Plex": the tuner Plex Live TV reads (home network only). -->
+        <service
+            android:name=".live.LiveTvService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <receiver
+            android:name=".live.LiveTvBootReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- CastApp's reports while the TV plays (only for queues this app sent: the request id is checked). -->
+        <receiver
+            android:name=".cast.CastReportReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="io.github.patschgoo.castapp.automation.PLAYBACK" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+    <!-- "Play on TV" is shown only when CastApp is on the phone. -->
+    <queries>
+        <!-- Voice search in the Library (ui/VoiceSearch.kt) -->
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+        <package android:name="io.github.patschgoo.castapp" />
+        <package android:name="io.github.patschgoo.castapp.debug" />
+        <!-- Where to watch: the services' own apps (watch/OpenService.kt) and links to their pages -->
+        <package android:name="com.netflix.ninja" />
+        <package android:name="com.netflix.mediaclient" />
+        <package android:name="com.crunchyroll.crunchyroid" />
+        <package android:name="com.disney.disneyplus" />
+        <package android:name="com.amazon.amazonvideo.livingroom" />
+        <package android:name="com.amazon.avod.thirdpartyclient" />
+        <package android:name="com.apple.atve.androidtv.appletv" />
+        <package android:name="com.apple.atve.amazon.appletv" />
+        <package android:name="com.plexapp.android" />
+        <package android:name="com.google.android.youtube.tv" />
+        <package android:name="com.google.android.youtube" />
+        <package android:name="com.cbs.ott" />
+        <package android:name="com.cbs.app" />
+        <package android:name="com.wbd.stream" />
+        <package android:name="com.hbo.hbonow" />
+        <package android:name="com.hulu.livingroomplus" />
+        <package android:name="com.hulu.plus" />
+        <package android:name="de.prosiebensat1digital.seventv" />
+        <package android:name="de.cbc.vp2gen" />
+        <package android:name="de.sky.online" />
+        <package android:name="com.hidive.android.tv" />
+        <package android:name="com.hidive.hidive" />
+        <package android:name="tv.pluto.android" />
+        <package android:name="com.tubitv" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+</manifest>
