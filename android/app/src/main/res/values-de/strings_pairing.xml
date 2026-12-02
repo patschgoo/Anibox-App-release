@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pair_found_kicker">In deinem WLAN gefunden</string>
+    <string name="pair_found_use">Bibliothek von %1$s nutzen</string>
+    <string name="pair_code_field">Oder tipp den Code vom anderen Bildschirm ein</string>
+    <string name="pair_code_six">Tipp die 6 Ziffern ein, die auf dem anderen Bildschirm stehen.</string>
+    <string name="pair_code_not_found">Gerade ist kein Gerät mit diesem Code in diesem WLAN. Öffne AniBox dort, warte kurz und versuch es noch mal.</string>
+    <string name="pair_pick_title">Ordner auswählen</string>
+    <string name="pair_pick_hint">Laufwerk und Ordner aus einer Liste wählen.</string>
+    <string name="pair_pick_local_note">Wähl den AniBox-Sync-Ordner oder den Ordner, in dem AniBox einen anlegen soll.</string>
+    <string name="pair_pick_share_note">Das Passwort hat gepasst. Wähl den AniBox-Sync-Ordner auf „%1$s“.</string>
+    <string name="pair_make_here">AniBox-Sync-Ordner hier anlegen</string>
+    <string name="pair_use_folder">Diesen Ordner nutzen</string>
+    <string name="pair_up">Einen Ordner hoch</string>
+    <string name="pair_sync_here">AniBox-Sync-Ordner</string>
+    <string name="pair_no_drives">Keine Laufwerke gefunden. Ist das Laufwerksgehäuse eingeschaltet?</string>
+    <string name="pair_no_folders">Hier sind keine Ordner.</string>
+    <string name="pair_link_title">Handy oder PC verbinden</string>
+    <string name="pair_link_code">Code</string>
+    <string name="pair_link_note">Scann den QR-Code in der AniBox-App auf dem Handy oder tipp dort den Code ein. Er sagt nur, wo die Bibliothek liegt, nie ein Passwort.</string>
+    <string name="pair_link_no_folder">Dieses Gerät hat noch keine Bibliothek, deshalb gibt es keinen QR-Code. Der Code unten verknüpft es trotzdem mit deinen anderen Geräten.</string>
+    <string name="pair_link_hidden">„Dieses Gerät deinen anderen Geräten zeigen“ ist aus, deshalb funktioniert der Code gerade nicht.</string>
+    <string name="pair_seen_kicker">AniBox in deinem WLAN</string>
+    <string name="pair_seen_none">Noch kein anderes AniBox in diesem WLAN gefunden.</string>
+    <string name="pair_card_kicker">Handys, PCs und Fernseher</string>
+    <string name="pair_card_seen">In deinem WLAN: %1$s</string>
+    <string name="pair_show_me">Dieses Gerät deinen anderen Geräten zeigen</string>
+    <string name="pair_show_me_note">Solange AniBox offen ist, sehen andere AniBox-Apps in deinem WLAN den Namen dieses Geräts und wo seine Bibliothek liegt. Nie seinen Code oder ein Passwort: Der Code bleibt auf diesem Bildschirm, und das andere Gerät bittet dich, ihn einzutippen.</string>
+    <string name="pair_code_for">Tipp den Code ein, den %1$s zeigt (dort unter Einstellungen → Handy oder PC verbinden).</string>
+    <string name="pair_code_checking">Code wird geprüft …</string>
+    <string name="pair_code_old_app">Auf diesem Gerät läuft ein älteres AniBox, das nicht beweisen kann, dass es deins ist. Aktualisiere es oder scanne seinen QR-Code.</string>
+    <string name="pair_code_conflict">Zwei Geräte im WLAN antworten als %1$s. Es wurde nichts verbunden. Scanne stattdessen seinen QR-Code.</string>
+    <string name="pair_code_unreachable">Dieses Gerät hat %1$s nicht erreicht, um den Code zu prüfen. Lass dort „Handy oder PC verbinden“ offen und versuch es noch mal.</string>
+    <string name="pair_code_wrong">Dieser Code passt nicht zu %1$s. Prüf die 6 Ziffern auf seinem Bildschirm.</string>
+    <string name="pair_code_closed">Öffne „Handy oder PC verbinden“ auf %1$s, um seinen Code zu sehen, und versuch es dann noch mal.</string>
+    <string name="pair_link_code_note">Der Code gilt nur, solange dieses Fenster offen ist. Jedes Mal, wenn du es öffnest, gibt es einen neuen.</string>
+    <!-- 0.44.0: Verknüpfen geht ohne Bibliothek -->
+    <string name="pair_found_link">Mit %1$s verknüpfen</string>
+    <string name="pair_no_library_there">Dort noch keine Bibliothek: nur verknüpfen</string>
+    <string name="pair_linked">Verknüpft</string>
+    <string name="pair_link_other">Mit einem anderen Gerät verknüpfen</string>
+    <string name="pair_code_field_link">Code vom anderen Bildschirm</string>
+    <string name="pair_link_button">Verknüpfen</string>
+    <string name="pair_linked_with">Mit %1$s verknüpft.</string>
+    <string name="pair_linked_no_library">%1$s hat noch keine Bibliothek, deshalb wurde nur verknüpft. Richte unten eine Bibliothek ein, oder später auf einem der beiden Geräte.</string>
+    <string name="pair_link_off_here">AniBox Link ist auf diesem Gerät aus. Schalte es unter Einstellungen → AniBox Link ein und versuch es noch mal.</string>
+    <string name="pair_link_off_there">Der Code passt, aber auf %1$s ist AniBox Link aus, deshalb wurde nichts verknüpft. Schalte es dort ein und versuch es noch mal.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labs_kicker">Labs</string>
+    <string name="labs_title">Labs: neuere Funktionen</string>
+    <string name="labs_note">Aus: ein kleineres AniBox für deinen ersten Test. Du kannst es jederzeit wieder einschalten.</string>
+    <string name="labs_spoiler">Spoilerfreier Modus</string>
+    <string name="labs_spoiler_note">Folgen, die du noch nicht gesehen hast: Bilder verschwommen, Titel als „Folge 5“, Beschreibungen ausgeblendet. „Titel und Bild zeigen“ im Menü einer Folge deckt sie auf.</string>
+    <string name="labs_spoiler_show">Titel und Bild zeigen</string>
+    <string name="labs_sub_timing">Untertitel-Timing</string>
+    <string name="labs_sub_later">Untertitel %1$s s später</string>
+    <string name="labs_sub_earlier">Untertitel %1$s s früher</string>
+    <string name="labs_sub_on_time">Untertitel pünktlich</string>
+    <string name="labs_sub_earlier_step">−0,1 s</string>
+    <string name="labs_sub_later_step">+0,1 s</string>
+    <string name="labs_sub_reset">Zurücksetzen</string>
+</resources>
