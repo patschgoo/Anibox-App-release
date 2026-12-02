@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="extras_title">Extras</string>
+    <string name="extras_note">Spielen, ohne dass es als gesehen zählt.</string>
+    <string name="extras_op">Openings</string>
+    <string name="extras_ed">Endings</string>
+    <string name="extras_trailer">Trailer und PVs</string>
+    <string name="extras_bonus">Bonus</string>
+    <plurals name="extras_count">
+        <item quantity="one">%d Extra</item>
+        <item quantity="other">%d Extras</item>
+    </plurals>
+</resources>
