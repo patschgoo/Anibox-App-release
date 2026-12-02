@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_channel">AniBox Link</string>
+    <string name="link_running">AniBox Link is on</string>
+    <string name="link_running_text">Your other AniBox devices can reach this one from anywhere.</string>
+    <string name="link_kicker">AniBox Link</string>
+    <string name="link_switch">Reach my devices from anywhere</string>
+    <string name="link_note">Your linked AniBox devices find each other on any network, encrypted. Nobody without your link key gets an answer.</string>
+    <string name="link_not_yet">Not linked yet. Link this device with another AniBox (its QR code or 6-digit code), or start a link here.</string>
+    <string name="link_start_here">Start a link here</string>
+    <string name="link_error">AniBox Link didn\'t start: %1$s</string>
+    <string name="link_paused">Paused while AniBox is closed.</string>
+    <string name="link_running_port">On (UDP port %1$d).</string>
+    <string name="link_running_at">On (UDP port %1$d). Seen from the internet as %2$s.</string>
+    <string name="link_meeting_ok">Public meeting point: answers.</string>
+    <string name="link_meeting_bad">Public meeting point: no answer yet (%1$s). Remembered addresses still work.</string>
+    <string name="link_router_open">Router port open (outside address %1$s).</string>
+    <string name="link_router_refused">The router said no. On a FRITZ!Box tick “Permit independent port sharing” for this device.</string>
+    <string name="link_router_double">A second router sits in front (%1$s). Open the port on the front router by hand, or leave it: the meeting point still works.</string>
+    <string name="link_router_taken">Another device already uses this port on the router. Let only one device (the Shield) ask for it.</string>
+    <string name="link_router_none">No router answered for opening a port. The meeting point still works.</string>
+    <string name="link_devices">Linked devices</string>
+    <string name="link_no_devices">None seen yet.</string>
+    <string name="link_state_offline">Not reachable right now</string>
+    <string name="link_state_through">Through %1$s</string>
+    <string name="link_state_tailscale">Through Tailscale</string>
+    <string name="link_state_home">On the home network</string>
+    <string name="link_state_direct">Direct over the internet</string>
+    <string name="link_remove">Remove</string>
+    <string name="link_cancel">Cancel</string>
+    <string name="link_remove_title">Remove %1$s?</string>
+    <string name="link_remove_text">Your devices that are reachable now get a new link key, so the removed device can\'t reach them any more. Devices that are off right now get it when they\'re back (within 30 days); only ones on an older version need linking again.</string>
+    <string name="link_removed_all">Removed. Every other device got the new key.</string>
+    <string name="link_removed_missed">Removed. These were off and need linking again: %1$s</string>
+    <string name="link_removed_later">Removed. These were off and get the new key when they\'re back: %1$s</string>
+    <string name="link_meet">Use the public meeting point</string>
+    <string name="link_meet_note">Finds your devices through BitTorrent\'s public address book, free. Only a changing number that means nothing to others is written there.</string>
+    <string name="link_relay">Pass data along for my devices</string>
+    <string name="link_relay_note">When two of your devices can\'t reach each other directly, this one carries their encrypted data.</string>
+    <string name="link_port">Ask the router to open a port</string>
+    <string name="link_port_note">Best on the Shield: your devices then reach it from every network. Opens one UDP port only for AniBox Link.</string>
+    <string name="link_keep">Keep the link on when AniBox is closed</string>
+    <string name="link_keep_note">On for the Shield. On a phone it uses a little battery.</string>
+    <string name="link_leave">Leave the link</string>
+    <string name="link_leave_title">Leave AniBox Link on this device?</string>
+    <string name="link_leave_text">This device forgets the link key and the list of devices. The others keep theirs. You can link again any time.</string>
+</resources>

@@ -1,0 +1,383 @@
+package io.github.patschgoo.anibox.data
+
+import android.app.Activity
+import android.app.Application
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Bundle
+import androidx.core.content.edit
+import io.github.patschgoo.anibox.BuildConfig
+import io.github.patschgoo.anibox.debug.DebugLog
+import io.github.patschgoo.anibox.net.Secrets
+import io.github.patschgoo.anibox.net.ShareAccess
+import io.github.patschgoo.anibox.net.link.LinkCrypto
+import io.github.patschgoo.anibox.net.link.LinkNode
+import io.github.patschgoo.anibox.net.link.LinkWire
+import io.github.patschgoo.anibox.net.link.Upnp
+import io.github.patschgoo.anibox.sync.HostInfo
+import io.github.patschgoo.anibox.sync.QrCode
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import org.json.JSONObject
+import java.net.InetSocketAddress
+
+/** What Settings → AniBox Link shows. */
+data class LinkState(
+    val linked: Boolean = false,
+    val on: Boolean = true,
+    val running: Boolean = false,
+    val meetingPoint: Boolean = true,
+    val relay: Boolean = false,
+    val openPort: Boolean = false,
+    val keepOn: Boolean = false,
+    val port: Int = 0,
+    val public: String = "",
+    val router: Upnp.Result? = null,
+    val meetingOk: Boolean = false,
+    val meetingError: String = "",
+    val meetingLast: Long = 0,
+    val members: List<LinkNode.Member> = emptyList(),
+    val error: String = "",
+)
+
+/**
+ * AniBox Link on the phone and the Shield (0.40.0, map I42): keeps the group key (encrypted with the Android Keystore,
+ * never in the Sync folder), the linked devices, and the [LinkNode] while AniBox is in use (the Shield keeps it on all
+ * the time: [LinkService]). What this device offers: `host:<id>` (its Share my files server) and `smb:<address>` (the
+ * Shield's own shared drives, when they answer on this device's home address).
+ */
+class LinkRepo(
+    private val app: Context,
+    private val settings: AppSettings,
+    private val scope: CoroutineScope,
+    private val home: HomeBase,
+    private val share: ShareMyFiles,
+) {
+    private val prefs = app.getSharedPreferences("link", Context.MODE_PRIVATE)
+    private val membersFile = java.io.File(app.filesDir, "link-members.json")
+    private val tv = app.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
+    private val _state = MutableStateFlow(LinkState())
+    val state: StateFlow<LinkState> = _state.asStateFlow()
+    @Volatile private var node: LinkNode? = null
+    @Volatile private var smbSelf: String = ""
+    @Volatile private var router: Upnp.Result? = null
+    private var background: Job? = null
+    private var visible = 0
+    private var stopJob: Job? = null
+
+    /** Something still uses the link with AniBox in the background (a download): phones keep it on until done. */
+    @Volatile var busy: () -> Boolean = { false }
+
+    // -- settings (defaults: the Shield keeps it on, opens the port and passes data along; phones don't) ----------
+    var on: Boolean
+        get() = prefs.getBoolean("on", true)
+        set(v) { prefs.edit { putBoolean("on", v) }; sync(true) }
+    var meetingPoint: Boolean
+        get() = prefs.getBoolean("meeting_point", true)
+        set(v) { prefs.edit { putBoolean("meeting_point", v) }; sync(true) }
+    var relay: Boolean
+        get() = prefs.getBoolean("relay", tv)
+        set(v) { prefs.edit { putBoolean("relay", v) }; sync(true) }
+    var openPort: Boolean
+        get() = prefs.getBoolean("open_port", tv && home.available())
+        set(v) { prefs.edit { putBoolean("open_port", v) }; sync(true) }
+    var keepOn: Boolean
+        get() = prefs.getBoolean("keep_on", tv)
+        set(v) { prefs.edit { putBoolean("keep_on", v) }; sync(true) }
+
+    fun key(): ByteArray? = prefs.getString("key", "")?.takeIf { it.isNotEmpty() }?.let { Secrets.decrypt(it) }
+        ?.let { LinkCrypto.unhex(it) }?.takeIf { it.size == 32 }
+
+    private fun saveKey(g: ByteArray) = prefs.edit(commit = true) { putString("key", Secrets.encrypt(LinkCrypto.hex(g))) }
+
+    /** This device's own device key for the link (0.42.0; private, encrypted with the Keystore: INFO carries its public half). */
+    private fun identity(): ByteArray = synchronized(this) {
+        prefs.getString("identity", "")?.takeIf { it.isNotEmpty() }?.let { runCatching { Secrets.decrypt(it) }.getOrNull() }
+            ?.let { LinkCrypto.unhex(it) }?.takeIf { it.size == 32 }
+            ?: LinkCrypto.random(32).also { k -> prefs.edit(commit = true) { putString("identity", Secrets.encrypt(LinkCrypto.hex(k))) } }
+    }
+
+    /** Old link keys kept for devices that were off when a device was removed, and the removed ids (0.42.0; encrypted). */
+    private fun catchup(): JSONObject = prefs.getString("catchup", "")?.takeIf { it.isNotEmpty() }
+        ?.let { s -> runCatching { JSONObject(Secrets.decrypt(s)) }.getOrNull() } ?: JSONObject()
+
+    private fun saveCatchup(c: JSONObject) = prefs.edit(commit = true) { putString("catchup", Secrets.encrypt(c.toString())) }
+
+    /** The key, made now when this device has none (it is the first of a new group). */
+    fun keyOrNew(): ByteArray = synchronized(this) {
+        key() ?: LinkCrypto.random(32).also { saveKey(it); DebugLog.i("link", "A new link key was made for your devices") }
+    }
+
+    private fun members(): JSONObject = try { JSONObject(membersFile.readText()) } catch (_: Exception) { JSONObject() }
+
+    private fun saveMembers(m: JSONObject) {
+        try {
+            val tmp = java.io.File(membersFile.parentFile, membersFile.name + ".tmp")
+            tmp.writeText(m.toString())
+            tmp.renameTo(membersFile)
+        } catch (e: Exception) {
+            DebugLog.w("link", "The device list wasn't saved", e)
+        }
+    }
+
+    /**
+     * Linking gave this key ([nearbyId], [name], [kind], [address]: the device linked with). When it differs from this
+     * device's key, the devices connected now get it too ([LinkNode.handOver]), so joining two groups keeps them together.
+     */
+    fun adopt(g: ByteArray, nearbyId: String = "", name: String = "", kind: String = "", address: String = "") {
+        if (g.size != 32) return
+        scope.launch {
+            synchronized(this@LinkRepo) {
+                if (!g.contentEquals(key())) {
+                    node?.let { n -> runCatching { n.handOver(g) } }
+                    saveKey(g)
+                    DebugLog.i("link", "This device now uses the link key of ${name.ifEmpty { "the other device" }}")
+                }
+                if (nearbyId.isNotEmpty()) {
+                    val m = members()
+                    val id = LinkCrypto.hex(LinkCrypto.deviceId(nearbyId))
+                    val e = m.optJSONObject(id) ?: JSONObject()
+                    // linked again by hand: its device key is learned anew, and a removal of it no longer counts here
+                    e.remove("pk")
+                    val c = catchup()
+                    if (c.optJSONObject("banned")?.has(id) == true) { c.getJSONObject("banned").remove(id); saveCatchup(c) }
+                    if (e.optString("name").isEmpty()) e.put("name", name.take(60))
+                    if (e.optString("kind").isEmpty()) e.put("kind", kind)
+                    val addrs = org.json.JSONArray()
+                    if (QrCode.isIpv4(address)) addrs.put("$address:${LinkWire.PORT}")
+                    e.optJSONArray("addrs")?.let { a -> for (i in 0 until a.length()) if (addrs.length() < 8) addrs.put(a.optString(i)) }
+                    e.put("addrs", addrs)
+                    m.put(id, e)
+                    saveMembers(m)
+                }
+                syncNow(true)
+            }
+        }
+    }
+
+    /** (this device's key, how many devices it's linked with) for a code check it makes, or null (no key, or off). */
+    fun offer(): Pair<ByteArray, Int>? {
+        if (!on) return null
+        val g = key() ?: return null
+        return g to members().length()
+    }
+
+    /**
+     * The key to hand to a device whose code fitted here. [offer]/[count]: that device's own key and how many devices
+     * it's linked with; the side with more linked devices keeps its key, so linking in any order keeps one group.
+     */
+    fun keyFor(offer: ByteArray?, count: Int): ByteArray? {
+        if (!on) return null
+        val mine = key()
+        if (offer != null && offer.size == 32 && !offer.contentEquals(mine) && (mine == null || count > members().length())) {
+            adopt(offer)
+            return offer
+        }
+        return keyOrNew().also { sync() }
+    }
+
+    /** The QR code's link fields (lk = the key, li = this device's id), or null while the link is off. */
+    fun qrFields(): Pair<String, String>? = if (!on) null else LinkCrypto.hex(keyOrNew()) to settings.nearbyId
+
+    /** A QR code's text: adopt its key when it carries one. */
+    fun fromQr(text: String) {
+        val o = try { JSONObject(text) } catch (_: Exception) { return }
+        val g = LinkCrypto.unhex(o.optString("lk"))?.takeIf { it.size == 32 } ?: return
+        if (!on) return
+        adopt(g, o.optString("li"), o.optString("pc"), o.optString("lt").ifEmpty { "pc" }, o.optString("address"))
+    }
+
+    /** [qr] (this device's QR text) with the link fields added (lk, li, lt), or as it is while the link is off. */
+    fun withQr(qr: String?): String? {
+        if (qr == null) return null
+        val (k, id) = qrFields() ?: return qr
+        return try {
+            JSONObject(qr).put("lk", k).put("li", id).put("lt", if (tv) "tv" else "phone").toString().also { sync() }
+        } catch (_: Exception) { qr }
+    }
+
+    // -- running it ---------------------------------------------------------------------------------------------------
+    /** The app is in use (an activity is visible): phones run the link only then (and 5 minutes after). */
+    fun watch(application: Application) {
+        application.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
+            override fun onActivityStarted(a: Activity) { synchronized(this@LinkRepo) { visible++; stopJob?.cancel() }; sync() }
+            override fun onActivityStopped(a: Activity) {
+                synchronized(this@LinkRepo) {
+                    visible = (visible - 1).coerceAtLeast(0)
+                    if (visible == 0 && !keepOn) {
+                        stopJob?.cancel()
+                        stopJob = scope.launch {
+                            delay(5 * 60_000L)
+                            while (runCatching { busy() }.getOrDefault(false)) delay(60_000L) // a download still uses it
+                            synchronized(this@LinkRepo) { stopJob = null }
+                            sync()
+                        }
+                    }
+                }
+            }
+            override fun onActivityCreated(a: Activity, b: Bundle?) {}
+            override fun onActivityResumed(a: Activity) {}
+            override fun onActivityPaused(a: Activity) {}
+            override fun onActivitySaveInstanceState(a: Activity, b: Bundle) {}
+            override fun onActivityDestroyed(a: Activity) {}
+        })
+    }
+
+    private fun wanted(): Boolean = on && key() != null && (keepOn || visible > 0 || stopJob?.isActive == true)
+
+    /** Starts or stops the link to match the settings (off the main thread: starting binds sockets). */
+    fun sync(restart: Boolean = false) {
+        scope.launch { syncNow(restart) }
+    }
+
+    @Synchronized
+    private fun syncNow(restart: Boolean) {
+        val want = wanted()
+        var n = node
+        if (n != null && (restart || !want)) {
+            n.stop()
+            if (!want) closeRouterPort(n.port) // switched off: the router's port is taken back (0.41.0)
+            node = null
+            n = null
+            background?.cancel()
+        }
+        if (want && n == null) {
+            val g = key() ?: return
+            try {
+                n = LinkNode(
+                    g, settings.nearbyId, home.deviceName(), if (tv) "tv" else "phone", BuildConfig.VERSION_NAME,
+                    targets = ::target, offersFn = ::offers, onMembers = ::saveMembers, onKey = ::saveKey,
+                    members = members(), meetingPoint = meetingPoint, relay = relay,
+                    identity = identity(), catchup = catchup(), onCatchup = ::saveCatchup,
+                )
+                n.start()
+                node = n
+                _state.value = _state.value.copy(error = "")
+                background = scope.launch { backgroundLoop(n) }
+            } catch (e: Exception) {
+                DebugLog.w("link", "AniBox Link couldn't start", e)
+                _state.value = _state.value.copy(error = e.message ?: e.toString())
+            }
+        }
+        // 0.41.0: on every device with "Keep the link on" (phones too: without the service Android stops the app
+        // soon after it's closed, and the switch did nothing there)
+        LinkService.update(app, want && keepOn)
+        refreshState()
+    }
+
+    /** Takes the router's port back when this device had it opened (in the background). */
+    private fun closeRouterPort(port: Int) {
+        if (router?.open != true || port <= 0) return
+        router = null
+        scope.launch { runCatching { Upnp.closePort(port) } }
+    }
+
+    /** Is [port] a local port of the link that still works (one [smbVia] or [hostVia] gave out)? */
+    fun forwardAlive(port: Int): Boolean = node?.forwardAlive(port) == true
+
+    private suspend fun backgroundLoop(n: LinkNode) {
+        while (scope.isActive && n.running) {
+            try {
+                val own = home.ownAddress()
+                smbSelf = if (home.available() && QrCode.isIpv4(own) && ShareAccess.answers(own, 1500)) own else ""
+                if (openPort && QrCode.isIpv4(own)) {
+                    val r = Upnp.openPort(n.port, own)
+                    router = r
+                    n.mapped = if (r.open && r.outside.isNotEmpty()) InetSocketAddress(r.outside, n.port) else null
+                    if (!r.open) DebugLog.i("link", "Router port: ${r.state} (${r.error})")
+                } else {
+                    if (router?.open == true) Upnp.closePort(n.port) // turned off: the router's port is taken back at once
+                    router = null
+                    n.mapped = null
+                }
+            } catch (e: Exception) {
+                DebugLog.w("link", "Link background check: ${e.message}")
+            }
+            for (i in 0 until 30) {
+                if (!n.running) return
+                refreshState()
+                delay(10_000)
+            }
+        }
+    }
+
+    fun refreshState() {
+        val n = node
+        val m = n?.meeting ?: JSONObject()
+        _state.value = LinkState(
+            linked = key() != null, on = on, running = n?.running == true, meetingPoint = meetingPoint, relay = relay,
+            openPort = openPort, keepOn = keepOn, port = n?.port ?: 0, public = n?.public?.let { LinkWire.addrText(it) }.orEmpty(),
+            router = router, meetingOk = m.optDouble("ok", 0.0) > 0 && m.optDouble("ok", 0.0) >= m.optDouble("last", 0.0) - 60,
+            meetingError = m.optString("error"), meetingLast = (m.optDouble("last", 0.0) * 1000).toLong(),
+            members = n?.members() ?: members().let { o -> o.keys().asSequence().map { k ->
+                val e = o.optJSONObject(k) ?: JSONObject()
+                LinkNode.Member(k, e.optString("name").ifEmpty { k }, e.optString("kind"), "offline", false, "", emptyList())
+            }.toList() },
+            error = _state.value.error,
+        )
+    }
+
+    private fun offers(): List<String> {
+        val out = ArrayList<String>()
+        if (share.state.value.running) out += "host:" + share.id
+        if (smbSelf.isNotEmpty()) out += "smb:$smbSelf"
+        return out
+    }
+
+    private fun target(name: String): InetSocketAddress? = when {
+        name == "host:" + share.id && share.state.value.running ->
+            InetSocketAddress(java.net.InetAddress.getLoopbackAddress(), io.github.patschgoo.anibox.net.HostShareServer.PORT)
+        name.startsWith("smb:") && smbSelf.isNotEmpty() && name.substring(4) == smbSelf -> InetSocketAddress(smbSelf, 445)
+        else -> null
+    }
+
+    /** A local port that leads to the shares of [host] (its home addresses [hints]) through a linked device, or null. */
+    fun smbVia(host: String, hints: List<String>): Int? {
+        val n = node ?: return null
+        val addrs = (listOf(host) + hints).map { it.trim() }.filter { QrCode.isIpv4(it) }.distinct()
+        for (a in addrs) {
+            val p = n.offering("smb:$a").firstOrNull() ?: n.knownOffering("smb:$a").firstOrNull() ?: continue
+            n.want(p.hexId)
+            DebugLog.i("link", "The shares of $host are reached through ${p.label()} (AniBox Link)")
+            return n.forward(p.hexId, "smb:$a")
+        }
+        return null
+    }
+
+    /** A local port that leads to [h]'s Share my files server through AniBox Link, or null. */
+    fun hostVia(h: HostInfo): Int? {
+        val n = node ?: return null
+        val p = n.offering("host:" + h.id).firstOrNull() ?: n.knownOffering("host:" + h.id).firstOrNull() ?: return null
+        n.want(p.hexId)
+        return n.forward(p.hexId, "host:" + h.id)
+    }
+
+    /** Removes devices; returns the names reached, missed and (of the missed) the ones that catch up later. Blocking (up to 4 s). */
+    fun remove(ids: List<String>): LinkNode.Removed? {
+        val n = node ?: return null
+        return n.remove(ids).also { refreshState() }
+    }
+
+    /** Leaves the link on this device (the key and the device list are deleted here only). */
+    @Synchronized
+    fun forget() {
+        node?.let { it.stop(); closeRouterPort(it.port) }
+        node = null
+        background?.cancel()
+        prefs.edit(commit = true) { remove("key"); remove("catchup") }
+        membersFile.delete()
+        sync()
+    }
+
+    /** "Start a link here": the first device of a new group. */
+    fun startHere() {
+        keyOrNew()
+        sync(true)
+    }
+}
