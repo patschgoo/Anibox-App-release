@@ -1,0 +1,501 @@
+# AniBox help for the TV and phone app (English). de.md has the same topics, groups and screens.
+# "# group id | Name"; "## topic-id | Title" then "group:", "screens:" (home, library, show, review,
+# settings, player, channels, setup), "only: tv|phone" (left out = both), "words:" and "see:" lines;
+# "> one-line answer"; numbered steps; "- good to know". "[tv]" or "[phone]" at the start of a step or
+# a note keeps it to that device. "-> home|library|review|settings" at the end adds a "Take me there"
+# button. **bold** = a button or page name as the app shows it. "## news:<version> | Title" lists
+# what's new in that version. Examples use made-up names and addresses only.
+
+# group start | Start here
+# group watching | Watching
+# group channels | Channels
+# group away | Away from home
+# group shield | The Shield
+# group lists | Lists and Plex
+# group fix | Fix things
+
+## start | Getting started
+group: start
+screens: home, setup
+words: begin first new install setup connect sync folder qr code pc welcome
+> AniBox reads the library from an "AniBox Sync" folder on one of your drives. Connect to it once.
+1. On the PC: AniBox → **Settings → Phone app** → pick a folder on one of the Shield's drives.
+2. [phone] Open AniBox here and tap **Scan the QR code**, then point the camera at the code on the PC.
+2. [tv] On the Shield, choose **Use this device's own drives**: no password, the videos don't go over the network.
+3. [phone] Type the share's **User name** and **Password** once. The Shield shows them under Settings → Device Preferences → Storage → Transfer files over local network.
+4. Your shows appear on **Home** and in **Library**. -> home
+- [tv] No PC at all? **Start without a PC** makes the sync folder on the first drive, and this device keeps the library itself.
+- [phone] No camera? **Paste the code's text** or **Type it in** (as Windows shows the folder: \\NAME\Share\Folder).
+- Another AniBox on the same Wi-Fi shows up at the top as **Use the library from …**. Or type its 6-digit code.
+- The password stays on this device, sealed with a key only this device has. It never goes into the sync folder.
+see: sync, homebase, away, link
+
+## link | Link your phone, Shield and PC
+group: start
+screens: setup, settings
+words: link pair pairing connect code qr wifi find shield pc phone folder pick drive
+> AniBox on the Shield, your phones and the PC find each other on your Wi-Fi while they're open.
+1. On the device that already has the library: **Settings → Link a phone or PC** shows a QR code, its name, address and a 6-digit code.
+2. [phone] In the setup, tap **Use the library from …** under "Found on your Wi-Fi", scan the QR code or type the code.
+2. [tv] In the setup, choose **Use this device's own drives**, or **Pick the folder** to choose the drive and folder with the remote.
+3. [phone] Only the share's password is asked, once. Wrong folder? **Pick the folder** lists the share's folders.
+- The QR code and the code say where the library is, never a password.
+- Don't want to be seen? Turn off **Show this device to your other devices** in Settings.
+see: start, addresses
+
+## sync | How this device and the PC stay in step
+group: start
+screens: home, settings
+words: sync synced pc progress watched journal newest library json update offline
+> The PC writes the library into the sync folder; this device writes what you watch next to it.
+1. **Sync now** on Home or in **Settings → Sync folder** reads the newest library. -> settings
+2. What you watch here is written into the sync folder; the PC reads it the next time it runs.
+- The newest place wins on every device. Syncing never marks an episode as not watched; only you do that, by hand.
+- "Not synced": the library from the last sync is still shown, and what you watch is kept and sent later.
+- "Update the app": the PC's AniBox is newer than this app. See Updates.
+- Matches, locks and approvals you make here also go to the PC.
+see: start, review, updates
+
+## homebase | Let the Shield keep the library
+group: shield
+screens: settings
+only: tv
+words: home base shield keep library scan drives without pc libraries match recognise
+> The Shield can read its own drives, recognise the shows and write the library for your phones itself.
+1. **Settings → Library on this device** → switch on **This device keeps the library**. -> settings
+2. **Libraries …**: tick the folders that hold your shows or films, say what each holds, which title language it uses and how folders become shows: **One per folder** (subfolders belong to the show) or **Every video folder** (each folder with videos is its own show).
+3. **Save and scan**. Later it reads the drives again about once a day while AniBox is open, or when you press **Scan now**.
+4. **Show the phone code**: scan it with the phone app to add a phone.
+- The first run downloads the anime lists (about 60 MB, then once a week).
+- Only show names are looked up online (AniList, Kitsu, Wikidata). Your video files are only read.
+- When the PC runs, it still writes the library; shows the Shield found keep their place.
+see: review, infofiles, start
+
+## library | Find your way around the Library
+group: start
+screens: library
+words: library search filter sort language dub sub watched kind anime series movies ova
+> The chips at the top switch between Anime, Series and Movies; **Filter** narrows it down.
+1. Open **Library**. -> library
+2. [tv] **Search** in the menu on the left opens the search box.
+2. [phone] Tap the magnifier to search by English or Japanese title.
+3. **Filter**: library, type (OVAs, Specials, ONAs …), watched, language (German dub, English subtitles …) and the order.
+- **Clear** in the filter sets everything back.
+see: show
+
+## surprise | Let AniBox pick a show (Surprise me)
+group: start
+screens: home, library
+words: surprise random pick dice roll reroll re-roll choose decide what to watch shuffle
+> The dice at the top of Home and Library picks one show at random from the libraries you choose.
+1. [tv] Go up to the top of **Home** or **Library** and choose the dice.
+1. [phone] Tap the dice at the top of **Home** or **Library**.
+2. Choose one or more libraries, or **All libraries**. Switch on **Include shows I've already watched** if those may come up too.
+3. **Pick a show**. Then **Play**, **Show info**, or **Re-roll** for another one.
+- Without the switch, shows where every episode is watched stay out; ones you started still come up and Play goes on where you stopped.
+- Re-roll doesn't show the same show twice until all the others had their turn. A kids profile only gets its own shows.
+see: library, show
+
+## show | A show's page
+group: start
+screens: show
+words: show page episodes resume play from the start mark watched more not on your drives missing tracking more like this similar recommendations
+> Everything for one show: play, episodes, your lists and what's missing.
+1. **Resume** goes on where you stopped; **From the start** plays the first episode.
+2. Pick an episode to play it, or use **More** to mark it as watched or not watched.
+3. [phone] **On TV** plays it on the TV through CastApp. **Download to this phone** keeps it for offline.
+- The TV line says whether the TV plays it as it is, or why not.
+- **Not on your drives** lists other seasons, OVAs and films of the show.
+- **More like this** at the end lists similar shows, yours first. Switch between **All**, **On my server**, **New to me** and **Server + my services** (the services you ticked in Where to watch).
+- **Match and lock** shows the MyAnimeList match and the lock. See Check matches on the Review tab.
+see: player, castapp, downloads, review
+
+## player | Watching an episode
+group: watching
+screens: player
+words: player play pause skip opening ending sleep timer next up still watching tracks sound subtitles buttons remote
+> The player remembers your place, skips openings and plays the next episode by itself.
+1. [tv] OK pauses, Left and Right jump 10 seconds, Up or Down shows the buttons, Back closes.
+1. [phone] Tap the picture to show the buttons.
+2. **Sound** and **Subtitles** pick the track for this episode.
+3. **Skip opening** / **Skip ending** shows while they play.
+4. **Sleep timer**: after some minutes or at the end of this episode.
+- After three episodes in a row AniBox asks **Still watching?**.
+- [phone] Leave the app while playing and the video goes on in a small window.
+- [phone] On mobile data AniBox asks first: **Play on mobile data**.
+see: langs, skip, subsonline
+
+## langs | Sound and subtitle languages
+group: watching
+screens: settings, player
+words: audio sound subtitles language dub sub japanese german english track auto always off
+> Pick your languages once; AniBox chooses the right sound and subtitles for every episode.
+1. **Settings → Playback → Audio languages** and **Subtitle languages**: best first. -> settings
+2. **Subtitles**: **Auto** shows subtitles in your languages unless the sound already is that language; **Always** or **Off**.
+- None picked = the same as AniBox on the PC.
+see: player, subsonline
+
+## skip | Skip openings and endings
+group: watching
+screens: settings, player
+words: skip opening ending intro outro credits op ed
+> A **Skip** button shows during openings and endings, or AniBox skips them by itself.
+1. **Settings → Playback**: **Skip openings by themselves** and **Skip endings by themselves**. -> settings
+- It uses the openings and endings the PC found (chapters, or the PC's **Find opening and ending**).
+see: player
+
+## subsonline | Subtitles online
+group: watching
+screens: player, settings
+words: subtitles online search jimaku opensubtitles key download missing
+> When an episode has no subtitles in your language, the player can look for them online.
+1. **Settings → Subtitles online → Set up on your phone**: scan the code and type your keys on the phone. -> settings
+2. While playing: open **Subtitles** → **Find subtitles online …** and pick one.
+- Jimaku has Japanese subtitles for anime; OpenSubtitles many languages. Both are free and optional.
+- Your keys stay sealed on this device; they don't go to the PC or the sync folder.
+see: langs
+
+## profiles | Who's watching and PINs
+group: watching
+screens: settings
+words: profile profiles who family kids pin user
+> Each profile has its own progress; profiles come from AniBox on the PC.
+1. **Settings → Who's watching**: pick the profile. -> settings
+2. **Ask who's watching at start** asks every time AniBox opens.
+- A profile with a PIN asks for it. A kids profile only sees its own shows.
+see: sync
+
+## channels | Your channels
+group: channels
+screens: home, channels
+words: channel channels tv live tune guide up down missed repeat new off air break breaks retro back to live
+> Make channels in AniBox on the PC; here you tune in and the episode is already running.
+1. On **Home**, under **Your channels**, pick a channel. -> home
+2. [tv] Channel up and down on the remote switch channels.
+2. [phone] Next and previous switch channels.
+3. **Missed it?** plays what just ended from the start.
+- Breaks, the logo and the retro look you set on the PC play here too.
+- Pausing doesn't move the channel: you go on behind it. **Back to live** jumps to where it is now.
+- **New** and **Repeat** say whether an episode airs for the first time.
+see: plexlive
+
+## plexlive | Your channels in Plex Live TV
+group: channels
+screens: settings, channels
+only: tv
+words: plex live tv dvr tuner hdhomerun xmltv guide link 8484 channels not found black picture
+> The Shield acts as a TV tuner for Plex, so your channels show up in Plex's Live TV, also away from home.
+1. **Settings → Your channels in Plex** → switch on **Show my channels in Plex**. -> settings
+2. In Plex Web on the PC: **Settings → Live TV & DVR → Set up Plex DVR**.
+3. **Don't see your device?** → type the address the card shows (for example 192.168.1.20:8484) and Connect.
+4. As the guide, choose **XMLTV guide** and type the guide address from the card (it ends in /xmltv.xml).
+5. Keep the channels ticked, then open **Live TV** in Plex.
+- A notification shows while it runs: leave it, AniBox has to keep running for Plex.
+- Sound Plex can't take is turned into AAC on the Shield; your files stay as they are.
+- No subtitles reach Plex Live TV, and 10-bit H.264 (Hi10P), AV1, VP9, MPEG-2 or XviD videos show a black picture there.
+- Two Plex viewers at once; a third gets "no tuner available".
+see: plextrouble, channels, burnin
+
+## plextrouble | Plex Live TV doesn't work
+group: fix
+screens: settings
+only: tv
+words: plex live tv tuner not found doesn't work black no picture no sound guide empty 503 busy test
+> Test the tuner on the Shield first: it checks everything without Plex.
+1. **Settings → Your channels in Plex → Test the tuner** (about 10 seconds). -> settings
+2. "The tuner doesn't answer": switch **Show my channels in Plex** off and on again.
+3. "No channels yet": make a channel in AniBox on the PC, then **Write now** in its **Phone app** settings.
+4. "Both tuners are in use": Plex is watching or recording; test again later.
+5. Still stuck: **What happened last** on the card says what Plex asked for. Then **Settings → Something not working? → Send debug info**.
+- Plex doesn't find the Shield: type its address with :8484 yourself; Plex's search often misses tuners.
+- The guide stays empty: check the guide address ends in /xmltv.xml, then in Plex refresh the guide.
+see: plexlive, checksetup
+
+## burnin | Subtitles in Plex Live TV (test)
+group: channels
+screens: settings
+only: tv
+words: subtitles burn in burned plex live tv test speed picture
+> Plex Live TV drops separate subtitles. This test checks whether the Shield can draw them into the picture fast enough.
+1. **Settings → Subtitles in the picture (test) → Start the test**. -> settings
+2. Pick a show (styled subtitles are at the top). The test uses its first episode.
+3. Read the result: "It keeps up", "Just about" or "It can't keep up". **Watch the sample** shows a minute of it.
+- For a real result, play something in Plex on another device while the test runs.
+see: plexlive
+
+## castapp | Play on the TV with CastApp
+group: watching
+screens: show
+only: phone
+words: tv cast castapp play on tv shield television queue
+> The phone sends the episodes to CastApp TV on the Shield; the TV plays them from your drives.
+1. Install CastApp on this phone and CastApp TV on the Shield.
+2. Open a show and tap **On TV**, then pick the TV in CastApp's sheet.
+3. **Playing on TV** shows in the notification; **Stop** ends it.
+- What you watch on the TV counts here like any episode.
+- The show page says when the TV can't play a file (sound, subtitles or picture).
+see: show, convert
+
+## downloads | Downloads for offline
+group: away
+screens: show
+only: phone
+words: download offline plane mobile data storage remove
+> Keep episodes on the phone to watch without your home network.
+1. Open a show and use **Download to this phone** on an episode (best on home Wi-Fi).
+2. Downloaded episodes say **On this phone** and play from there first.
+3. **Remove the download** frees the space again.
+see: away
+
+## away | Watch away from home
+group: away
+screens: settings, setup
+words: away tailscale vpn mobile data outside travel remote address home 100. link anibox link anywhere router port
+> Your videos stay on the drives at home. Away from home the phone reaches them through **AniBox Link**, built in: nothing to install, no account.
+- Link this phone with the Shield once (its QR code or 6-digit code). From then on they find each other on any network, encrypted, and nobody else gets an answer. **Settings → AniBox Link** shows how each device is reached. -> settings
+- On the Shield, leave **Ask the router to open a port** on. On a FRITZ!Box also tick “Permit independent port sharing” for the Shield once; then your phone reaches it even on strict mobile networks.
+- When two devices can't reach each other directly, a third one passes the data along (the Shield does by default).
+- Lost a phone? **Remove** it in Settings → AniBox Link: your other devices get a new key.
+Tailscale still works as well, as another way:
+1. Install Tailscale on the Shield and on this phone, with the same account.
+2. On the Shield, turn on **Subnet routing** for your home network in Tailscale.
+3. Turn Tailscale on here before you leave home.
+4. Optional: **Settings → Host addresses** keeps a **Home address** and a **Tailscale address** for the Shield. -> settings
+- The app tries both at once and uses whichever answers: the home one at home, the Tailscale one away.
+- Settings says how it's connected: "through your home network" or "through Tailscale".
+- On mobile data an episode needs about 0.3 to 1.7 GB; downloads at home save data.
+see: downloads, addresses
+
+## addresses | The Shield isn't found
+group: fix
+screens: settings, setup
+words: address ip not found can't find name host share sign in password wrong guest network
+> Phones often can't look up the Shield's Windows name. Type its address once.
+1. **Settings → Host addresses** → the Shield → type its **Home address**, for example 192.168.0.20. -> settings
+2. Your router's list of devices shows the address.
+3. Asked for a user name and password again? **Sign in again** behind the dots in **Sync folder**.
+- [phone] At home use your Wi-Fi (not a guest network). Away from home, see Watch away from home.
+see: away, checksetup
+
+## review | Check matches on the Review tab
+group: lists
+screens: review, show
+words: review match matches approve later wrong change myanimelist lock semi locked open ask first
+> Make sure each folder is matched to the right MyAnimeList entry. What you decide here goes to the PC.
+1. Open **Review**. -> review
+2. Pick a pile: **Needs a look**, **Later** or **Approved**.
+3. **Approve** if the entry fits the folder, **Later** to come back, or **Change match** to pick another one.
+- On a show's page, **Match and lock** sets the lock: **Open** (may change), **Semi-locked** (only adds what's missing) or **Locked** (changes nothing).
+- **Ask first**: every change to that show needs a separate yes.
+- These change only AniBox's own lists, never your files.
+see: show, infofiles
+
+## lists | MyAnimeList, AniList and Plex
+group: lists
+screens: settings, show
+words: myanimelist anilist mal plex sign in tracking count watched marks list
+> Sign in on this device, and episodes you finish here count up on your lists.
+1. **Settings → Your lists and Plex → Sign in with your phone**: scan the code and sign in on the phone. -> settings
+2. Switch on **Count watched episodes on …** for each list.
+3. Plex: **Sign in with a code** and type it at plex.tv/link.
+4. **Sync watched marks now** marks watched in both AniBox and Plex.
+- Progress only counts up and only for shows whose match is sure. Nothing is removed from your lists.
+- On a show's page, **Tracking** shows and edits the entry.
+see: review
+
+## infofiles | Info files for Plex from the Shield
+group: shield
+screens: settings
+only: tv
+words: info files nfo plex nfo series agent write test show undo
+> The Shield can put the info files Plex's "Plex NFO Series" agent reads next to your episodes.
+1. **Settings → Info files for Plex → Pick a test show**. -> settings
+2. Check the preview, then write. Refresh that show in your Plex library with info files and look at it.
+3. **It looks right**: now whole libraries can get info files. **Undo the test** takes them back.
+- Only approved shows get files; locked shows get nothing. Files the PC wrote are never replaced.
+see: review, homebase
+
+## extras | New episodes, what's missing and statistics
+group: lists
+screens: home, show
+words: new episodes airing out missing statistics stats collections streak
+> Home shows new episodes that are out, your collections and what you watched.
+- **New episodes out**: air dates from AniList for shows you watch.
+- Pinned collections from the PC show as rows on Home.
+- **What you watched**: episodes, hours and your streak, at the bottom of Home.
+- A show's **Not on your drives** lists its other seasons, OVAs and films.
+see: show
+
+## where | Where to watch (streaming services)
+group: lists
+screens: show, library, home, settings
+words: where to watch streaming netflix crunchyroll disney prime service country tmdb justwatch plan to watch
+> A show's page says which streaming services in your country have it. A button opens the service's app.
+1. **Settings → Where to watch**: switch it on, then **Set up on your phone** and paste your free TMDB key there. -> settings
+2. Tick **Your services**. **Only my services** leaves out the rest; **Show rent and buy** adds paid offers.
+3. A show's page shows **Where to watch in** your country, and which episodes aren't on your drives. -> library
+4. Search in **Library** also lists shows you don't have; open one for **Add to Plan to watch**. -> library
+- It starts with the country and services you picked in AniBox on the PC. The TMDB key stays on this device.
+- **Now on your services** on Home: something from your Plan to watch or What's missing arrived on one of yours.
+- Data from JustWatch, through TMDB.
+see: lists, extras
+
+## convert | A video doesn't play
+group: fix
+screens: player, show, settings
+words: doesn't play error black stutter hi10p 10bit codec hardware decoding dts truehd sound convert
+> Most problems are the video's format. Try software decoding, or let the PC make a TV copy.
+1. **Settings → Playback → Hardware decoding**: switch it off and try the episode again. -> settings
+2. [phone] Sound or picture the TV can't play (DTS, TrueHD, 10-bit H.264): play it on the TV from AniBox on the PC instead. It converts the sound while the TV plays and can make a TV copy (**Make copies**).
+2. [tv] Still no picture: AniBox on the PC can make a TV copy of the show (**Make copies** on the show's TV section).
+- A show page's TV line says what the TV can't play.
+see: checksetup, castapp
+
+## checksetup | Check my setup and send debug info
+group: fix
+screens: settings
+words: check setup debug report send problem log help support
+> One button checks the sync folder, the sign-ins, the drives, free space and the tuner.
+1. **Settings → Check my setup → Check now**. -> settings
+2. **Copy the report** or **Send the report**: names and addresses in it are replaced.
+3. Still stuck: **Settings → Something not working? → Send debug info**.
+- No account, no analytics, no crash reports: nothing is sent unless you send it.
+see: addresses, plextrouble
+
+## updates | Updates
+group: fix
+screens: settings
+words: update version new install newer about apk
+> AniBox looks for a new version on GitHub and installs it through Android.
+1. **Settings → About → Look for an update**. -> settings
+2. **Install the update**. Android asks once to allow AniBox to install apps.
+- The update is only installed if its checksum and key match the release.
+see: sync
+
+## news:0.43.0 | A key keeper for AniBox Link
+- New switch in AniBox Link: **This device keeps the keys**. Turn it on for one device that's usually on, like the Shield. Then only that device can hand out a new link key, so a lost phone can't fake one, not even to a device that was off when you removed it. -> away
+- Only one device keeps the keys: turning it on somewhere else moves it there (the old one must be reachable). With the switch off everywhere, the link works as before. If the key keeper is gone for good, link your devices once more. -> away
+
+## news:0.42.0 | Four open points fixed
+- A phone restored from a backup now keeps its settings and Sync folder (it only asks for the shares' password again) and still makes its own id and link. -> sync
+- **Remove** in AniBox Link: devices that were off at the time get the new key when they're back (within 30 days), and the removed device can't pose as one of them. -> away
+- AniBox Link now also works over **IPv6**, so it reaches your devices on more mobile and home connections. No relinking needed after this update. -> away
+
+## news:0.41.0 | Fixes from a full review
+- **AniBox Link**: the Shield can now really open its router port, the linking code can't be worked out from a recording, a link that broke on one side heals at once, and "Keep the link on" works on phones too. Update all your devices together, then link once more. -> away
+- Playing: **Try again** works when the very first episode fails, tuning into a channel near an episode's end no longer marks it watched, and saving your place no longer stutters the picture. -> sync
+- The Sync folder: copies no longer grow without end, the Shield keeps the PC's shows of libraries it doesn't scan, a drive that hiccups during a scan no longer drops shows, and phones no longer make a backup copy on their SD card. -> sync
+- A new phone restored from a backup gets its own id and link instead of the old phone's. More texts in German. -> sync
+
+## news:0.40.0 | AniBox Link: your devices from anywhere
+- **AniBox Link**: your phone, the Shield and the PC reach each other from any network, built in and free: no VPN app, no account. Linking once by QR code or 6-digit code hands over the link key; devices that were never linked get no answer. -> away
+- The Shield keeps the link on, asks the router to open one port and passes data along for your other devices. Your phone uses it while AniBox is open (and for a running download). -> away
+- **Settings → AniBox Link** lists your linked devices and how each is reached, and **Remove** shuts out a lost phone. Devices linked before this version need linking once more. -> away
+
+## news:0.39.0 | Extras online and YouTube
+- A show's **Extras** also shows its official trailer, PVs and openings and endings without credits on YouTube, as far as the PC has found them. Tap one to open it in the YouTube app; nothing is downloaded. With **Show missing extras** on at the PC, the ones not in your folders say "missing". -> show
+- **Where to watch** always shows **YouTube**: free on official channels (they may not play in every country), and to rent or buy where YouTube offers it, following the PC's choice. -> where
+
+## news:0.38.0 | Extras: openings, trailers and bonus videos
+- A show's page has an **Extras** row: openings and endings without credits, trailers and PVs, bonus videos. Tap one to play it; nothing is marked as watched and nothing plays on after it. Library cards say "12 episodes + 3 extras". -> show
+- They come from the PC (1.66), and **Let the Shield keep the library** finds them on the drives too (folders like NCOP, Trailers, Bonus, Extras, and names like NCOP1, PV2, "-trailer"). They never count as episodes. -> homebase
+
+## news:0.37.0 | Shows: one per folder or every video folder
+- **Libraries …** has a new **Shows** choice per library, like on the PC: **One per folder** (everything below a show's folder belongs to it) or **Every video folder** (each folder with videos is its own show, season folders stay with their show). The first time, it follows the PC's choice. -> homebase
+
+## news:0.36.4 | Remove a shared folder
+- **Settings → Share my files → Remove the folder** takes the shared folder out again. Sharing switches off, and your other devices stop seeing its videos after their next sync. Nothing in the folder is changed. -> sync
+
+## news:0.36.3 | Start without a PC works
+- **Start without a PC** and **Make the AniBox Sync folder here** work now. The cause, found with your debug info: one of AniBox's folder-name rules was written in a way Android can't read, so reading the drives stopped before it began.
+- **Copy debug info** next to **Send debug info** (in the setup and in Settings): the report goes onto the clipboard to paste anywhere.
+
+## news:0.36.2 | Setting up without a PC
+- **Pick the folder** and **Start without a PC** no longer close the app. If a step goes wrong, the reason shows on the screen with **Send debug info** right there.
+- An **AniBox Sync** folder that was made but is still empty is found and used, instead of a second one being made.
+- The setup texts no longer assume a PC: the Shield or a phone can keep the library by itself.
+- If AniBox closed by itself last time, it offers **Send debug info** the next time it opens. The report is also saved in the AniBox Sync folder under reports, so the PC can open it.
+
+## news:0.36.1 | Link window and addresses
+- **Link a phone or PC** on a phone held upright: the QR code sits on top and the name, address and code under it, instead of a narrow column broken letter by letter. -> link
+- **Settings → Host addresses**: when a device is listed under an address, you say whether it is the **Home address** or the **Tailscale address** (or **Neither**) instead of typing it again. -> addresses
+
+## news:0.36.0 | Every device a host
+- When the Sync folder can't be reached, AniBox now tries the other copies it knows and says which one it uses. With none reachable, it uses this device's own copy and sends what you watched later. -> sync
+- The Shield keeps a **backup copy** of the Sync folder on its first drive when the Sync folder is on another device (Settings, switch on by default). -> homebase
+- A show whose files are on more than one device names the device on every episode, and greys out what's on a device that's off right now. The Library has a **Plays now** filter. -> library
+- Episodes on the PC's own disks play here too while AniBox is open on the PC with **Share my files** on. -> library
+- **Share my files** on this device (Settings, off until you turn it on): pick a folder, and your other devices play its videos while AniBox is open here, under "From <this device>". Only at home or on your Tailscale. -> sync
+
+## news:0.35.2 | Linking checked by the other device
+- **Link a phone or PC**: the code is now checked by the device that shows it, while you type it. Nothing on the Wi-Fi can work it out any more, and after 5 wrong tries a new code shows. Update every device: older versions can't link with this one. -> link
+
+## news:0.35.1 | Fixes from the final review
+- **Link a phone or PC** shows a new code each time it opens; it only works while that screen is open. A wrong code now says so. Turning the phone keeps the same code, and two devices claiming to be the same one are refused. -> link
+- **Play** follows a changed "Skip filler episodes" at once. 29.97 fps videos switch the TV to 59.94 Hz. -> player
+
+## news:0.35.0 | Fillers, spoiler-free and 24 Hz
+- Filler and recap episodes are marked, and Settings can pass over them and skip recaps and previews. The show page says how much is left. -> skip
+- **Spoiler-free mode** hides titles and pictures of episodes you haven't seen. **Labs** hides the newer extras. -> show
+- Subtitle timing per show: −0.1 s / +0.1 s in the player's subtitle list. **Info** in the player shows the decoder, dropped frames and the buffer. -> player
+- On the TV, **Match the TV to the video's frame rate** switches to 24 Hz for anime, so pans don't judder. -> player
+- Linking asks for the 6-digit code shown on the other device, which proves it's yours. Smart downloads remember what you watched while the app was closed. -> link
+
+## news:0.34.0 | Fixes from the final review
+- A profile without an emoji or photo shows a person symbol instead of a letter. -> profiles
+- Linking shows where a library was found, and a 6-digit code says when no device was seen yet. -> link
+- Kids profiles can't change shows or collections for everyone, and a profile with a PIN hides the Watch Next row on the TV home screen. -> profiles
+- Smart downloads count what the chosen profile watched. Movie night says why it couldn't start, and the limit counts per phone. -> downloads
+
+## news:0.33.0 | Easier linking
+- The Shield now finds its own drives right away. Choose the drive and folder from a list instead of typing them. -> link
+- **Settings → Link a phone or PC** shows a QR code and a 6-digit code. The phone, the Shield and the PC find each other on your Wi-Fi. -> link
+
+## news:0.32.1 | Version in the file name
+- Each release's app file now has its version in the name, like AniBox-0.32.1.apk. AniBox.apk is still there too, so the Downloader address and updates in Settings keep working. -> updates
+
+## news:0.32.0 | More like this and Surprise me
+- A show's page ends with **More like this**: shows AniList recommends, yours first, with All, On my server, New to me or Server + my services. Your pick is kept. -> show
+- The dice at the top of Home and Library picks a show at random from the libraries you choose. -> surprise
+
+## news:0.31.0 | Discover, cast, watch order and Movie night
+- Home shows what's new this season and what AniList recommends because of shows you finished; Discover has every season and your year in anime. -> extras
+- A show's page lists its characters with their voices and a trailer, and the franchise in watch order with what's next. -> show
+- Movie night on the Shield (Settings): friends scan a code, pick episodes in their phone's browser, and they play after what's on now. -> extras
+
+## news:0.30.0 | Your profile, your look, History and picking several shows
+- Home greets you with your profile's picture, frame and banner from the PC. Tap it for your profile page with a few numbers. -> profiles
+- Light or dark, bigger text and Simple mode per profile on this device (Settings → Look). Simple mode hides Review and the lock settings. -> profiles
+- Hold a poster in the Library to pick several shows: change their title, lock, watched state, collection, hide them from a kids profile, check their matches, or see which lack your subtitle languages. -> library
+- Make, rename, pin and delete your own collections, and filter the Library by collection. -> library
+- History lists what you changed on this device, with Undo. -> review
+- On a show's page: Title language, Collections, Watch again (one episode, nothing plays on) and Start again from here. -> show
+
+## news:0.29.0 | Titles you picked on the PC
+- A title language you pick for a show on the PC (Romaji, English or German) now shows here too, also when the Shield keeps the library itself. The second title under a show's name, and in the info files for Plex, is romaji, never Japanese script. -> show
+
+## news:0.28.1 | Your own signing key
+- AniBox is now signed with your own key. Uninstall the older AniBox once on each device, then install this one; after that, updates install normally again. -> updates
+
+## news:0.28.0 | Two subtitle languages
+- **Second subtitle language** in Settings → Player: a second language at the top, the normal subtitles at the bottom, when the episode has both. The player's subtitle list switches between one and two. -> player
+
+## news:0.27.0 | Your subtitle look
+- **Subtitle look** in Settings → Player: size, position, font, colour and background of plain subtitles, the same choices as on the PC. -> player
+
+## news:0.26.0 | Smarter TV and phone
+- On the TV: your shows in the Shield's **Continue watching** row on the home screen; select one and it plays on. -> player
+- **Voice search**: the microphone in Library search, and on the TV the remote's mic button. -> library
+- **Smart downloads** keep the next episodes on the phone and remove watched ones (Settings). -> downloads
+- A **notice** when new episodes of a show you watch arrive. -> extras
+- **AniSkip** openings for episodes without skip marks, and a **Sharper picture** (Anime4K) in Settings → Player. -> skip
+- A **First test** in Settings: try each step and send one report. -> checksetup
+
+## news:0.25.0 | Where to watch
+- **Where to watch**: which streaming services in your country have a show, on its page, in search and on Home. -> where
+- The Library's **Filter** can show only what's on your services. -> where
+
+## news:0.24.0 | Help inside the app
+- A **Help** page with every topic, for the TV and the phone. -> start
+- The **?** next to a page's title opens help for that page; on the TV the menu button of the remote does too. -> library
+- Help in English and German, following the device's language.
