@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-tap linking, the accept settings and this device's name (0.46.0, map I45). German in values-de. -->
+<resources>
+    <string name="ask_title_in">Link with %1$s?</string>
+    <string name="ask_text_in">%1$s (%2$s, %3$s) wants to link with this device. Linked devices reach each other from any network and can use each other\'s library.</string>
+    <string name="ask_digits_in">Both screens should show the same digits:</string>
+    <string name="ask_not_yours">Didn\'t you just tap Link on %1$s, or do the digits differ? Then decline.</string>
+    <string name="ask_accept">Accept</string>
+    <string name="ask_decline">Decline</string>
+    <string name="ask_kind_tv">TV</string>
+    <string name="ask_kind_phone">phone</string>
+    <string name="ask_kind_pc">PC</string>
+    <string name="ask_title_out">Link with %1$s</string>
+    <string name="ask_asking">Asking %1$s …</string>
+    <string name="ask_waiting">Waiting for %1$s to accept (up to a minute).</string>
+    <string name="ask_digits_out">Check that %1$s shows the same digits:</string>
+    <string name="ask_ok">Linked with %1$s.</string>
+    <string name="ask_declined">%1$s said no.</string>
+    <string name="ask_timeout">Nobody answered on %1$s within a minute. Try again, or use its code.</string>
+    <string name="ask_busy">%1$s is busy with another question. Try again in a minute.</string>
+    <string name="ask_off">%1$s has AniBox Link switched off, so nothing was linked. Switch it on there, then try again.</string>
+    <string name="ask_off_here">AniBox Link is switched off on this device. Switch it on in Settings → AniBox Link, then try again.</string>
+    <string name="ask_unreachable">This device couldn\'t reach %1$s. Try again, or use its code.</string>
+    <string name="ask_close">Close</string>
+    <string name="ask_linked_in">Linked with %1$s.</string>
+    <string name="ask_tap_hint">Tap a device to link: it asks there. Older versions need their code.</string>
+    <string name="ask_rename">Rename</string>
+    <string name="ask_rename_title">Name for your other devices</string>
+    <string name="ask_rename_note">What your other AniBox devices call this one. Leave it empty for its own name (%1$s).</string>
+    <string name="ask_rename_save">Save</string>
+    <string name="ask_name_line">This device: %1$s</string>
+    <string name="ask_accept_title">When another device asks to link</string>
+    <string name="ask_accept_ask">Ask me</string>
+    <string name="ask_accept_always">Always accept</string>
+    <string name="ask_accept_ask_note">This device asks you each time, with 6 digits to compare on both screens.</string>
+    <string name="ask_accept_home_note">Accepted by itself only on your home network, for devices on it. Elsewhere this device asks you.</string>
+    <string name="ask_accept_every_note">For %1$d more min, any device on any network this device is on can link with it without asking you.</string>
+    <string name="ask_where_title">Home network</string>
+    <string name="ask_every_confirm_title">Always accept everywhere for 10 minutes?</string>
+    <string name="ask_every_confirm_text">On any network this device is on, also a hotel or café Wi-Fi, any device that asks is linked without asking you, and linked devices can reach your library. After 10 minutes this device asks again outside your home.</string>
+    <string name="ask_every_confirm_yes">Yes, for 10 minutes</string>
+    <string name="ask_home_yes">This network is marked as your home.</string>
+    <string name="ask_home_no">This network isn\'t marked as your home.</string>
+    <string name="ask_home_unknown">This device can\'t tell which network it\'s on right now.</string>
+    <string name="ask_home_by_address">Your router doesn\'t answer UPnP, so this device can\'t be sure it\'s your home and asks you anyway.</string>
+    <string name="ask_home_mark">This is my home</string>
+    <string name="ask_home_unmark">Not my home</string>
+    <string name="ask_home_checking">Checking this network …</string>
+    <string name="ask_every_on">Accept everywhere for 10 min</string>
+    <string name="ask_every_off">Back to home only</string>
+    <string name="ask_both">Nothing was linked: %1$s and this device are both linked with other devices already. To bring them together, choose Leave the link on one of them (Settings → AniBox Link), then link it again.</string>
+    <string name="ask_update">%1$s runs an older AniBox. Update it there, or use its code.</string>
+    <string name="ask_cancelled">Stopped. Nothing was linked.</string>
+    <string name="ask_stop">Stop</string>
+</resources>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The ideas round (0.26.0): voice search, smart downloads, new-episode notices, AniSkip and Anime4K, first test. -->
+<resources>
+    <string name="voice_search">Speak a name</string>
+    <string name="voice_search_hint">Say a show\'s name</string>
+
+    <string name="ideas_aniskip">Skip openings from AniSkip</string>
+    <string name="ideas_aniskip_note">For episodes without skip marks, ask aniskip.com where the opening and ending are. Only the MyAnimeList number and episode number are sent.</string>
+    <string name="ideas_upscale">Sharper picture (Anime4K)</string>
+    <string name="ideas_upscale_off">Off</string>
+    <string name="ideas_upscale_sharp">Sharp</string>
+    <string name="ideas_upscale_soft">Soft</string>
+    <string name="ideas_upscale_light">Light</string>
+    <string name="ideas_upscale_note">Makes older or low-resolution anime look sharper. Needs a strong graphics chip: on the Shield try Light first.</string>
+    <string name="ideas_smart_downloads">Smart downloads</string>
+    <string name="ideas_smart_downloads_note">For shows you downloaded something of: keeps the next episodes on the phone and deletes the watched downloads. New downloads only over Wi-Fi.</string>
+    <plurals name="ideas_ahead">
+        <item quantity="one">%d ahead</item>
+        <item quantity="other">%d ahead</item>
+    </plurals>
+    <string name="ideas_notices">New episode notices</string>
+    <string name="ideas_notices_note">A notice when new episodes of a show you watch turn up in the library.</string>
+    <plurals name="ideas_new_eps">
+        <item quantity="one">%d new episode</item>
+        <item quantity="other">%d new episodes</item>
+    </plurals>
+
+    <string name="first_test_kicker">First test</string>
+    <string name="first_test_intro">Try each step once and say if it works. At the end, copy or send the report.</string>
+    <string name="first_test_count">%1$d of %2$d steps answered</string>
+    <string name="first_test_open">Start the test</string>
+    <string name="first_test_close">Close the test</string>
+    <string name="first_test_look">What to look for: %1$s</string>
+    <string name="first_test_ok">Works</string>
+    <string name="first_test_problem">Problem</string>
+    <string name="first_test_skipped">Skip</string>
+    <string name="first_test_note">What happened? (optional)</string>
+    <string name="first_test_reset">Start again</string>
+
+    <string name="first_test_sync">Library from the sync folder</string>
+    <string name="first_test_sync_do">Open Library and pull down to refresh.</string>
+    <string name="first_test_sync_look">your shows with posters, and the time of the last export.</string>
+    <string name="first_test_play">Play an episode</string>
+    <string name="first_test_play_do">Open a show and play any episode for a minute.</string>
+    <string name="first_test_play_look">picture, sound and subtitles; it continues where you left off.</string>
+    <string name="first_test_skip">Skip the opening</string>
+    <string name="first_test_skip_do">Turn on AniSkip in Settings → Player, then play an episode with an opening.</string>
+    <string name="first_test_skip_look">a Skip opening button during the opening.</string>
+    <string name="first_test_upscale">Sharper picture</string>
+    <string name="first_test_upscale_do">Set Sharper picture to Light in Settings → Player and play an older show.</string>
+    <string name="first_test_upscale_look">a sharper picture with no stutter.</string>
+    <string name="first_test_row">Continue watching row</string>
+    <string name="first_test_row_do">Watch part of an episode, then go to the Shield\'s home screen.</string>
+    <string name="first_test_row_look">the show in the Continue watching row; selecting it plays on.</string>
+    <string name="first_test_voice">Voice search</string>
+    <string name="first_test_voice_do">Tap the microphone in Library search (or hold the remote\'s mic button) and say a show\'s name.</string>
+    <string name="first_test_voice_look">the show in the results.</string>
+    <string name="first_test_castapp">Play on TV</string>
+    <string name="first_test_castapp_do">On the phone, open an episode and pick On TV.</string>
+    <string name="first_test_castapp_look">it plays on CastApp TV and the progress comes back.</string>
+    <string name="first_test_downloads">Smart downloads</string>
+    <string name="first_test_downloads_do">Turn on Smart downloads in Settings and wait on Wi-Fi.</string>
+    <string name="first_test_downloads_look">the next episodes in Downloads.</string>
+    <string name="first_test_notices">New episode notices</string>
+    <string name="first_test_notices_do">Add a new episode of a show you watch on the PC and export again.</string>
+    <string name="first_test_notices_look">a notice on the phone; tapping it opens the show.</string>
+    <string name="first_test_away">Away from home</string>
+    <string name="first_test_away_do">Turn off Wi-Fi, turn on Tailscale, play an episode.</string>
+    <string name="first_test_away_look">it plays over mobile data.</string>
+    <string name="first_test_lists">MyAnimeList / AniList</string>
+    <string name="first_test_lists_do">Finish an episode of a show that is on your list.</string>
+    <string name="first_test_lists_look">the episode count goes up on the website.</string>
+    <string name="first_test_check">Check my setup</string>
+    <string name="first_test_check_do">Open Settings → Check my setup.</string>
+    <string name="first_test_check_look">no red lines, or a clear reason for each.</string>
+</resources>
