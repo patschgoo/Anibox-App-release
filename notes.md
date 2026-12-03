@@ -1,0 +1,3 @@
+- Link with one tap: devices on the same network ask each other "Link with …?" with 4 digits to compare. Press Accept on the other screen.
+- New in Settings → Phones, PCs and TVs: when another device asks to link, Ask me or Always accept, and Always accept only at home or everywhere.
+- Rename this device for your other devices, in the same place.

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copies of the Sync folder (0.36.0, "Every device a host", step 1). -->
+<resources>
+    <string name="copies_using_other">The Sync folder on %1$s can\'t be reached. Using the copy on %2$s.</string>
+    <string name="copies_own_copy">Using this device\'s own copy: the library from the last sync is shown, and what you watch is kept and sent later.</string>
+    <string name="copies_backup">Backup copy on this device\'s drive</string>
+    <string name="copies_backup_note">The Sync folder is on another device. AniBox keeps a copy of it on this device\'s first drive, so your phones still find the library when that device is off.</string>
+    <string name="copies_known">Copies known: %1$s</string>
+    <string name="devices_on">On %1$s</string>
+    <string name="devices_off_one">On %1$s · off right now</string>
+    <string name="devices_group">Plays now</string>
+    <string name="devices_everything">Everything</string>
+    <string name="devices_plays_now">Only what plays now</string>
+    <string name="share_kicker">Share my files</string>
+    <string name="share_switch">Share my files</string>
+    <string name="share_note">Your other devices can play the videos in the folders you pick on this device while AniBox is open here. Only at home or on your Tailscale, with a key kept in the Sync folder. Nothing is changed.</string>
+    <string name="share_pick_first">Pick a folder to share. You can add more.</string>
+    <string name="share_pick">Pick a folder</string>
+    <string name="share_remove">Remove</string>
+    <string name="share_no_picker">This device has no folder picker.</string>
+    <string name="share_host_off">%1$s doesn\'t answer right now. AniBox has to be open there with Share my files on.</string>
+    <string name="share_add">Add a folder</string>
+    <plurals name="share_count_folders">
+        <item quantity="one">%1$d video shared · folders: %2$d</item>
+        <item quantity="other">%1$d videos shared · folders: %2$d</item>
+    </plurals>
+</resources>
