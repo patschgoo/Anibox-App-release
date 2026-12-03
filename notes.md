@@ -1,0 +1,1 @@
+- Link from anywhere: Settings → AniBox Link → Link from anywhere shows a 12-character code for 10 minutes. Type it on the other device, on any network. It's off until you press it, and works once.

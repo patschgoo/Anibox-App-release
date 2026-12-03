@@ -1,0 +1,204 @@
+package io.github.patschgoo.anibox.ui
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import io.github.patschgoo.anibox.R
+import io.github.patschgoo.anibox.data.AppSettings
+import io.github.patschgoo.anibox.data.LinkAskRepo
+import io.github.patschgoo.anibox.net.LinkAsk
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/**
+ * One-tap linking (0.46.0, map I45): "Link with <name>?" when another device asks (on any screen, also during the
+ * setup), and the dialog while this device asks another one. Shown once at the top of the app (MainActivity).
+ */
+@Composable
+fun LinkAskDialogs(repo: LinkAskRepo) {
+    val pending by repo.pending.collectAsState()
+    val outgoing by repo.outgoing.collectAsState()
+    val linkedIn by repo.linkedIn.collectAsState()
+    pending.firstOrNull()?.let { p ->
+        val kind = stringResource(
+            when (p.info.kind) {
+                "tv" -> R.string.ask_kind_tv
+                "pc" -> R.string.ask_kind_pc
+                else -> R.string.ask_kind_phone
+            },
+        )
+        AlertDialog(
+            onDismissRequest = {}, // only Accept or Decline answer it (or the minute runs out)
+            title = { Text(stringResource(R.string.ask_title_in, p.info.name)) },
+            text = {
+                Column {
+                    Text(stringResource(R.string.ask_text_in, p.info.name, kind, p.info.address))
+                    Gap(10)
+                    Text(stringResource(R.string.ask_digits_in), color = AniColors.soft)
+                    Text(p.info.check, style = MaterialTheme.typography.headlineMedium, color = AniColors.text)
+                    Gap(6)
+                    Text(stringResource(R.string.ask_not_yours), style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+                }
+            },
+            confirmButton = { TextButton({ repo.answer(p.aid, true) }, Modifier.firstFocus(true)) { Text(stringResource(R.string.ask_accept)) } },
+            dismissButton = { TextButton({ repo.answer(p.aid, false) }, Modifier.focusRing()) { Text(stringResource(R.string.ask_decline)) } },
+        )
+        return
+    }
+    outgoing?.let { o ->
+        val text = when (o.state) {
+            "waiting" -> stringResource(if (o.check.isEmpty()) R.string.ask_asking else R.string.ask_waiting, o.name)
+            LinkAsk.OK -> stringResource(R.string.ask_ok, o.name)
+            LinkAsk.DECLINED -> stringResource(R.string.ask_declined, o.name)
+            LinkAsk.TIMEOUT -> stringResource(R.string.ask_timeout, o.name)
+            LinkAsk.BUSY -> stringResource(R.string.ask_busy, o.name)
+            LinkAsk.OFF -> stringResource(R.string.ask_off, o.name)
+            LinkAsk.OFF + "_here" -> stringResource(R.string.ask_off_here)
+            else -> stringResource(R.string.ask_unreachable, o.name)
+        }
+        AlertDialog(
+            onDismissRequest = { repo.closeOutgoing() },
+            title = { Text(stringResource(R.string.ask_title_out, o.name)) },
+            text = {
+                Column {
+                    Text(text)
+                    if (o.state == "waiting" && o.check.isNotEmpty()) {
+                        Gap(10)
+                        Text(stringResource(R.string.ask_digits_out, o.name), color = AniColors.soft)
+                        Text(o.check, style = MaterialTheme.typography.headlineMedium, color = AniColors.text)
+                    }
+                }
+            },
+            confirmButton = {
+                if (o.state != "waiting") TextButton({ repo.closeOutgoing() }, Modifier.firstFocus(true)) { Text(stringResource(R.string.ask_close)) }
+            },
+        )
+        return
+    }
+    if (linkedIn.isNotEmpty()) {
+        AlertDialog(
+            onDismissRequest = { repo.clearLinkedIn() },
+            title = { Text(stringResource(R.string.ask_linked_in, linkedIn)) },
+            confirmButton = { TextButton({ repo.clearLinkedIn() }, Modifier.firstFocus(true)) { Text(stringResource(R.string.ask_close)) } },
+        )
+    }
+}
+
+/**
+ * Settings → Phones, PCs and TVs (0.46.0): this device's name for the others (Rename), and who may link without asking:
+ * Ask me / Always accept, and for Always accept Only at home / Everywhere (with a warning), and whether this network
+ * is home.
+ */
+@Composable
+fun LinkAcceptSettings(repo: LinkAskRepo, settings: AppSettings, ownName: String, version: Int) {
+    val scope = rememberCoroutineScope()
+    var renaming by remember { mutableStateOf(false) }
+    var confirmEvery by remember { mutableStateOf(false) }
+    var homeState by remember { mutableStateOf<LinkAskRepo.HomeState?>(null) }
+    var refresh by remember { mutableStateOf(0) }
+    val accept = remember(version) { settings.linkAccept }
+    val where = remember(version) { settings.linkAcceptWhere }
+    val shown = remember(version) { settings.deviceName.ifEmpty { ownName } }
+    LaunchedEffect(accept, refresh) {
+        if (accept == "always") homeState = withContext(Dispatchers.IO) { repo.homeState(fresh = refresh > 0) }
+    }
+    Gap(10)
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.ask_name_line, shown), style = MaterialTheme.typography.titleSmall, color = AniColors.text, modifier = Modifier.weight(1f))
+        HGap(8)
+        QuietButton(stringResource(R.string.ask_rename), Modifier.focusRing()) { renaming = true }
+    }
+    Gap(10)
+    Text(stringResource(R.string.ask_accept_title), style = MaterialTheme.typography.titleSmall, color = AniColors.text)
+    Gap(4)
+    ChoiceChips(listOf("ask" to stringResource(R.string.ask_accept_ask), "always" to stringResource(R.string.ask_accept_always)), accept) { v ->
+        scope.launch(Dispatchers.IO) { repo.setAccept(accept = v); refresh++ }
+    }
+    Text(
+        stringResource(
+            when {
+                accept != "always" -> R.string.ask_accept_ask_note
+                where == "everywhere" -> R.string.ask_accept_every_note
+                else -> R.string.ask_accept_home_note
+            },
+        ),
+        style = MaterialTheme.typography.bodySmall, color = if (accept == "always" && where == "everywhere") AniColors.orange else AniColors.muted,
+    )
+    if (accept == "always") {
+        Gap(8)
+        Text(stringResource(R.string.ask_where_title), style = MaterialTheme.typography.titleSmall, color = AniColors.text)
+        Gap(4)
+        ChoiceChips(listOf("home" to stringResource(R.string.ask_where_home), "everywhere" to stringResource(R.string.ask_where_every)), where) { v ->
+            if (v == "everywhere") confirmEvery = true else scope.launch(Dispatchers.IO) { repo.setAccept(where = v); refresh++ }
+        }
+        val h = homeState
+        Text(
+            when {
+                h == null -> stringResource(R.string.ask_home_checking)
+                !h.known -> stringResource(R.string.ask_home_unknown)
+                else -> stringResource(if (h.atHome) R.string.ask_home_yes else R.string.ask_home_no) +
+                    if (!h.byRouter) " " + stringResource(R.string.ask_home_by_address) else ""
+            },
+            style = MaterialTheme.typography.bodySmall, color = AniColors.muted,
+        )
+        if (h != null && h.known) {
+            Gap(4)
+            QuietButton(stringResource(if (h.atHome) R.string.ask_home_unmark else R.string.ask_home_mark), Modifier.focusRing()) {
+                scope.launch(Dispatchers.IO) { repo.markHome(!h.atHome); homeState = repo.homeState() }
+            }
+        }
+    }
+    if (renaming) {
+        var name by remember { mutableStateOf(settings.deviceName) }
+        val own = ownName
+        AlertDialog(
+            onDismissRequest = { renaming = false },
+            title = { Text(stringResource(R.string.ask_rename_title)) },
+            text = {
+                Column {
+                    Text(stringResource(R.string.ask_rename_note, own), style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+                    Gap(8)
+                    Field(name, { name = it.take(60) }, stringResource(R.string.ask_rename_title), own, last = true)
+                }
+            },
+            confirmButton = {
+                TextButton({
+                    renaming = false
+                    settings.deviceName = name
+                    repo.renamed()
+                }, Modifier.focusRing()) { Text(stringResource(R.string.ask_rename_save)) }
+            },
+            dismissButton = { TextButton({ renaming = false }, Modifier.focusRing()) { Text(stringResource(R.string.link_cancel)) } },
+        )
+    }
+    if (confirmEvery) {
+        AlertDialog(
+            onDismissRequest = { confirmEvery = false },
+            title = { Text(stringResource(R.string.ask_every_confirm_title)) },
+            text = { Text(stringResource(R.string.ask_every_confirm_text)) },
+            confirmButton = {
+                TextButton({
+                    confirmEvery = false
+                    scope.launch(Dispatchers.IO) { repo.setAccept(where = "everywhere") }
+                }, Modifier.focusRing()) { Text(stringResource(R.string.ask_every_confirm_yes)) }
+            },
+            dismissButton = { TextButton({ confirmEvery = false }, Modifier.firstFocus(true)) { Text(stringResource(R.string.link_cancel)) } },
+        )
+    }
+}

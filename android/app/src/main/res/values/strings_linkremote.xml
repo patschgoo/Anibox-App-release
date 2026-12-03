@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Link from anywhere with a code (0.47.0, map I46): LinkUi.kt LinkAnywhere, LinkRepo, net/link/LinkRemote.kt. -->
+<resources>
+    <string name="anywhere_title">Link from anywhere</string>
+    <string name="anywhere_note">For the first link when the other device isn\'t on this Wi-Fi. Off until you press it, then a code works for 10 minutes.</string>
+    <string name="anywhere_show">Show a code for 10 minutes</string>
+    <string name="anywhere_show_note">Type this code on the other device (Settings → AniBox Link → Link from anywhere), on any network. It works once, for %1$d more min.</string>
+    <string name="anywhere_stop">Stop</string>
+    <string name="anywhere_linked">%1$s is linked. It shows up under Linked devices within a minute.</string>
+    <string name="anywhere_field">Code from the other device</string>
+    <string name="anywhere_link">Link</string>
+    <string name="anywhere_looking">Looking for the device that shows this code (up to 2 minutes) …</string>
+    <string name="anywhere_ok">Linked with %1$s.</string>
+    <string name="anywhere_notfound">No device showing this code was found. Check the code, and that Link from anywhere is still on there. If both are on mobile data or behind strict routers, link once at home instead.</string>
+    <string name="anywhere_off">The code fitted, but AniBox Link is switched off on %1$s. Switch it on there, then try again.</string>
+    <string name="anywhere_unreachable">Found %1$s, but linking didn\'t finish. Try again.</string>
+    <string name="anywhere_bad_code">That isn\'t a Link from anywhere code. It has 12 letters and digits, like ABCD EFGH JKMN.</string>
+</resources>
