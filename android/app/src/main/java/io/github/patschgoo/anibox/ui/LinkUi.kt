@@ -1,0 +1,375 @@
+package io.github.patschgoo.anibox.ui
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import io.github.patschgoo.anibox.R
+import io.github.patschgoo.anibox.data.LinkRepo
+import io.github.patschgoo.anibox.net.link.LinkNode
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/**
+ * Settings → AniBox Link (0.40.0, map I42): your AniBox devices reach each other from anywhere, nobody else. Linking
+ * (QR code or the 6-digit code) hands over the key; here are the switches, the linked devices and Remove.
+ */
+@Composable
+fun AniBoxLinkCard(link: LinkRepo) {
+    val st by link.state.collectAsState()
+    val scope = rememberCoroutineScope() // outlives the Remove dialog (the removal runs on after it closes)
+    var removing by remember { mutableStateOf<LinkNode.Member?>(null) }
+    var oldSelf by remember { mutableStateOf<LinkNode.Member?>(null) }
+    var result by remember { mutableStateOf("") }
+    LaunchedEffect(Unit) { while (true) { withContext(Dispatchers.IO) { link.refreshState() }; delay(15_000) } }
+    Card {
+        Kicker(stringResource(R.string.settings_linked_kicker))
+        Gap(6)
+        SwitchRow(stringResource(R.string.link_switch), stringResource(R.string.link_note), st.on) { link.on = it }
+        if (!st.on) return@Card
+        Gap(6)
+        if (!st.linked) {
+            Text(stringResource(R.string.link_not_yet), style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+            Gap(6)
+            QuietButton(stringResource(R.string.link_start_here)) { link.startHere() }
+            return@Card
+        }
+        val line = when {
+            st.error.isNotEmpty() -> stringResource(R.string.link_error, st.error)
+            !st.running -> stringResource(R.string.link_paused)
+            st.public.isNotEmpty() -> stringResource(R.string.link_running_at, st.port, st.public)
+            else -> stringResource(R.string.link_running_port, st.port)
+        }
+        Text(line, style = MaterialTheme.typography.bodySmall, color = if (st.error.isNotEmpty()) AniColors.soft else AniColors.muted)
+        if (st.running && st.meetingPoint) {
+            Text(
+                if (st.meetingOk) stringResource(R.string.link_meeting_ok)
+                else stringResource(R.string.link_meeting_bad, st.meetingError.ifEmpty { "…" }),
+                style = MaterialTheme.typography.bodySmall, color = AniColors.muted,
+            )
+        }
+        st.router?.let { r ->
+            Text(
+                when (r.state) {
+                    "open" -> stringResource(R.string.link_router_open, r.outside.ifEmpty { "?" })
+                    "refused" -> stringResource(R.string.link_router_refused)
+                    "double" -> stringResource(R.string.link_router_double, r.outside)
+                    "taken" -> stringResource(R.string.link_router_taken)
+                    else -> stringResource(R.string.link_router_none)
+                },
+                style = MaterialTheme.typography.bodySmall, color = if (r.open) AniColors.muted else AniColors.soft,
+            )
+        }
+        Gap(8)
+        Text(stringResource(R.string.link_devices), style = MaterialTheme.typography.titleSmall, color = AniColors.text)
+        if (st.members.isEmpty()) Text(stringResource(R.string.link_no_devices), style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+        // 0.52.0 (point 7): an offline entry with the same name and kind as a connected one is probably its old self
+        val twins = remember(st.members) { io.github.patschgoo.anibox.net.link.OldSelf.twins(st.members) }
+        for (m in st.members) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(m.name, style = MaterialTheme.typography.bodyMedium, color = AniColors.text, maxLines = 1)
+                    Text(how(m), style = MaterialTheme.typography.bodySmall, color = if (m.connected) AniColors.acc else AniColors.muted)
+                    AboutLines(m)
+                }
+                TextButton({ removing = m }, Modifier.focusRing()) { Text(stringResource(R.string.link_remove)) }
+            }
+            if (m.id in twins) {
+                TextButton({ oldSelf = m }, Modifier.focusRing()) { Text(stringResource(R.string.link_old_self_btn, m.name)) }
+            }
+        }
+        if (result.isNotEmpty()) Text(result, style = MaterialTheme.typography.bodySmall, color = AniColors.soft)
+    }
+    removing?.let { m ->
+        RemoveDialog(m, link, scope, { removing = null }) { result = it }
+    }
+    oldSelf?.let { m ->
+        RemoveDialog(m, link, scope, { oldSelf = null }, oldSelf = true) { result = it }
+    }
+}
+
+/**
+ * 0.52.0 (map I50): what a linked device holds: "Libraries: Anime (812 shows), Movies (40) +2 more · Sync folder: …",
+ * "as of <time>" while it's off; an older AniBox that never said: "Update AniBox there to see its libraries."
+ */
+@Composable
+private fun AboutLines(m: LinkNode.Member) {
+    val a = m.about
+    if (a == null) {
+        Text(stringResource(R.string.link_about_old), style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+        return
+    }
+    val libs = if (a.libs.isEmpty() && a.more == 0) stringResource(R.string.link_about_no_libs) else {
+        val parts = a.libs.mapIndexed { i, l ->
+            if (i == 0) stringResource(R.string.link_about_first, l.name, l.shows) else stringResource(R.string.link_about_lib, l.name, l.shows)
+        }
+        stringResource(R.string.link_about_libs, parts.joinToString(", ")) + if (a.more > 0) " " + stringResource(R.string.link_about_more, a.more) else ""
+    }
+    val line = listOfNotNull(libs, a.sync.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.link_about_sync, it) }).joinToString(" · ")
+    Text(line, style = MaterialTheme.typography.bodySmall, color = AniColors.soft)
+    if (!m.connected && a.t > 0) {
+        val time = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(java.util.Date(a.t * 1000))
+        Text(stringResource(R.string.link_about_asof, time), style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+    }
+}
+
+/**
+ * Settings → Devices and link → Advanced (0.51.0): the key keeper, Max linked devices, the meeting point, relays, the
+ * router port, keep on, Link from anywhere and Leave the link (before 0.51.0 all inside the AniBox Link card).
+ */
+@Composable
+fun AniBoxLinkAdvanced(link: LinkRepo) {
+    val st by link.state.collectAsState()
+    val scope = rememberCoroutineScope()
+    var leaving by remember { mutableStateOf(false) }
+    var result by remember { mutableStateOf("") }
+    LaunchedEffect(Unit) { while (true) { withContext(Dispatchers.IO) { link.refreshState() }; delay(15_000) } }
+    if (!st.on) return
+    Card {
+        Kicker(stringResource(R.string.link_kicker))
+        if (!st.linked) {
+            LinkAnywhere(link)
+            return@Card
+        }
+        Gap(6)
+        if (result.isNotEmpty()) Text(result, style = MaterialTheme.typography.bodySmall, color = AniColors.soft)
+        // 0.43.0: the key keeper (optional): only it hands out a new link key while it's set
+        val handOverFmt = stringResource(R.string.link_keeper_off)
+        val deciderOffFmt = stringResource(R.string.link_keeper_decider_off)
+        SwitchRow(stringResource(R.string.link_keeper), stringResource(R.string.link_keeper_note), st.keeperMe) { on ->
+            scope.launch {
+                val r = withContext(Dispatchers.IO) { link.setKeeper(on) }
+                result = if (r != null && !r.ok) (if (r.error == "decider_off") deciderOffFmt else handOverFmt).format(r.keeper) else ""
+            }
+        }
+        Text(
+            when {
+                st.keeperMe -> stringResource(R.string.link_keeper_me)
+                st.keeperName.isNotEmpty() -> stringResource(R.string.link_keeper_is, st.keeperName) + ". " + stringResource(R.string.link_keeper_asks_keeper)
+                st.keeperDecider.isNotEmpty() -> stringResource(R.string.link_keeper_none) + ". " + stringResource(R.string.link_keeper_asks, st.keeperDecider)
+                else -> stringResource(R.string.link_keeper_none)
+            },
+            style = MaterialTheme.typography.bodySmall, color = AniColors.muted,
+        )
+        // 0.50.0: this device asked to become the key keeper: the digits to compare, or the answer
+        st.myKeeperAsk?.let { a ->
+            LaunchedEffect(a.state, a.check) { while (true) { delay(3000); withContext(Dispatchers.IO) { link.refreshState() } } }
+            Text(
+                if (a.state == "declined") stringResource(R.string.link_keeper_declined, a.to)
+                else stringResource(R.string.link_keeper_waiting, a.to, a.check),
+                style = MaterialTheme.typography.bodySmall, color = if (a.state == "declined") AniColors.red else AniColors.acc,
+            )
+        }
+        Gap(6)
+        MaxDevices(st, link) { result = it }
+        Gap(6)
+        SwitchRow(stringResource(R.string.link_meet), stringResource(R.string.link_meet_note), st.meetingPoint) { link.meetingPoint = it }
+        SwitchRow(stringResource(R.string.link_relay), stringResource(R.string.link_relay_note), st.relay) { link.relay = it }
+        SwitchRow(stringResource(R.string.link_port), stringResource(R.string.link_port_note), st.openPort) { link.openPort = it }
+        SwitchRow(stringResource(R.string.link_keep), stringResource(R.string.link_keep_note), st.keepOn) { link.keepOn = it }
+        LinkAnywhere(link)
+        Gap(6)
+        QuietButton(stringResource(R.string.link_leave)) { leaving = true }
+    }
+    if (leaving) {
+        AlertDialog(
+            onDismissRequest = { leaving = false },
+            title = { Text(stringResource(R.string.link_leave_title)) },
+            text = { Text(stringResource(R.string.link_leave_text)) },
+            confirmButton = { TextButton({ leaving = false; scope.launch(Dispatchers.IO) { link.forget() } }) { Text(stringResource(R.string.link_leave)) } },
+            dismissButton = { TextButton({ leaving = false }) { Text(stringResource(R.string.link_cancel)) } },
+        )
+    }
+}
+
+@Composable
+private fun RemoveDialog(m: LinkNode.Member, link: LinkRepo, scope: kotlinx.coroutines.CoroutineScope, onClose: () -> Unit,
+                         oldSelf: Boolean = false, onResult: (String) -> Unit) {
+    val reachedText = stringResource(R.string.link_removed_all)
+    val missedFmt = stringResource(R.string.link_removed_missed)
+    val laterFmt = stringResource(R.string.link_removed_later)
+    val keeperOffFmt = stringResource(R.string.link_keeper_off_remove)
+    val keeperItselfFmt = stringResource(R.string.link_keeper_itself)
+    val byKeeperFmt = stringResource(R.string.link_removed_by_keeper)
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(if (oldSelf) stringResource(R.string.link_old_self_title, m.name) else stringResource(R.string.link_remove_title, m.name)) },
+        text = { Text(if (oldSelf) stringResource(R.string.link_old_self_text, m.name) else stringResource(R.string.link_remove_text)) },
+        confirmButton = {
+            TextButton({
+                onClose()
+                scope.launch {
+                    val r = withContext(Dispatchers.IO) { link.remove(listOf(m.id)) }
+                    onResult(when {
+                        r == null -> ""
+                        r.error == "keeper_off" -> keeperOffFmt.format(r.keeper)
+                        r.error == "keeper_itself" -> keeperItselfFmt.format(r.keeper)
+                        r.viaKeeper -> byKeeperFmt.format(r.keeper)
+                        r.missed.isEmpty() -> reachedText
+                        else -> listOfNotNull(
+                            r.catchUp.takeIf { it.isNotEmpty() }?.let { laterFmt.format(it.joinToString(", ")) },
+                            (r.missed - r.catchUp.toSet()).takeIf { it.isNotEmpty() }?.let { missedFmt.format(it.joinToString(", ")) },
+                        ).joinToString("\n")
+                    })
+                }
+            }) { Text(stringResource(R.string.link_remove)) }
+        },
+        dismissButton = { TextButton(onClose) { Text(stringResource(R.string.link_cancel)) } },
+    )
+}
+
+/**
+ * Link from anywhere (0.47.0, map I46): off until pressed, then a 12-character code for 10 minutes (closed after one
+ * device linked, or Stop); and the field for another device's code, which works on any network.
+ */
+@Composable
+fun LinkAnywhere(link: LinkRepo) {
+    val rs by link.remote.collectAsState()
+    val st0 by link.state.collectAsState()
+    var typed by remember { mutableStateOf("") }
+    LaunchedEffect(rs.code.isNotEmpty(), rs.join) {
+        while (rs.code.isNotEmpty() || rs.join == "looking") { link.refreshRemote(); delay(1000) }
+    }
+    Gap(10)
+    Text(stringResource(R.string.anywhere_title), style = MaterialTheme.typography.titleSmall, color = AniColors.text)
+    when {
+        rs.code.isNotEmpty() && rs.state == "linked" ->
+            Text(stringResource(R.string.anywhere_linked, rs.linked.ifEmpty { "?" }), style = MaterialTheme.typography.bodySmall, color = AniColors.acc)
+        rs.code.isNotEmpty() -> {
+            Text(stringResource(R.string.anywhere_show_note, ((rs.left + 59) / 60).coerceAtLeast(1)), style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+            Text(rs.code, style = MaterialTheme.typography.headlineMedium, color = AniColors.text)
+            QuietButton(stringResource(R.string.anywhere_stop), Modifier.focusRing()) { link.anywhereOff() }
+        }
+        else -> {
+            Text(stringResource(R.string.anywhere_note), style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+            Gap(4)
+            QuietButton(stringResource(R.string.anywhere_show), Modifier.focusRing()) { link.anywhereOn() }
+        }
+    }
+    Gap(6)
+    val looking = rs.join == "looking"
+    Field(typed, { typed = it.take(20) }, stringResource(R.string.anywhere_field), "ABCD EFGH JKMN", last = true, enabled = !looking)
+    Gap(4)
+    // 0.48.0 (review): while it looks, the button stops the search
+    QuietButton(stringResource(if (looking) R.string.anywhere_stop else R.string.anywhere_link), Modifier.focusRing()) {
+        if (looking) link.joinCancel() else link.join(typed)
+    }
+    val msg = when (rs.join) {
+        "looking" -> stringResource(R.string.anywhere_looking)
+        "ok" -> stringResource(R.string.anywhere_ok, rs.joinName.ifEmpty { "?" })
+        "notfound" -> stringResource(R.string.anywhere_notfound)
+        "off" -> stringResource(R.string.anywhere_off, rs.joinName.ifEmpty { "?" })
+        "unreachable" -> stringResource(R.string.anywhere_unreachable, rs.joinName.ifEmpty { "?" })
+        "code" -> stringResource(R.string.anywhere_bad_code)
+        "both" -> stringResource(R.string.anywhere_both, rs.joinName.ifEmpty { "?" })
+        "full" -> stringResource(R.string.link_full_there, rs.joinName.ifEmpty { "?" })
+        "fullhere" -> stringResource(R.string.link_full_here, st0.maxDevices)
+        "cancelled" -> stringResource(R.string.anywhere_cancelled)
+        "nomeeting" -> stringResource(R.string.anywhere_no_meeting)
+        else -> ""
+    }
+    if (msg.isNotEmpty()) Text(msg, style = MaterialTheme.typography.bodySmall, color = if (rs.join == "ok") AniColors.acc else AniColors.soft)
+}
+
+/** The steps of Max linked devices: 0 = no limit (0.49.0). */
+private val MAX_STEPS = listOf(0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 30, 50, 99)
+
+/**
+ * 0.49.0, Max linked devices: one number for the whole link (no limit by default). The key keeper sets it; without one
+ * the PC that joined first, then the Shield, then the phone the others joined (LinkNode.decider). − and + work with a
+ * TV remote too.
+ */
+@Composable
+private fun MaxDevices(st: io.github.patschgoo.anibox.data.LinkState, link: LinkRepo, onResult: (String) -> Unit) {
+    val scope = rememberCoroutineScope()
+    val onlyFmt = stringResource(R.string.link_max_only)
+    Text(stringResource(R.string.link_max), style = MaterialTheme.typography.titleSmall, color = AniColors.text)
+    Text(stringResource(R.string.link_max_note), style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+    Text(
+        if (st.maxDevices > 0) stringResource(R.string.link_max_count, st.deviceCount, st.maxDevices)
+        else stringResource(R.string.link_max_count_none, st.deviceCount),
+        style = MaterialTheme.typography.bodySmall, color = if (st.full) AniColors.soft else AniColors.muted,
+    )
+    if (st.full) Text(stringResource(R.string.link_max_full), style = MaterialTheme.typography.bodySmall, color = AniColors.soft)
+    Text(
+        when {
+            !st.running -> stringResource(R.string.link_max_off)
+            st.canSetMax && st.maxDeciderKeeper -> stringResource(R.string.link_max_me_keeper)
+            st.canSetMax -> stringResource(R.string.link_max_me)
+            st.maxDeciderKeeper -> stringResource(R.string.link_max_by_keeper, st.maxDecider)
+            else -> stringResource(R.string.link_max_by, st.maxDecider)
+        },
+        style = MaterialTheme.typography.bodySmall, color = AniColors.muted,
+    )
+    if (st.running && st.canSetMax) {
+        val steps = (MAX_STEPS + st.maxDevices).distinct().sorted()
+        val i = steps.indexOf(st.maxDevices)
+        fun pick(n: Int) = scope.launch {
+            val who = withContext(Dispatchers.IO) { link.setMaxDevices(n) }
+            onResult(if (who != null) onlyFmt.format(who.ifEmpty { "?" }) else "")
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            QuietButton("−", Modifier.focusRing(), enabled = i > 0) { pick(steps[i - 1]) }
+            Text(
+                if (st.maxDevices > 0) st.maxDevices.toString() else stringResource(R.string.link_max_none),
+                style = MaterialTheme.typography.bodyMedium, color = AniColors.text,
+            )
+            QuietButton("+", Modifier.focusRing(), enabled = i < steps.size - 1) { pick(steps[i + 1]) }
+        }
+    }
+}
+
+@Composable
+private fun how(m: LinkNode.Member): String = when {
+    !m.connected -> stringResource(R.string.link_state_offline)
+    m.state.startsWith("through ") -> stringResource(R.string.link_state_through, m.state.removePrefix("through "))
+    m.state == "Tailscale" -> stringResource(R.string.link_state_tailscale)
+    m.state == "home network" -> stringResource(R.string.link_state_home)
+    else -> stringResource(R.string.link_state_direct)
+}
+
+/**
+ * 0.50.0: another linked device asks to become the key keeper. Only the key keeper, or with none yet the device that
+ * decides (the PC that joined first, then the Shield, then the phone the others joined), gets this question. Shown
+ * once at the top of the app (MainActivity), on any screen.
+ */
+@Composable
+fun KeeperAskDialogs(link: LinkRepo) {
+    val st by link.state.collectAsState()
+    val scope = rememberCoroutineScope()
+    val a = st.keeperAsks.firstOrNull() ?: return
+    LaunchedEffect(a.id) { while (true) { delay(5000); withContext(Dispatchers.IO) { link.refreshState() } } }
+    fun answer(yes: Boolean) { scope.launch { withContext(Dispatchers.IO) { link.answerKeeperAsk(a.id, yes) } } }
+    AlertDialog(
+        onDismissRequest = {}, // only Accept or Decline answer it (or the two minutes run out)
+        title = { Text(stringResource(R.string.link_keeper_ask_title, a.name)) },
+        text = {
+            Column {
+                Text(stringResource(if (a.keeper) R.string.link_keeper_ask_text_handover else R.string.link_keeper_ask_text, a.name))
+                Gap(10)
+                Text(stringResource(R.string.ask_digits_in), color = AniColors.soft)
+                Text(a.check, style = MaterialTheme.typography.headlineMedium, color = AniColors.text)
+                Gap(6)
+                Text(stringResource(R.string.link_keeper_ask_not_yours, a.name), style = MaterialTheme.typography.bodySmall, color = AniColors.muted)
+            }
+        },
+        confirmButton = { TextButton({ answer(true) }, Modifier.focusRing()) { Text(stringResource(R.string.ask_accept)) } },
+        dismissButton = { TextButton({ answer(false) }, Modifier.firstFocus(true)) { Text(stringResource(R.string.ask_decline)) } },
+    )
+}
