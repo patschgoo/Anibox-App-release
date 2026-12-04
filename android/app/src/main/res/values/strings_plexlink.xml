@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.55.0 (map I55): link by Plex account, Tailscale counts as home (ui/PlexLinkUi.kt) -->
+<resources>
+    <string name="plexlink_title">Link automatically</string>
+    <string name="plexlink_switch">Link devices on my Plex account</string>
+    <string name="plexlink_note">Every AniBox signed into the same Plex account here joins the link by itself (same Wi-Fi). Plex Home members and managed users don\'t count. Max linked devices and the key keeper still apply.</string>
+    <string name="plexlink_not_signed">Sign into Plex once for linking. That adds “AniBox Link” under Plex → Authorized Devices.</string>
+    <string name="plexlink_status">Plex: %1$s · %2$d AniBox devices listed</string>
+    <string name="plexlink_status_new">Plex: %1$s · checking the list …</string>
+    <string name="plexlink_problem_signin">Plex refused the sign-in. Sign out and sign into Plex again.</string>
+    <string name="plexlink_problem_reach">Couldn\'t reach plex.tv. AniBox tries again in a minute.</string>
+    <string name="plexlink_note_both">%1$s is on your Plex account, but both of you have linked devices already. Put the links together by hand (Link, then “Put the two links together”).</string>
+    <string name="plexlink_note_full">%1$s is on your Plex account, but the link is full.</string>
+    <string name="plexlink_sign_in">Sign into Plex for linking</string>
+    <string name="plexlink_sign_in_text">This adds one entry “AniBox Link” to your Plex account under Authorized Devices. AniBox only reads which devices are listed there and never changes anything in Plex.</string>
+    <string name="plexlink_sign_in_go">Get a code</string>
+    <string name="plexlink_asking">Asking plex.tv for a code …</string>
+    <string name="plexlink_code_line">Open plex.tv/link on any device signed into Plex and enter:</string>
+    <string name="plexlink_done">Signed in. Devices on your Plex account now link by themselves.</string>
+    <string name="plexlink_expired">The code ran out. Get a new one.</string>
+    <string name="plexlink_home_member">That is a Plex Home member or a managed user. Only the main Plex account can link devices. Sign in with that one.</string>
+    <string name="plexlink_sign_out">Sign out of Plex for linking</string>
+    <string name="plexlink_sign_out_text">Devices already linked stay linked. The entry “AniBox Link” stays under Plex → Authorized Devices until you remove it there.</string>
+    <string name="plexlink_ts_switch">My Tailscale network counts as home</string>
+    <string name="plexlink_ts_note">“Always accept: only at home” also takes a device that asks over Tailscale. This device can\'t tell a device shared in from someone else\'s Tailscale network apart, so turn it on only if you haven\'t accepted shared devices.</string>
+    <string name="plexlink_linked_note">Same Plex account: it linked by itself. Remove it under Linked devices if that\'s wrong.</string>
+    <string name="plexlink_gone_row">No longer on your Plex account. Remove it?</string>
+</resources>
