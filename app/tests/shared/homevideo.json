@@ -1,0 +1,25 @@
+{
+ "about": "Shared by app/tests/test_shared_fixtures.py and android HomeVideoTest.kt (1.88 / 0.58): homevideo.date_in, show_date (no file dates) and video_title = HomeVideo.dateIn, showDate, videoTitle.",
+ "dates": [
+  {"name": "Holiday 2019-07-14", "expect": "2019-07-14"},
+  {"name": "IMG_20190714_123456.mp4", "expect": "2019-07-14"},
+  {"name": "2021.12.24 Christmas", "expect": "2021-12-24"},
+  {"name": "2021_12_24", "expect": "2021-12-24"},
+  {"name": "Birthday 2021", "expect": "2021"},
+  {"name": "2019-02-30 then 2020", "expect": "2019"},
+  {"name": "Beach day", "expect": null},
+  {"name": "clip 1080p 12345", "expect": null},
+  {"name": "Trip 1949", "expect": null}
+ ],
+ "shows": [
+  {"folder": "Holiday 2019-07-14", "files": ["a.mp4"], "expect": "2019-07-14"},
+  {"folder": "Holiday 2019", "files": ["VID_20190802.mp4", "Day 2/VID_20190801.mp4"], "expect": "2019-08-01"},
+  {"folder": "Holiday 2019", "files": ["VID_20200101.mp4"], "expect": "2019"},
+  {"folder": "Beach", "files": ["VID_20200101.mp4"], "expect": "2020-01-01"},
+  {"folder": "Beach", "files": ["clip.mp4"], "expect": ""}
+ ],
+ "titles": [
+  {"file": "Sub/first_steps.of.baby.mp4", "expect": "first steps of baby"},
+  {"file": "Birthday  cake.mkv", "expect": "Birthday cake"}
+ ]
+}

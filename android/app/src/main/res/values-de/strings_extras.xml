@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_new_kicker">Neue Folgen erschienen</string>
+    <string name="ext_new_one">Folge %1$d ist erschienen, noch nicht auf deinen Laufwerken</string>
+    <string name="ext_new_many">%1$d Folgen sind erschienen (%2$d bis %3$d), noch nicht auf deinen Laufwerken</string>
+    <string name="ext_new_note">Sendetermine von AniList (nur die MyAnimeList-Nummern werden gesendet).</string>
+    <string name="ext_stats_kicker">Was du geschaut hast</string>
+    <string name="ext_stats_total">%1$d Folgen, %2$s Stunden, %3$d Serien (%4$d fertig)</string>
+    <string name="ext_stats_month">Diesen Monat: %1$d Folgen, %2$s Stunden</string>
+    <string name="ext_no_streak">gerade keine Tage am Stück</string>
+    <plurals name="ext_streak">
+        <item quantity="one">%d Tag am Stück</item>
+        <item quantity="other">%d Tage am Stück</item>
+    </plurals>
+    <string name="ext_collection">Sammlung</string>
+    <string name="ext_missing_kicker">Nicht auf deinen Laufwerken</string>
+    <string name="ext_missing_note">Andere Staffeln, OVAs und Filme dieser Serie aus den Anime-Listen.</string>
+    <string name="ext_type_tv">Serie</string>
+    <string name="ext_type_movie">Film</string>
+    <string name="ext_type_special">Special</string>
+</resources>
