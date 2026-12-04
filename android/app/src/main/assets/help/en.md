@@ -20,7 +20,7 @@ screens: home, setup
 words: begin first new install setup connect sync folder qr code pc welcome
 > Your Sync folder is made by itself on this device. Then link it with your other AniBox devices, or read the drives plugged in here.
 1. Open AniBox. The Sync folder is ready in this device's own storage; you choose nothing for it. You can move it later: **Settings → Devices and link → Sync folder → Change…** -> settings
-2. Link with your PC or other devices: on the same Wi-Fi they show up as **Link with …** (both screens show the same 6 digits), or type a device's 6-digit code. -> link
+2. Link with your PC or other devices: on the same Wi-Fi they show up as **Link with …** (both screens show the same 6 digits), or type a device's 6-digit code. -> settings
 3. [tv] Drives plugged into this Shield: **Use this device's own drives** → tick the folders that are libraries, or **Browse folders…** to go into any folder → **Save** → **Scan now**.
 4. Your shows appear on **Home** and in **Library**. -> home
 - [tv] The first time, Android asks for **All files access** for AniBox. Without it the drives can't be read.

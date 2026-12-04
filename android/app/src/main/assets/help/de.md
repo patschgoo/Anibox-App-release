@@ -16,7 +16,7 @@ screens: home, setup
 words: anfang start einrichten verbinden sync ordner qr code pc willkommen
 > Dein Sync-Ordner entsteht auf diesem Gerät von selbst. Dann verknüpfst du es mit deinen anderen AniBox-Geräten oder liest die Festplatten, die hier angeschlossen sind.
 1. AniBox öffnen. Der Sync-Ordner liegt schon im Speicher dieses Geräts; du musst dafür nichts wählen. Später verschieben: **Einstellungen → Geräte und Verknüpfung → Sync-Ordner → Ändern…** -> settings
-2. Mit dem PC oder anderen Geräten verknüpfen: im selben WLAN stehen sie als **Verknüpfen mit …** (beide Bildschirme zeigen dieselben 6 Ziffern), oder tipp den 6-stelligen Code eines Geräts ein. -> link
+2. Mit dem PC oder anderen Geräten verknüpfen: im selben WLAN stehen sie als **Verknüpfen mit …** (beide Bildschirme zeigen dieselben 6 Ziffern), oder tipp den 6-stelligen Code eines Geräts ein. -> settings
 3. [tv] Festplatten an dieser Shield: **Die Festplatten an diesem Gerät nutzen** → die Ordner ankreuzen, die Bibliotheken sind, oder **Ordner durchsuchen…** und in jeden Ordner gehen → **Speichern** → **Jetzt lesen**.
 4. Deine Serien erscheinen auf **Start** und in der **Mediathek**. -> home
 - [tv] Beim ersten Mal fragt Android nach **Zugriff auf alle Dateien** für AniBox. Ohne ihn lassen sich die Festplatten nicht lesen.
