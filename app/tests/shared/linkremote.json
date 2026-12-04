@@ -1,0 +1,60 @@
+{
+ "note": "Link from anywhere (1.76 / Android 0.47): code -> group key, pair secret, salt; typed -> normalized. Shared by test_linkremote.py and LinkRemoteTest.kt.",
+ "keys": [
+  {
+   "code": "0123456789AB",
+   "group": "0e4e88db0b03d68a754f2614fbd128374b1399e00e2fc0c455c748a597ead589",
+   "secret": "685699",
+   "salt": "9c143f39",
+   "spaced": "0123 4567 89AB"
+  },
+  {
+   "code": "ZZZZZZZZZZZZ",
+   "group": "0f3e53f7cc3b8eb1ffb997b41b0393fe0d82cdee174dfa831d73d0bf980ccf14",
+   "secret": "432310",
+   "salt": "0de6abbe",
+   "spaced": "ZZZZ ZZZZ ZZZZ"
+  },
+  {
+   "code": "K7M2Q9X4TRHD",
+   "group": "898dbf1a980d3b231ac772b8cfa066fe5aa566539841c29bc1322fa81afd1262",
+   "secret": "317757",
+   "salt": "a149b78e",
+   "spaced": "K7M2 Q9X4 TRHD"
+  }
+ ],
+ "normalize": [
+  [
+   "k7m2-q9x4-trhd",
+   "K7M2Q9X4TRHD"
+  ],
+  [
+   "K7M2 Q9X4 TRHD",
+   "K7M2Q9X4TRHD"
+  ],
+  [
+   "oi1l-0000-0000",
+   "011100000000"
+  ],
+  [
+   "K7M2Q9X4TRH",
+   ""
+  ],
+  [
+   "K7M2Q9X4TRHU",
+   ""
+  ],
+  [
+   "  abcd efgh jkmn ",
+   "ABCDEFGHJKMN"
+  ],
+  [
+   "ABCD-EFGH-JKMN-P",
+   ""
+  ],
+  [
+   "",
+   ""
+  ]
+ ]
+}

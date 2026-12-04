@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reset to clean install and the "are you sure?" questions (0.45.0, map I44; ui/CleanResetUi.kt, debug/CleanReset.kt) -->
+<resources>
+    <string name="reset_kicker">Reset to clean install</string>
+    <string name="reset_note">Starts AniBox on this device as if it was just installed: setup, connecting and linking all from the start. Handy for testing. Your videos stay.</string>
+    <string name="reset_button">Reset to clean install…</string>
+    <string name="reset_title">Reset AniBox on this device?</string>
+    <string name="reset_gone">Gone from AniBox here: settings, the library and its matches, watch progress kept on this device, profiles, channels, history, sign-ins and keys (MyAnimeList, AniList, Plex, subtitles, shares), AniBox Link and paired devices, caches and logs.</string>
+    <string name="reset_stays">Stays as it is: your videos on the drives and shares, the info files and subtitles next to them, the Sync folder, Plex, your lists on MyAnimeList and AniList, and your other devices (they still list this one: remove it there, or link again).</string>
+    <string name="reset_no_undo">This can\'t be undone. AniBox closes and opens on the first setup screen.</string>
+    <string name="reset_keep_downloads">Keep my downloads</string>
+    <string name="reset_understand">I understand</string>
+    <string name="reset_yes">Reset AniBox</string>
+    <string name="ask_download_title">Remove the download?</string>
+    <string name="ask_download_text">The downloaded copy on this device is deleted. The video on your drive stays, and you can download it again.</string>
+    <string name="ask_share_title">Stop sharing %1$s?</string>
+    <string name="ask_share_text">Your other devices can\'t play from this folder any more. Nothing in the folder changes.</string>
+    <string name="ask_signout_title">Sign out of %1$s?</string>
+    <string name="ask_signout_text">AniBox forgets the sign-in on this device and stops sending updates. Nothing on your list changes.</string>
+    <string name="ask_keys_title">Forget the keys?</string>
+    <string name="ask_subs_keys_text">AniBox forgets the Jimaku and OpenSubtitles keys on this device and can\'t search subtitles until you set them up again. Subtitle files you already have stay.</string>
+    <string name="ask_ww_key_text">AniBox forgets the TMDB key on this device and shows no streaming services until you set it up again.</string>
+</resources>
