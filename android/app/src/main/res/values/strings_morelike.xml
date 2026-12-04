@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- More like this (0.32.0, the PC's 1.57 E10) -->
+<resources>
+    <string name="ml_kicker">More like this</string>
+    <string name="ml_all">All</string>
+    <string name="ml_server">On my server</string>
+    <string name="ml_new">New to me</string>
+    <string name="ml_services">Server + my services</string>
+    <string name="ml_on_service">On %1$s</string>
+    <string name="ml_same_genres">Same genres</string>
+    <string name="ml_none_all">AniList has no recommendations for this show yet.</string>
+    <string name="ml_none_server">None of the recommended shows is on your drives.</string>
+    <string name="ml_none_new">You already have everything AniList recommends for this show.</string>
+    <string name="ml_none_services">None of the recommended shows is on your drives or your services.</string>
+    <string name="ml_services_hint">Switch on Where to watch in Settings and tick the services you have, then shows on them count here too.</string>
+</resources>

@@ -1,0 +1,2 @@
+- Share with friends: share this device with one friend's device as its own small link. Tick the libraries they may see, make a code (10 minutes, one device, also as a QR code), and press Accept when it joins. They see none of your other devices or settings, and their watched marks stay theirs. Change or Remove it any time.
+- Shared with me: type or scan a friend's code, then open their shows and play them here.
