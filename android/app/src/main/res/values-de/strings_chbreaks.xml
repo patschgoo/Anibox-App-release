@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chb_tag">CH %1$s · %2$s</string>
+    <string name="chb_back">Gleich geht\'s weiter</string>
+    <string name="chb_coming_up">Gleich: %1$s</string>
+    <string name="chb_welcome">Willkommen bei %1$s</string>
+    <string name="chb_signoff">Das war\'s für heute</string>
+    <string name="chb_back_at">Wieder da um %1$s</string>
+    <string name="chb_back_at_caps">WIEDER DA UM %1$s</string>
+    <string name="chb_off_air_caps">SENDEPAUSE</string>
+    <string name="chb_stand_by">BITTE WARTEN</string>
+    <string name="chb_press_play">Drück Play, dann geht es weiter</string>
+    <string name="chb_now">CH %1$s · jetzt</string>
+    <string name="chb_next_coming">Gleich</string>
+    <string name="chb_next_after">Nach der Pause</string>
+    <string name="chb_next_up">Danach · %1$s</string>
+    <string name="chb_break">Pause · %1$d von %2$d · noch %3$d s</string>
+    <string name="chb_behind">%1$s hinter live</string>
+    <string name="chb_back_to_live">Zurück zu live</string>
+    <string name="chb_no_pause">Live-Kanal: Pausieren geht nicht</string>
+    <string name="chb_no_seek">Live-Kanal: Spulen geht nicht</string>
+    <string name="chb_ahead">Das ist live: weiter vor geht nicht</string>
+    <string name="chb_went_live">Zurück zu live (du warst mehr als 5 Stunden hinterher)</string>
+</resources>

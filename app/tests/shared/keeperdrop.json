@@ -1,0 +1,183 @@
+{
+ "about": "1.84 (map I54): Stop using a key keeper. 'start': who may start it (problem '' = may; no_keeper, keeper_self, keeper_here, too_soon = connected to the keeper within the last 7 days, counted from max(keeperSeen, firstStart), running). 'reply': what a device does with an ask (ask = show Accept/Decline, yes/no/keeper_here = answered at once, '' = ignored). 'proofs': the wire values of docs/keeper-drop-wire.md for one pair key. Run by app/tests/test_link_drop.py and the Android LinkDropTest.",
+ "cases": [
+  {
+   "name": "keeper gone 8 days",
+   "keeper": "a1a1a1a1a1a1a1a1",
+   "me": "b2b2b2b2b2b2b2b2",
+   "keeperConnected": false,
+   "keeperSeen": 1766534400,
+   "firstStart": 1762041600,
+   "now": 1767225600,
+   "running": false,
+   "problem": ""
+  },
+  {
+   "name": "keeper seen 6 days ago",
+   "keeper": "a1a1a1a1a1a1a1a1",
+   "me": "b2b2b2b2b2b2b2b2",
+   "keeperConnected": false,
+   "keeperSeen": 1766707200,
+   "firstStart": 1762041600,
+   "now": 1767225600,
+   "running": false,
+   "problem": "too_soon"
+  },
+  {
+   "name": "exactly 7 days",
+   "keeper": "a1a1a1a1a1a1a1a1",
+   "me": "b2b2b2b2b2b2b2b2",
+   "keeperConnected": false,
+   "keeperSeen": 1766620800,
+   "firstStart": 1762041600,
+   "now": 1767225600,
+   "running": false,
+   "problem": ""
+  },
+  {
+   "name": "keeper connected now",
+   "keeper": "a1a1a1a1a1a1a1a1",
+   "me": "b2b2b2b2b2b2b2b2",
+   "keeperConnected": true,
+   "keeperSeen": 1765497600,
+   "firstStart": 1762041600,
+   "now": 1767225600,
+   "running": false,
+   "problem": "keeper_here"
+  },
+  {
+   "name": "this device is the keeper",
+   "keeper": "b2b2b2b2b2b2b2b2",
+   "me": "b2b2b2b2b2b2b2b2",
+   "keeperConnected": false,
+   "keeperSeen": 0,
+   "firstStart": 1762041600,
+   "now": 1767225600,
+   "running": false,
+   "problem": "keeper_self"
+  },
+  {
+   "name": "no keeper",
+   "keeper": "",
+   "me": "b2b2b2b2b2b2b2b2",
+   "keeperConnected": false,
+   "keeperSeen": 0,
+   "firstStart": 1762041600,
+   "now": 1767225600,
+   "running": false,
+   "problem": "no_keeper"
+  },
+  {
+   "name": "never seen since the update, version started 3 days ago",
+   "keeper": "a1a1a1a1a1a1a1a1",
+   "me": "b2b2b2b2b2b2b2b2",
+   "keeperConnected": false,
+   "keeperSeen": 0,
+   "firstStart": 1766966400,
+   "now": 1767225600,
+   "running": false,
+   "problem": "too_soon"
+  },
+  {
+   "name": "never seen since the update, version started 9 days ago",
+   "keeper": "a1a1a1a1a1a1a1a1",
+   "me": "b2b2b2b2b2b2b2b2",
+   "keeperConnected": false,
+   "keeperSeen": 0,
+   "firstStart": 1766448000,
+   "now": 1767225600,
+   "running": false,
+   "problem": ""
+  },
+  {
+   "name": "one is running already",
+   "keeper": "a1a1a1a1a1a1a1a1",
+   "me": "b2b2b2b2b2b2b2b2",
+   "keeperConnected": false,
+   "keeperSeen": 1766534400,
+   "firstStart": 1762041600,
+   "now": 1767225600,
+   "running": true,
+   "problem": "running"
+  }
+ ],
+ "reply": [
+  {
+   "name": "asked about its own keeper, keeper away",
+   "me": "c3c3c3c3c3c3c3c3",
+   "asker": "b2b2b2b2b2b2b2b2",
+   "askedKeeper": "a1a1a1a1a1a1a1a1",
+   "keeperHere": "a1a1a1a1a1a1a1a1",
+   "keeperConnected": false,
+   "reply": "ask"
+  },
+  {
+   "name": "connected to the keeper right now",
+   "me": "c3c3c3c3c3c3c3c3",
+   "asker": "b2b2b2b2b2b2b2b2",
+   "askedKeeper": "a1a1a1a1a1a1a1a1",
+   "keeperHere": "a1a1a1a1a1a1a1a1",
+   "keeperConnected": true,
+   "reply": "keeper_here"
+  },
+  {
+   "name": "no keeper here",
+   "me": "c3c3c3c3c3c3c3c3",
+   "asker": "b2b2b2b2b2b2b2b2",
+   "askedKeeper": "a1a1a1a1a1a1a1a1",
+   "keeperHere": "",
+   "keeperConnected": false,
+   "reply": "yes"
+  },
+  {
+   "name": "another keeper here",
+   "me": "c3c3c3c3c3c3c3c3",
+   "asker": "b2b2b2b2b2b2b2b2",
+   "askedKeeper": "a1a1a1a1a1a1a1a1",
+   "keeperHere": "d4d4d4d4d4d4d4d4",
+   "keeperConnected": false,
+   "reply": "no"
+  },
+  {
+   "name": "the keeper itself is asked",
+   "me": "a1a1a1a1a1a1a1a1",
+   "asker": "b2b2b2b2b2b2b2b2",
+   "askedKeeper": "a1a1a1a1a1a1a1a1",
+   "keeperHere": "a1a1a1a1a1a1a1a1",
+   "keeperConnected": false,
+   "reply": ""
+  },
+  {
+   "name": "the keeper asks to drop itself",
+   "me": "c3c3c3c3c3c3c3c3",
+   "asker": "a1a1a1a1a1a1a1a1",
+   "askedKeeper": "a1a1a1a1a1a1a1a1",
+   "keeperHere": "a1a1a1a1a1a1a1a1",
+   "keeperConnected": true,
+   "reply": ""
+  },
+  {
+   "name": "asked by itself",
+   "me": "c3c3c3c3c3c3c3c3",
+   "asker": "c3c3c3c3c3c3c3c3",
+   "askedKeeper": "a1a1a1a1a1a1a1a1",
+   "keeperHere": "a1a1a1a1a1a1a1a1",
+   "keeperConnected": false,
+   "reply": ""
+  }
+ ],
+ "proofs": {
+  "pair": "5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e",
+  "starter": "b2b2b2b2b2b2b2b2",
+  "to": "c3c3c3c3c3c3c3c3",
+  "keeper": "a1a1a1a1a1a1a1a1",
+  "ts": 1767225600,
+  "g": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+  "ask": "1efc4f268bece31ef9505e5ea0cd5a8c",
+  "check": "862750",
+  "answer_yes": "b16b7c54fed57918711c1459373e3428",
+  "answer_no": "3237b3f82e6783f2214c18de7620a392",
+  "answer_keeper_here": "d22bc42ba649aa3d0d8c38bdf866ced6",
+  "dp": "c867b27bd453168d4787eca060d7b5be"
+ }
+}
