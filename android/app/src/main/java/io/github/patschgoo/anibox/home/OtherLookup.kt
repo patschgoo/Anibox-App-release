@@ -1,0 +1,212 @@
+package io.github.patschgoo.anibox.home
+
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.net.URI
+import java.net.URLEncoder
+
+/**
+ * 0.63.0 (user, 2026-12-05: "dont we have other free keyless options"): series and films on the Shield and the phone
+ * without a TMDB key, the same sources and rules as the PC's otherinfo.py:
+ *
+ * - series: TVmaze (free, no key): title, year, description, genres, poster;
+ * - films (and one-video documentaries): Wikidata (free, no key) for the title and year, and the picture at the top
+ *   of the film's English (else German) Wikipedia article as the poster.
+ *
+ * A name only counts when it's the folder's title (punctuation and case ignored) and, when the folder names a year,
+ * the year is at most one off; two that fit without a year = none. A wrong match is worse than none. Only the
+ * folder's title is sent. Answers are kept in other.json in the app's own storage (found ones for 30 days, "not
+ * found" tried again after 30 days).
+ */
+class OtherLookup(
+    private val file: File,
+    private val http: HomeEngine.Http,
+    private val clock: () -> Long = System::currentTimeMillis,
+    private val pause: (Long) -> Unit = { Thread.sleep(it) },
+    private val tvmaze: String = TVMAZE,
+    private val wikidata: String = WIKIDATA,
+    private val wikipedia: String = WIKIPEDIA,
+) {
+    data class Hit(
+        val source: String, val id: String, val title: String, val year: Int?, val description: String,
+        val genres: List<String>, val poster: String,
+    ) {
+        fun toJson(): JSONObject = JSONObject().put("source", source).put("id", id).put("title", title)
+            .put("year", year ?: JSONObject.NULL).put("description", description).put("genres", JSONArray(genres)).put("poster", poster)
+
+        companion object {
+            fun of(o: JSONObject?): Hit? {
+                if (o == null || o.optString("id").isEmpty()) return null
+                return Hit(o.optString("source"), o.optString("id"), o.optString("title"),
+                    o.optInt("year", 0).takeIf { it > 0 }, o.optString("description"),
+                    o.optJSONArray("genres")?.let { a -> (0 until a.length()).map { a.optString(it) }.filter { it.isNotBlank() } }.orEmpty(),
+                    o.optString("poster").takeIf { it.startsWith("https://") || it.startsWith("http://127.0.0.1") }.orEmpty())
+            }
+        }
+    }
+
+    private var lastAsk = 0L
+    private val cache: JSONObject = try { if (file.isFile) JSONObject(file.readText()) else JSONObject() } catch (_: Exception) { JSONObject() }
+
+    /** The kept answer for [showId] ("series" or "movie"), without asking anyone. */
+    fun cached(showId: String): Hit? = Hit.of(cache.optJSONObject(showId)?.optJSONObject("hit"))
+
+    fun isDue(showId: String, kind: String): Boolean {
+        val e = cache.optJSONObject(showId) ?: return true
+        return e.optString("kind") != kind || clock() - e.optLong("at") > MAX_AGE_MS
+    }
+
+    /** Looks [folder] up (one or two questions) and keeps the answer. */
+    fun lookUp(showId: String, folder: String, kind: String): Hit? {
+        val (title, year) = parseFolder(folder)
+        val hit = if (title.isBlank()) null else try {
+            if (kind == "series") tvmazeSearch(title, year) else film(title, year)
+        } catch (_: Exception) {
+            return cached(showId) // no answer: try again next time, keep what was there
+        }
+        cache.put(showId, JSONObject().put("kind", kind).put("at", clock()).put("hit", hit?.toJson() ?: JSONObject.NULL))
+        return hit
+    }
+
+    fun save() {
+        try {
+            file.parentFile?.mkdirs()
+            val tmp = File(file.path + ".tmp")
+            tmp.writeText(cache.toString())
+            if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file) }
+        } catch (_: Exception) {
+        }
+    }
+
+    // -- TVmaze ------------------------------------------------------------------------------------------------
+
+    private fun tvmazeSearch(title: String, year: Int?): Hit? {
+        // TVmaze allows 20 questions in 10 seconds
+        val wait = TVMAZE_PAUSE_MS - (System.nanoTime() - lastAsk) / 1_000_000
+        if (lastAsk != 0L && wait > 0) pause(wait)
+        lastAsk = System.nanoTime()
+        val a = JSONArray(http.get("$tvmaze/search/shows?q=" + enc(title)))
+        val found = (0 until a.length()).mapNotNull { a.optJSONObject(it)?.optJSONObject("show") }.map { s ->
+            val img = s.optJSONObject("image")
+            Hit("tvmaze", s.optString("id"), s.optString("name"), yearOf(s.optString("premiered")),
+                plain(s.optString("summary")).take(1200),
+                s.optJSONArray("genres")?.let { g -> (0 until g.length()).map { g.optString(it) } }.orEmpty(),
+                (img?.optString("original")?.ifEmpty { null } ?: img?.optString("medium")).orEmpty().takeIf { okPoster(it, tvmaze) }.orEmpty())
+        }.filter { it.id.isNotEmpty() }
+        return pick(found.map { it to listOf(it.title) }, title, year, TV_YEAR_SPREAD)
+    }
+
+    // -- Wikidata + Wikipedia ----------------------------------------------------------------------------------
+
+    private fun film(title: String, year: Int?): Hit? {
+        val s = JSONObject(http.get("$wikidata?action=wbsearchentities&format=json&language=en&uselang=en&type=item&limit=12&search=" + enc(title)))
+        val ids = s.optJSONArray("search")?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it)?.optString("id") } }
+            .orEmpty().filter { QID.matches(it) }
+        if (ids.isEmpty()) return null
+        val ents = JSONObject(http.get("$wikidata?action=wbgetentities&format=json&props=labels%7Cdescriptions%7Cclaims%7Caliases%7Csitelinks" +
+            "&languages=en%7Cmul%7Cde&sitefilter=enwiki%7Cdewiki&ids=" + ids.joinToString("%7C"))).optJSONObject("entities") ?: return null
+        val films = ids.mapNotNull { q -> ents.optJSONObject(q)?.let { q to it } }.filter { (_, e) -> claims(e, "P31").any { it in FILM_CLASSES } }
+        val hits = films.map { (q, e) ->
+            val label = firstLang(e.optJSONObject("labels")).ifEmpty { q }
+            val names = listOf(label) + listOf("en", "mul", "de").flatMap { lang ->
+                e.optJSONObject("aliases")?.optJSONArray(lang)?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it)?.optString("value") } }.orEmpty()
+            }
+            val years = (claims(e, "P577") + claims(e, "P580")).mapNotNull { yearOf(it.removePrefix("+")) }
+            val links = e.optJSONObject("sitelinks")
+            val wiki = listOf("en", "de").mapNotNull { l -> links?.optJSONObject("${l}wiki")?.optString("title")?.takeIf { it.isNotEmpty() }?.let { l to it } }
+            Hit("wikidata", q, label, years.minOrNull(), firstLang(e.optJSONObject("descriptions")), emptyList(), "") to Pair(names, wiki)
+        }
+        val chosen = pick(hits.map { (h, nw) -> h to nw.first }, title, year, 1) ?: return null
+        val wiki = hits.first { it.first.id == chosen.id }.second.second
+        return chosen.copy(poster = wikiPicture(wiki))
+    }
+
+    /** The picture at the top of the article (for a film nearly always its poster): upload.wikimedia.org, JPEG or PNG. */
+    private fun wikiPicture(wiki: List<Pair<String, String>>): String {
+        for ((lang, title) in wiki) {
+            val api = wikipedia.replace("{lang}", lang)
+            val d = try { JSONObject(http.get("$api?action=query&prop=pageimages&piprop=original&redirects=1&format=json&titles=" + enc(title))) } catch (_: Exception) { continue }
+            val pages = d.optJSONObject("query")?.optJSONObject("pages") ?: continue
+            for (k in pages.keys()) {
+                val src = pages.optJSONObject(k)?.optJSONObject("original")?.optString("source").orEmpty()
+                if (okPoster(src, api) && src.substringAfterLast('.').lowercase() in setOf("jpg", "jpeg", "png")) return src
+            }
+        }
+        return ""
+    }
+
+    private fun okPoster(url: String, own: String): Boolean {
+        val host = try { URI(url).host.orEmpty() } catch (_: Exception) { "" }
+        val ownHost = try { URI(own.replace("{lang}", "en")).host.orEmpty() } catch (_: Exception) { "" }
+        return (url.startsWith("https://") && (host == "upload.wikimedia.org" || host == "static.tvmaze.com" || host.endsWith(".tvmaze.com"))) ||
+            (url.startsWith("http://127.0.0.1") && host == ownHost) // tests
+    }
+
+    companion object {
+        const val TVMAZE = "https://api.tvmaze.com"
+        const val WIKIDATA = "https://www.wikidata.org/w/api.php"
+        const val WIKIPEDIA = "https://{lang}.wikipedia.org/w/api.php"
+        const val MAX_AGE_MS = 30L * 24 * 3600 * 1000
+        const val TVMAZE_PAUSE_MS = 600L
+        const val TV_YEAR_SPREAD = 1
+        /** Lookups per scan; the rest follow with later scans. */
+        const val PER_RUN = 150
+        private val QID = Regex("Q\\d{1,12}")
+
+        /** Wikidata classes ("instance of") that count as a film (the PC's FILM_CLASSES). */
+        val FILM_CLASSES = setOf("Q11424", "Q24869", "Q202866", "Q506240", "Q93204", "Q226730", "Q20650540", "Q17123180",
+            "Q29168811", "Q24862", "Q1257444", "Q130232", "Q2484376", "Q904307", "Q59755569", "Q18011172")
+
+        private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
+
+        /** "Some Film (2019) [1080p]" -> ("Some Film", 2019); dots and underscores read as spaces. */
+        fun parseFolder(folder: String): Pair<String, Int?> {
+            val year = Regex("[(\\[]((?:19|20)\\d\\d)[)\\]]").find(folder)?.groupValues?.get(1)?.toInt()
+                ?: Regex("[._ ]((?:19|20)\\d\\d)(?:[._ ]|$)").find(folder)?.groupValues?.get(1)?.toInt()
+            var t = folder
+            if (!t.contains(' ')) t = t.replace('.', ' ').replace('_', ' ')
+            t = t.replace(Regex("\\[[^\\]]*\\]"), " ").replace(Regex("\\([^)]*\\)"), " ")
+            if (year != null) t = t.replace(Regex("\\s((?:19|20)\\d\\d)(\\s.*)?$"), " ")
+            return t.replace(Regex("\\s+"), " ").trim() to year
+        }
+
+        /** Letters and digits only, lower case ("Ghost in the Shell: SAC" -> "ghostintheshellsac"). */
+        fun norm(s: String): String = buildString { for (c in s.lowercase()) if (Character.isLetterOrDigit(c)) append(c) }
+
+        /** The one entry whose name is [title] and whose year fits; null when none or more than one fit. */
+        internal fun <T> pick(found: List<Pair<T, List<String>>>, title: String, year: Int?, spread: Int): T? where T : Any {
+            val want = norm(title)
+            if (want.isEmpty()) return null
+            val same = found.filter { (_, names) -> names.any { norm(it) == want } }
+            val fit = if (year == null) same else same.filter { (h, _) ->
+                val y = (h as? Hit)?.year
+                y != null && kotlin.math.abs(y - year) <= spread
+            }
+            return fit.map { it.first }.distinct().singleOrNull()
+        }
+
+        private fun yearOf(date: String): Int? = Regex("^(\\d{4})").find(date)?.groupValues?.get(1)?.toIntOrNull()
+
+        private fun plain(html: String): String = html.replace(Regex("<[^>]+>"), "").replace("&amp;", "&").replace("&quot;", "\"")
+            .replace("&#39;", "'").replace("&lt;", "<").replace("&gt;", ">").replace("&nbsp;", " ").trim()
+
+        private fun firstLang(o: JSONObject?): String {
+            if (o == null) return ""
+            for (l in listOf("en", "mul", "de")) o.optJSONObject(l)?.optString("value")?.takeIf { it.isNotEmpty() }?.let { return it }
+            return ""
+        }
+
+        private fun claims(e: JSONObject, prop: String): List<String> {
+            val a = e.optJSONObject("claims")?.optJSONArray(prop) ?: return emptyList()
+            return (0 until a.length()).mapNotNull { i ->
+                val v = a.optJSONObject(i)?.optJSONObject("mainsnak")?.optJSONObject("datavalue")?.opt("value")
+                when (v) {
+                    is JSONObject -> v.optString("id").ifEmpty { v.optString("time") }.ifEmpty { null }
+                    is String -> v
+                    else -> null
+                }
+            }
+        }
+    }
+}
