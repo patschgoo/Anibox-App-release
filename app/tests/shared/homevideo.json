@@ -1,0 +1,47 @@
+{
+ "about": "Shared by app/tests/test_shared_fixtures.py and android HomeVideoTest.kt (1.88 / 0.58; day-first dates and the stricter lone year since 1.90 / 0.60): homevideo.date_in, show_date (no file dates) and video_title = HomeVideo.dateIn, showDate, videoTitle. Rules for dates, in this order: (1) year first, YYYY MM DD with -, _, . or a space or nothing between, year 1950-2099; (2) day first, D(D) sep M(M) sep YYYY with the same separator (. - _) twice, year 1900-2099; both only when the calendar has that day, else the next match is tried; (3) a lone year: 4 digits, 1900 up to the current year, with no letter, digit or _ right before it, no digit right after it, and not next to an x of a picture size (1920x1080, 1280x1920).",
+ "dates": [
+  {"name": "Holiday 2019-07-14", "expect": "2019-07-14"},
+  {"name": "IMG_20190714_123456.mp4", "expect": "2019-07-14"},
+  {"name": "2021.12.24 Christmas", "expect": "2021-12-24"},
+  {"name": "2021_12_24", "expect": "2021-12-24"},
+  {"name": "Birthday 2021", "expect": "2021"},
+  {"name": "2019-02-30 then 2020", "expect": "2019"},
+  {"name": "Beach day", "expect": null},
+  {"name": "clip 1080p 12345", "expect": null},
+  {"name": "Trip 1949", "expect": "1949"},
+  {"name": "Trip 1899", "expect": null},
+  {"name": "Party 2099", "expect": null},
+  {"name": "Wedding 12.05.2018", "expect": "2018-05-12"},
+  {"name": "Urlaub 14-07-2019", "expect": "2019-07-14"},
+  {"name": "Urlaub 14_07_2019.mp4", "expect": "2019-07-14"},
+  {"name": "Zoo 1.2.2019", "expect": "2019-02-01"},
+  {"name": "31.04.2019 Ostern", "expect": "2019"},
+  {"name": "13.13.2019", "expect": "2019"},
+  {"name": "14.07-2019", "expect": "2019"},
+  {"name": "GOPR1999.MP4", "expect": null},
+  {"name": "DSC1234.jpg", "expect": null},
+  {"name": "DSC_2020.mov", "expect": null},
+  {"name": "IMG_2048.MOV", "expect": null},
+  {"name": "Holiday_2019", "expect": null},
+  {"name": "clip 2048x1080", "expect": null},
+  {"name": "clip 1920x1080", "expect": null},
+  {"name": "clip 1280x1920", "expect": null},
+  {"name": "Holiday 2019", "expect": "2019"},
+  {"name": "Holiday (2019)", "expect": "2019"},
+  {"name": "Holiday-2019.mp4", "expect": "2019"}
+ ],
+ "shows": [
+  {"folder": "Holiday 2019-07-14", "files": [ "a.mp4" ], "expect": "2019-07-14"},
+  {"folder": "Holiday 2019", "files": [ "VID_20190802.mp4", "Day 2/VID_20190801.mp4" ], "expect": "2019-08-01"},
+  {"folder": "Holiday 2019", "files": [ "VID_20200101.mp4" ], "expect": "2019"},
+  {"folder": "Beach", "files": [ "VID_20200101.mp4" ], "expect": "2020-01-01"},
+  {"folder": "Beach", "files": [ "clip.mp4" ], "expect": ""},
+  {"folder": "Hochzeit 12.05.2018", "files": [ "DSC_2020.mov" ], "expect": "2018-05-12"},
+  {"folder": "Videos", "files": [ "Urlaub 14-07-2019.mp4", "GOPR1999.MP4" ], "expect": "2019-07-14"}
+ ],
+ "titles": [
+  {"file": "Sub/first_steps.of.baby.mp4", "expect": "first steps of baby"},
+  {"file": "Birthday  cake.mkv", "expect": "Birthday cake"}
+ ]
+}
