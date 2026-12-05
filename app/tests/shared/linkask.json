@@ -1,0 +1,485 @@
+{
+  "about": "One-tap linking (PC 1.77 linkask.py, Android 0.48 net/LinkAsk.kt; version 2 with a commitment): the same commitment, K and 6 check digits on both sides.",
+  "cases": [
+    {
+      "priv_a": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+      "priv_b": "2122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40",
+      "pub_a": "07a37cbc142093c8b755dc1b10e86cb426374ad16aa853ed0bdfc0b2b86d1c7c",
+      "pub_b": "5869aff450549732cbaaed5e5df9b30a6da31cb0e5742bad5ad4a1a768f1a67b",
+      "nj": "0123456789abcdef",
+      "nd": "fedcba9876543210",
+      "shared": "a84dc7c3c8f058b1b2dc4cd1e9b5dc0a7987f88b6a9564cde3391fc421159e77",
+      "k": "fbb413d1dac54ebcfbb75400210d933600974d80a24b7c2a89c152933e42f4ef",
+      "check": "278 677",
+      "wrap": "25fbfed8bcc07f2980b2011199b93691d6ff242f73572681ba8883c0b8870f81",
+      "commit": "2144c0ef61bc8412cef9f93beecd53853b51e72be48231f0d9d78a0f28a7d059"
+    }
+  ],
+  "home": {
+    "subnet": [
+      [
+        "192.168.178.23",
+        "net:192.168.178.0/24"
+      ],
+      [
+        "10.1.2.3",
+        "net:10.1.2.0/24"
+      ],
+      [
+        "100.101.1.2",
+        ""
+      ],
+      [
+        "8.8.8.8",
+        ""
+      ],
+      [
+        "nope",
+        ""
+      ]
+    ],
+    "usn": [
+      [
+        "HTTP/1.1 200 OK\r\nUSN: uuid:75802409-bccb-40e7-8e6c-AABBCCDDEEFF::urn:schemas-upnp-org:device:InternetGatewayDevice:1\r\n",
+        "router:75802409-bccb-40e7-8e6c-aabbccddeeff"
+      ]
+    ],
+    "same_net": [
+      [
+        "192.168.178.23",
+        "192.168.178.40",
+        true
+      ],
+      [
+        "192.168.178.23",
+        "192.168.179.40",
+        false
+      ],
+      [
+        "100.101.1.2",
+        "100.101.1.3",
+        false
+      ],
+      [
+        "10.0.0.5",
+        "10.0.0.5",
+        true
+      ]
+    ]
+  },
+  "merge": {
+    "about": "1.82 (PC linkask.key_choice, Android LinkAsk.keyChoice): which key the asked device hands over when the asker brings its own link (line 5: ln > 0 and another key). members = the asked device's linked devices, size = its link with itself (1 + members), limit = Max linked devices (0 = none). With merge the two links together count size + 1 + ln. A merge ask is never accepted by itself (auto). The asker reads \"both\" after a merge ask as \"old\" (that AniBox doesn't know merge).",
+    "choice": [
+      {
+        "members": 0,
+        "ln": 3,
+        "merge": false,
+        "limit": 0,
+        "size": 1,
+        "want": "theirs"
+      },
+      {
+        "members": 0,
+        "ln": 3,
+        "merge": true,
+        "limit": 2,
+        "size": 1,
+        "want": "theirs"
+      },
+      {
+        "members": 2,
+        "ln": 1,
+        "merge": false,
+        "limit": 0,
+        "size": 3,
+        "want": "both"
+      },
+      {
+        "members": 2,
+        "ln": 1,
+        "merge": true,
+        "limit": 0,
+        "size": 3,
+        "want": "mine"
+      },
+      {
+        "members": 2,
+        "ln": 1,
+        "merge": true,
+        "limit": 5,
+        "size": 3,
+        "want": "mine"
+      },
+      {
+        "members": 2,
+        "ln": 1,
+        "merge": true,
+        "limit": 4,
+        "size": 3,
+        "want": "full"
+      },
+      {
+        "members": 1,
+        "ln": 1,
+        "merge": true,
+        "limit": 4,
+        "size": 2,
+        "want": "mine"
+      },
+      {
+        "members": 1,
+        "ln": 2,
+        "merge": true,
+        "limit": 4,
+        "size": 2,
+        "want": "full"
+      }
+    ],
+    "auto": [
+      {
+        "merge": true,
+        "accept": "always",
+        "where": "everywhere",
+        "want": null
+      },
+      {
+        "merge": false,
+        "accept": "always",
+        "where": "everywhere",
+        "want": true
+      }
+    ],
+    "asker": [
+      {
+        "merge": true,
+        "err": "both",
+        "result": "old"
+      },
+      {
+        "merge": false,
+        "err": "both",
+        "result": "both"
+      },
+      {
+        "merge": true,
+        "err": "full",
+        "result": "full"
+      }
+    ],
+    "line1": {
+      "merge": true,
+      "ln": 2,
+      "note": "added to line 1 only when the person asked to put the links together; ln is only shown in the question, line 5's ln is the one counted"
+    },
+    "line": [
+      {
+        "why": "a plain ask has no merge fields",
+        "merge": false,
+        "ln": 3,
+        "expect": {
+          "t": "ask",
+          "v": 2
+        },
+        "absent": [
+          "merge",
+          "ln"
+        ]
+      },
+      {
+        "why": "a merge ask",
+        "merge": true,
+        "ln": 3,
+        "expect": {
+          "t": "ask",
+          "v": 2,
+          "merge": true,
+          "ln": 3
+        },
+        "absent": []
+      },
+      {
+        "why": "ln is never negative",
+        "merge": true,
+        "ln": -2,
+        "expect": {
+          "t": "ask",
+          "v": 2,
+          "merge": true,
+          "ln": 0
+        },
+        "absent": []
+      }
+    ],
+    "full_about": "full = 1 (the asked device) + own (its linked devices) + 1 (the asker) + asker (the asker's linked devices, line 1/5 ln) > max; max 0 = no limit. Same count as \"choice\" (size + 1 + ln > limit). The draft spec's 1 + own + ln left the asker itself out, letting one device too many in.",
+    "full": [
+      {
+        "max": 0,
+        "own": 40,
+        "asker": 40,
+        "full": false
+      },
+      {
+        "max": 5,
+        "own": 2,
+        "asker": 2,
+        "full": true
+      },
+      {
+        "max": 5,
+        "own": 2,
+        "asker": 1,
+        "full": false
+      },
+      {
+        "max": 5,
+        "own": 2,
+        "asker": 3,
+        "full": true
+      },
+      {
+        "max": 5,
+        "own": 4,
+        "asker": 0,
+        "full": true
+      },
+      {
+        "max": 5,
+        "own": 3,
+        "asker": 0,
+        "full": false
+      },
+      {
+        "max": 5,
+        "own": 4,
+        "asker": 1,
+        "full": true
+      },
+      {
+        "max": 3,
+        "own": 1,
+        "asker": -1,
+        "full": false
+      }
+    ]
+  },
+  "twin_full": {
+    "about": "1.83 / 0.53.0 (clean uninstall): Max linked devices when a device asks to link. A linked device that isn't connected now, with the asker's name (trimmed, any case) and kind, is probably its old self (a reinstall) and doesn't count. full = max > 0 and 1 (this device) + members - twins >= max. members: this device's linked devices; name/kind: the asker. A device already linked is never counted as new (not part of these cases). auto (PC 1.83 linkask.auto_accept, Android the same rule): Always accept counts only on a device that already has a link key (hasKey); want null = ask the person.",
+    "cases": [
+      {
+        "why": "no limit",
+        "max": 0,
+        "members": [
+          {
+            "name": "Phone",
+            "kind": "phone",
+            "connected": false
+          }
+        ],
+        "name": "Phone",
+        "kind": "phone",
+        "full": false
+      },
+      {
+        "why": "full without a twin",
+        "max": 3,
+        "members": [
+          {
+            "name": "Shield",
+            "kind": "tv",
+            "connected": true
+          },
+          {
+            "name": "PC",
+            "kind": "pc",
+            "connected": true
+          }
+        ],
+        "name": "Phone",
+        "kind": "phone",
+        "full": true
+      },
+      {
+        "why": "the offline old self doesn't count",
+        "max": 3,
+        "members": [
+          {
+            "name": "Shield",
+            "kind": "tv",
+            "connected": true
+          },
+          {
+            "name": "Phone",
+            "kind": "phone",
+            "connected": false
+          }
+        ],
+        "name": "Phone",
+        "kind": "phone",
+        "full": false
+      },
+      {
+        "why": "name trimmed, any case",
+        "max": 3,
+        "members": [
+          {
+            "name": "Shield",
+            "kind": "tv",
+            "connected": true
+          },
+          {
+            "name": "  my phone ",
+            "kind": "phone",
+            "connected": false
+          }
+        ],
+        "name": "My Phone",
+        "kind": "phone",
+        "full": false
+      },
+      {
+        "why": "a connected device with the same name is no old self",
+        "max": 3,
+        "members": [
+          {
+            "name": "Shield",
+            "kind": "tv",
+            "connected": true
+          },
+          {
+            "name": "Phone",
+            "kind": "phone",
+            "connected": true
+          }
+        ],
+        "name": "Phone",
+        "kind": "phone",
+        "full": true
+      },
+      {
+        "why": "same name, other kind",
+        "max": 3,
+        "members": [
+          {
+            "name": "Shield",
+            "kind": "tv",
+            "connected": true
+          },
+          {
+            "name": "Phone",
+            "kind": "tv",
+            "connected": false
+          }
+        ],
+        "name": "Phone",
+        "kind": "phone",
+        "full": true
+      },
+      {
+        "why": "two old selves: neither counts",
+        "max": 3,
+        "members": [
+          {
+            "name": "Shield",
+            "kind": "tv",
+            "connected": true
+          },
+          {
+            "name": "Phone",
+            "kind": "phone",
+            "connected": false
+          },
+          {
+            "name": "Phone",
+            "kind": "phone",
+            "connected": false
+          }
+        ],
+        "name": "Phone",
+        "kind": "phone",
+        "full": false
+      },
+      {
+        "why": "still full with the twin left out",
+        "max": 2,
+        "members": [
+          {
+            "name": "Shield",
+            "kind": "tv",
+            "connected": true
+          },
+          {
+            "name": "Phone",
+            "kind": "phone",
+            "connected": false
+          }
+        ],
+        "name": "Phone",
+        "kind": "phone",
+        "full": true
+      },
+      {
+        "why": "an empty name never matches",
+        "max": 3,
+        "members": [
+          {
+            "name": "Shield",
+            "kind": "tv",
+            "connected": true
+          },
+          {
+            "name": "",
+            "kind": "phone",
+            "connected": false
+          }
+        ],
+        "name": "",
+        "kind": "phone",
+        "full": true
+      }
+    ],
+    "auto": [
+      {
+        "accept": "always",
+        "where": "everywhere",
+        "atHome": false,
+        "hasKey": true,
+        "want": true
+      },
+      {
+        "accept": "always",
+        "where": "everywhere",
+        "atHome": false,
+        "hasKey": false,
+        "want": null
+      },
+      {
+        "accept": "always",
+        "where": "home",
+        "atHome": true,
+        "hasKey": true,
+        "want": true
+      },
+      {
+        "accept": "always",
+        "where": "home",
+        "atHome": true,
+        "hasKey": false,
+        "want": null
+      },
+      {
+        "accept": "always",
+        "where": "home",
+        "atHome": false,
+        "hasKey": true,
+        "want": null
+      },
+      {
+        "accept": "ask",
+        "where": "everywhere",
+        "atHome": true,
+        "hasKey": true,
+        "want": null
+      }
+    ]
+  }
+}

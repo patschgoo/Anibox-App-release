@@ -1,0 +1,14 @@
+{
+  "about": "1.83 / 0.53.0 (clean uninstall, point 8): the library id two linked copies of the Sync folder keep after a round over AniBox Link (PC linksync, Android sync/LinkSync.keptLibraryId). own/remote: the library ids in each side's sync-id.json; own_has/remote_has: that side had a library.json before the round. The side that already has a library.json keeps its id; only when both or neither have one, the smaller id wins (string compare). An empty remote id changes nothing; an empty own id takes the remote one. keep = the id this side has after the round. A fresh device (no library.json yet) never renames the others' library.",
+  "cases": [
+    {"why": "both have a library: the smaller id wins", "own": "zzzz", "own_has": true, "remote": "0aaa", "remote_has": true, "keep": "0aaa"},
+    {"why": "both have a library: the larger id stays larger", "own": "0aaa", "own_has": true, "remote": "zzzz", "remote_has": true, "keep": "0aaa"},
+    {"why": "neither has a library: the smaller id wins", "own": "b2", "own_has": false, "remote": "a1", "remote_has": false, "keep": "a1"},
+    {"why": "only this side has a library: it keeps its id although it is larger", "own": "zzzz", "own_has": true, "remote": "0aaa", "remote_has": false, "keep": "zzzz"},
+    {"why": "only the other side has a library: this fresh side takes its id although it is larger", "own": "0aaa", "own_has": false, "remote": "zzzz", "remote_has": true, "keep": "zzzz"},
+    {"why": "only the other side has a library, its id smaller anyway", "own": "zzzz", "own_has": false, "remote": "0aaa", "remote_has": true, "keep": "0aaa"},
+    {"why": "the same id: nothing changes", "own": "abcd", "own_has": false, "remote": "abcd", "remote_has": true, "keep": "abcd"},
+    {"why": "no remote id: nothing changes", "own": "zzzz", "own_has": false, "remote": "", "remote_has": true, "keep": "zzzz"},
+    {"why": "no own id: the remote one", "own": "", "own_has": false, "remote": "zzzz", "remote_has": false, "keep": "zzzz"}
+  ]
+}
