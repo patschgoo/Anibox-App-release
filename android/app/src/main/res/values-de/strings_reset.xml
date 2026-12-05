@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reset_kicker">Auf Neuinstallation zurücksetzen</string>
+    <string name="reset_note">Vor dem Deinstallieren: Auf Neuinstallation zurücksetzen entfernt, was Android nicht entfernt (einen Sync-Ordner, den du auf ein Laufwerk verschoben hast, die Verknüpfung auf deinen anderen Geräten). Außerdem startet AniBox auf diesem Gerät wie frisch installiert: Einrichtung, Verbinden und Verknüpfen ganz von vorn. Deine Videos bleiben.</string>
+    <string name="reset_button">Auf Neuinstallation zurücksetzen…</string>
+    <string name="reset_title">AniBox auf diesem Gerät zurücksetzen?</string>
+    <string name="reset_gone">Weg aus AniBox hier: Einstellungen, die Bibliothek und ihre Zuordnungen, der Fortschritt auf diesem Gerät, Profile, Kanäle, Verlauf, Anmeldungen und Schlüssel (MyAnimeList, AniList, Plex, Untertitel, Freigaben), AniBox Link und gekoppelte Geräte, der Sync-Ordner im eigenen Speicher dieses Geräts, Ordnerberechtigungen, die Reihe auf dem TV-Startbildschirm, Zwischenspeicher und Logs.</string>
+    <string name="reset_stays">Bleibt, wie es ist: deine Videos auf den Laufwerken und Freigaben, die Infodateien und Untertitel daneben, ein freigegebener Sync-Ordner auf einem anderen Gerät, Plex und deine Listen auf MyAnimeList und AniList. Deine anderen Geräte vergessen dieses nur, wenn du es unten anhakst.</string>
+    <string name="reset_no_undo">Das lässt sich nicht rückgängig machen. AniBox schließt sich und öffnet mit der ersten Einrichtung.</string>
+    <string name="reset_keep_downloads">Meine Downloads behalten</string>
+    <string name="reset_understand">Verstanden</string>
+    <string name="reset_yes">AniBox zurücksetzen</string>
+    <string name="ask_download_title">Download löschen?</string>
+    <string name="ask_download_text">Die heruntergeladene Kopie auf diesem Gerät wird gelöscht. Das Video auf deinem Laufwerk bleibt, und du kannst es wieder herunterladen.</string>
+    <string name="ask_share_title">%1$s nicht mehr freigeben?</string>
+    <string name="ask_share_text">Deine anderen Geräte können aus diesem Ordner nicht mehr abspielen. Im Ordner ändert sich nichts.</string>
+    <string name="ask_signout_title">Von %1$s abmelden?</string>
+    <string name="ask_signout_text">AniBox vergisst die Anmeldung auf diesem Gerät und schickt keine Updates mehr. Auf deiner Liste ändert sich nichts.</string>
+    <string name="ask_keys_title">Schlüssel vergessen?</string>
+    <string name="ask_subs_keys_text">AniBox vergisst die Jimaku- und OpenSubtitles-Schlüssel auf diesem Gerät und kann keine Untertitel suchen, bis du sie wieder einrichtest. Untertiteldateien, die du schon hast, bleiben.</string>
+    <string name="ask_ww_key_text">AniBox vergisst den TMDB-Schlüssel auf diesem Gerät und zeigt keine Streamingdienste, bis du ihn wieder einrichtest.</string>
+</resources>

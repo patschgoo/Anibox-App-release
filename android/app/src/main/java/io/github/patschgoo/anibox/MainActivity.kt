@@ -1,0 +1,895 @@
+package io.github.patschgoo.anibox
+
+import android.content.ActivityNotFoundException
+import android.os.Bundle
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import io.github.patschgoo.anibox.cast.CastFiles
+import io.github.patschgoo.anibox.cast.TvCast
+import io.github.patschgoo.anibox.cast.TvCastService
+import io.github.patschgoo.anibox.debug.DebugLog
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.ui.unit.dp
+import io.github.patschgoo.anibox.ui.LocalTv
+import io.github.patschgoo.anibox.ui.TvMenu
+import io.github.patschgoo.anibox.ui.isTv
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Help
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.RateReview
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.VideoLibrary
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import io.github.patschgoo.anibox.data.SyncStatus
+import io.github.patschgoo.anibox.library.Kind
+import io.github.patschgoo.anibox.library.Sort
+import io.github.patschgoo.anibox.player.PlayerActivity
+import io.github.patschgoo.anibox.sync.Episode
+import io.github.patschgoo.anibox.sync.Show
+import io.github.patschgoo.anibox.ui.AniBoxTheme
+import io.github.patschgoo.anibox.ui.AniColors
+import io.github.patschgoo.anibox.ui.AniLook
+import io.github.patschgoo.anibox.ui.QuietButton
+import io.github.patschgoo.anibox.ui.focusRing
+import io.github.patschgoo.anibox.ui.HomeScreen
+import io.github.patschgoo.anibox.ui.LibraryFilter
+import io.github.patschgoo.anibox.ui.LibraryScreen
+import io.github.patschgoo.anibox.ui.LocalPosters
+import io.github.patschgoo.anibox.ui.PosterLoader
+import io.github.patschgoo.anibox.ui.PosterMemory
+import io.github.patschgoo.anibox.ui.SettingsActions
+import io.github.patschgoo.anibox.ui.SettingsScreen
+import io.github.patschgoo.anibox.ui.SettingsUi
+import io.github.patschgoo.anibox.ui.SetupActions
+import io.github.patschgoo.anibox.ui.SetupScreen
+import io.github.patschgoo.anibox.ui.ShowScreen
+import kotlinx.coroutines.launch
+
+class MainActivity : ComponentActivity() {
+    private val vm: MainViewModel by viewModels()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge(SystemBarStyle.dark(AniColors.bg.toArgb()), SystemBarStyle.dark(AniColors.bg.toArgb()))
+        super.onCreate(savedInstanceState)
+        val posters = PosterLoader { name ->
+            if (name.startsWith("https://")) graph.webImages.load(name) else PosterMemory.decode(name, graph.sync.poster(name))
+        }
+        val tv = isTv(this)
+        if (savedInstanceState == null) vm.fromOutside(intent)
+        setContent {
+            AniBoxTheme(tv = tv) {
+                CompositionLocalProvider(LocalPosters provides posters) {
+                    Root(vm, ::play, ::playOnTv, ::tuneIn, ::fromStart, ::again)
+                    io.github.patschgoo.anibox.ui.LinkAskDialogs(graph.linkAsk) // 0.46.0: "Link with …?" on any screen
+                    io.github.patschgoo.anibox.ui.KeeperAskDialogs(graph.linkRepo) // 0.50.0: "Make … the key keeper?"
+                }
+            }
+        }
+        // Back from the player (or the background): the progress it saved shows at once; send what waits.
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                vm.syncIfStale()
+                graph.sync.flush()
+            }
+        }
+    }
+
+    // Other AniBox devices on the Wi-Fi find this one, and it finds them, while the app is open (0.33.0).
+    override fun onStart() {
+        super.onStart()
+        graph.nearby.start()
+    }
+
+    override fun onStop() {
+        graph.nearby.stop()
+        super.onStop()
+    }
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        vm.fromOutside(intent)
+    }
+
+    /** CastApp's answer to a queue: anything but "ok" or "cancelled" is said. */
+    private val castLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        val status = r.data?.getStringExtra("status") ?: if (r.resultCode == RESULT_OK) "ok" else "cancelled"
+        if (status == "ok") {
+            // CastApp took it: the queue before is forgotten, and AniBox stays running while the TV reads from it
+            CastFiles.accept(this, CastFiles.pending)
+            // kept in the "cast" preferences: the activity may have been made again while CastApp's sheet was open
+            val prefs = getSharedPreferences("cast", MODE_PRIVATE)
+            TvCastService.start(this, prefs.getString(CAST_TITLE, "") ?: "", prefs.getInt(CAST_COUNT, 0))
+        }
+        if (status != "ok" && status != "cancelled") {
+            DebugLog.w("cast", "CastApp answered $status")
+            Toast.makeText(this, getString(R.string.cast_failed, status), Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private val notifyAsk = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    /** "Play on TV" (A1): the queue goes to CastApp, whose sheet picks the TV. */
+    private fun playOnTv(show: Show, episode: Episode, fromStart: Boolean) {
+        val lib = graph.sync.library.value ?: return
+        if (android.os.Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED &&
+            !getSharedPreferences("cast", MODE_PRIVATE).getBoolean("askedNotify", false)
+        ) {
+            getSharedPreferences("cast", MODE_PRIVATE).edit().putBoolean("askedNotify", true).apply()
+            notifyAsk.launch(android.Manifest.permission.POST_NOTIFICATIONS) // for the "Playing on TV" line; asked once
+        }
+        lifecycleScope.launch {
+            val intent = withContext(Dispatchers.IO) {
+                try { TvCast.intent(this@MainActivity, lib, show, episode, fromStart) } catch (e: Exception) {
+                    DebugLog.w("cast", "Couldn't build the queue for CastApp", e)
+                    null
+                }
+            }
+            if (intent == null) {
+                Toast.makeText(this@MainActivity, R.string.cast_none, Toast.LENGTH_LONG).show()
+                return@launch
+            }
+            try {
+                getSharedPreferences("cast", MODE_PRIVATE).edit()
+                    .putString(CAST_TITLE, show.title)
+                    .putInt(CAST_COUNT, org.json.JSONArray(intent.getStringExtra("queue") ?: "[]").length())
+                    .apply()
+                castLauncher.launch(intent)
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(this@MainActivity, getString(R.string.cast_failed, "not installed"), Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    private fun play(show: Show, episode: Episode, fromStart: Boolean) {
+        startActivity(PlayerActivity.intent(this, show.id, episode.key, fromStart))
+    }
+
+    /** "Watch again": this episode from the start, then stop. */
+    private fun again(show: Show, episode: Episode) {
+        startActivity(PlayerActivity.again(this, show.id, episode.key))
+    }
+
+    private fun tuneIn(channelId: String) {
+        startActivity(PlayerActivity.channel(this, channelId))
+    }
+
+    /** "Missed it?": what a channel just showed, from the start. */
+    private fun fromStart(item: io.github.patschgoo.anibox.extras.ChItem) {
+        startActivity(PlayerActivity.intent(this, item.sh, item.k, true))
+    }
+
+    private companion object {
+        /** "Play on TV": the show's title and the queue's length, for TvCastService once CastApp answers. */
+        const val CAST_TITLE = "castTitle"
+        const val CAST_COUNT = "castCount"
+    }
+}
+
+private enum class Tab { HOME, LIBRARY, REVIEW, SETTINGS, HELP }
+
+@Composable
+private fun Root(vm: MainViewModel, play: (Show, Episode, Boolean) -> Unit, playOnTv: (Show, Episode, Boolean) -> Unit, tuneIn: (String) -> Unit,
+                 fromStart: (io.github.patschgoo.anibox.extras.ChItem) -> Unit, again: (Show, Episode) -> Unit) {
+    val settingsVersion by vm.settingsVersion.collectAsState()
+    val library by vm.library.collectAsState()
+    val devOff by vm.graph.devices.off.collectAsState()
+    // The look (0.30.0): this device's choice for the profile, else the profile's look from the PC.
+    val me = remember(settingsVersion, library) { vm.graph.sync.profiles.firstOrNull { it.id == vm.graph.store.profile } }
+    val look = remember(settingsVersion, me) { lookFor(vm, me) }
+    val sysDark = androidx.compose.foundation.isSystemInDarkTheme()
+    androidx.compose.runtime.SideEffect {
+        io.github.patschgoo.anibox.ui.AniLook.light = when (look.theme) { "light" -> true; "system" -> !sysDark; else -> false }
+        io.github.patschgoo.anibox.ui.AniLook.zoom = io.github.patschgoo.anibox.ui.AniLook.zoomFor(look.text)
+        io.github.patschgoo.anibox.ui.AniLook.simple = look.simple
+        // Labs and spoiler-free mode (0.35.0): this device's choice, else the PC's (library.json prefs)
+        io.github.patschgoo.anibox.ui.Labs.on = vm.graph.settings.labsOn(library?.prefs)
+        io.github.patschgoo.anibox.ui.Labs.spoilerFree = vm.graph.settings.spoilerFree(library?.prefs)
+        io.github.patschgoo.anibox.ui.AniLook.accent = me?.look?.takeIf { it.tint }?.color?.let { io.github.patschgoo.anibox.ui.AniLook.parse(it) }
+    }
+    val activity = androidx.activity.compose.LocalActivity.current as? ComponentActivity
+    val lightBars = AniColors.isLight
+    LaunchedEffect(lightBars) {
+        val bg = AniColors.bg.toArgb()
+        activity?.enableEdgeToEdge(
+            if (lightBars) SystemBarStyle.light(bg, bg) else SystemBarStyle.dark(bg),
+            if (lightBars) SystemBarStyle.light(bg, bg) else SystemBarStyle.dark(bg),
+        )
+    }
+    val setupOpen by vm.setupOpen.collectAsState()
+    if (setupOpen) {
+        val state by vm.setup.collectAsState()
+        BackHandler(enabled = state.step != SetupStep.CHOOSE || state.fromSettings) { vm.setupBack() }
+        val actions = remember(vm) {
+            object : SetupActions {
+                override fun step(step: SetupStep) = vm.setupStep(step)
+                override fun back() { vm.setupBack() }
+                override fun qrText(text: String) = vm.useQrText(text)
+                override fun typed(host: String, share: String, folder: String) = vm.useTyped(host, share, folder)
+                override fun connect(user: String, password: String, address: String) = vm.connect(user, password, address)
+                override fun useLocal() = vm.useLocal()
+                override fun startWithoutPc() = vm.startWithoutPc()
+                override fun useCode(code: String, onlyId: String?, withLibrary: Boolean, done: (io.github.patschgoo.anibox.ui.CodeResult) -> Unit) =
+                    vm.useCode(code, onlyId, withLibrary, done)
+                override fun ask(d: io.github.patschgoo.anibox.net.NearbyDevice) = vm.graph.linkAsk.ask(d)
+                override suspend fun listLocal(path: String) = vm.listLocal(path)
+                override fun pickLocal(path: String) = vm.pickLocal(path)
+                override suspend fun listShare(path: String) = vm.listShare(path)
+                override fun pickShare(path: String, hasSyncChild: Boolean) = vm.pickShare(path, hasSyncChild)
+                override fun finish() = vm.closeSetup()
+                override fun scanNow() = vm.graph.home.runNow()
+            }
+        }
+        val nearby by vm.nearby.collectAsState()
+        val pairCode by vm.graph.nearby.pairCode.collectAsState()
+        val linkVersion by vm.graph.linkRepo.state.collectAsState()
+        // 0.44.0: this device's own code during the setup too, so the PC or another device can link with it now
+        SetupScreen(state, actions, nearby = nearby, linked = remember(nearby, linkVersion) { vm.linkedIds(nearby) }, linkCard = {
+            val s = vm.graph.settings
+            val h = vm.graph.home
+            io.github.patschgoo.anibox.ui.LinkCard(
+                qr = { vm.linkQr() }, name = h.displayName(), address = { h.ownAddress() },
+                code = pairCode, found = nearby,
+                showing = s.showNearby, onShowing = vm::setShowNearby,
+                onOpenPairing = { vm.graph.nearby.openPairing() }, onClosePairing = { vm.graph.nearby.closePairing() },
+                onAsk = { vm.graph.linkAsk.ask(it) },
+                more = { io.github.patschgoo.anibox.ui.LinkAcceptSettings(vm.graph.linkAsk, s, h.deviceName(), settingsVersion) },
+            )
+        }, libraries = { onDone ->
+            // 0.52.0 (point 5): the drives' folders, nothing ticked; Save only saves
+            val home = remember(vm) { homeActions(vm) }
+            io.github.patschgoo.anibox.ui.LibrariesDialog(vm.graph.settings.homePicks, home, onSaved = { onDone(true) }) { onDone(false) }
+        }, picked = remember(settingsVersion) { vm.graph.settings.homePicks.size }, update = {
+            val updateState by vm.graph.update.state.collectAsState()
+            LaunchedEffect(Unit) { vm.graph.update.checkIfDue() }
+            io.github.patschgoo.anibox.ui.UpdateLine(updateState, remember(vm) {
+                object : io.github.patschgoo.anibox.ui.UpdateActions {
+                    override fun check() = vm.graph.update.check()
+                    override fun install() = vm.graph.update.install()
+                }
+            })
+        })
+        return
+    }
+    val progress by vm.progress.collectAsState()
+    val downloads by vm.downloads.collectAsState()
+    val status by vm.status.collectAsState()
+    var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
+    // 0.60.0 (D4): the first screen's "Link it" opens Settings → Devices and link
+    LaunchedEffect(io.github.patschgoo.anibox.ui.SettingsNav.openSettingsTab) {
+        if (io.github.patschgoo.anibox.ui.SettingsNav.openSettingsTab) {
+            tab = Tab.SETTINGS
+            io.github.patschgoo.anibox.ui.SettingsNav.openSettingsTab = false
+        }
+    }
+    var showId by rememberSaveable { mutableStateOf<String?>(null) }
+    var kind by rememberSaveable { mutableStateOf<Kind?>(null) }
+    var atype by rememberSaveable { mutableStateOf("") }
+    var libName by rememberSaveable { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf("") }
+    var sort by rememberSaveable { mutableStateOf(Sort.TITLE) }
+    var watchState by rememberSaveable { mutableStateOf(io.github.patschgoo.anibox.library.WatchState.ALL) }
+    /** Counts the TV menu's Search presses: the Library page opens its search box for each. */
+    var searchAsk by remember { mutableStateOf(0) }
+    var langFilter by rememberSaveable { mutableStateOf(io.github.patschgoo.anibox.library.LangFilter.NONE) }
+    var wwFilter by rememberSaveable { mutableStateOf("") }
+    var colFilter by rememberSaveable { mutableStateOf("") }
+    var playsNowFilter by rememberSaveable { mutableStateOf(false) }
+    /** "profile" or "history": a page over the tabs (0.30.0). */
+    var page by rememberSaveable { mutableStateOf<String?>(null) }
+    /** Check matches from the Library's selection: Review shows only these. */
+    var reviewOnly by rememberSaveable { mutableStateOf<List<String>?>(null) }
+    var colDialog by remember { mutableStateOf(false) }
+    /** Surprise me (map A29) is open. */
+    var surpriseOpen by remember { mutableStateOf(false) }
+    /** An entry that isn't in your library ("mal:123", "tv:456"), opened from search or "Now on …". */
+    var entry by rememberSaveable { mutableStateOf<String?>(null) }
+    /** The show opened last: Home puts the remote's focus back on its card. */
+    var lastShow by rememberSaveable { mutableStateOf<String?>(null) }
+    val lib = library
+    val open = showId?.let { lib?.show(it) }
+    val tvDevice = LocalTv.current
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val castApp = remember { TvCast.castApp(context) }
+    val openShow: (Show) -> Unit = { showId = it.id; lastShow = it.id }
+    val decide = remember(vm) { decideActions(vm) }
+    val selection = remember(vm) {
+        object : io.github.patschgoo.anibox.ui.SelectionActions {
+            override fun titles(ids: Set<String>, pick: String, confirmAsk: Boolean) = vm.setTitles(ids, pick, confirmAsk)
+            override fun locks(ids: Set<String>, state: String, confirmAsk: Boolean) = vm.setLocks(ids, state, confirmAsk)
+            override fun watched(ids: Set<String>, on: Boolean) {
+                val l = vm.library.value ?: return
+                val keys = ids.mapNotNull { l.show(it) }.flatMap { s -> s.episodes.map { it.key } }
+                    .filter { (vm.progress.value[it]?.watched == true) != on }
+                if (keys.isNotEmpty()) vm.setWatched(keys, on)
+            }
+            override fun collect(ids: Set<String>, col: String, newName: String) = vm.addToCollection(ids, col, newName)
+            override fun hide(ids: Set<String>, profile: String, hide: Boolean) = vm.hideFor(ids, profile, hide)
+            override fun checkMatches(ids: Set<String>) { reviewOnly = ids.toList(); showId = null; tab = Tab.REVIEW }
+            override fun openShow(id: String) { showId = id; lastShow = id }
+        }
+    }
+    // 0.36.2: the app closed by itself last time: offer the reason once (Send debug info), also outside the setup
+    var crashAsk by remember { mutableStateOf(io.github.patschgoo.anibox.debug.CrashMarker.present()) }
+    if (crashAsk) {
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { crashAsk = false },
+            text = {
+                // 0.60.1: a TV has hardly any app to send with; the way that works there is named
+                if (io.github.patschgoo.anibox.ui.LocalTv.current) androidx.compose.foundation.layout.Column {
+                    Text(stringResource(R.string.setup_crashed))
+                    Text(stringResource(R.string.debug_crash_tv))
+                } else Text(stringResource(R.string.setup_crashed))
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = {
+                    try { io.github.patschgoo.anibox.debug.DebugReport.send(ctx, "after a crash") } catch (e: Exception) { DebugLog.w("debug", "Debug info not sent", e) }
+                    io.github.patschgoo.anibox.debug.CrashMarker.clear(); crashAsk = false
+                }) { Text(stringResource(R.string.debug_send)) }
+            },
+            dismissButton = {
+                androidx.compose.foundation.layout.Row {
+                    androidx.compose.material3.TextButton(onClick = {
+                        try { io.github.patschgoo.anibox.debug.DebugReport.copy(ctx, "after a crash") } catch (e: Exception) { DebugLog.w("debug", "Debug info not copied", e) }
+                        io.github.patschgoo.anibox.debug.CrashMarker.clear(); crashAsk = false
+                    }) { Text(stringResource(R.string.debug_copy)) }
+                    androidx.compose.material3.TextButton(onClick = { io.github.patschgoo.anibox.debug.CrashMarker.clear(); crashAsk = false }) {
+                        Text(stringResource(R.string.setup_crashed_dismiss))
+                    }
+                }
+            },
+        )
+    }
+    val whoOpen by vm.whoOpen.collectAsState()
+    val pinFor by vm.pinFor.collectAsState()
+    androidx.compose.runtime.LaunchedEffect(lib != null) { vm.maybeAskWho() }
+    // The TV home screen's Continue watching and the remote's search (voice or typed) land here.
+    val outside by vm.outside.collectAsState()
+    androidx.compose.runtime.LaunchedEffect(outside, lib != null) {
+        val o = outside ?: return@LaunchedEffect
+        if (lib == null) return@LaunchedEffect
+        vm.outside.value = null
+        when (o) {
+            is MainViewModel.Outside.Play -> lib.show(o.show)?.let { s ->
+                showId = s.id; lastShow = s.id
+                s.episodes.firstOrNull { it.key == o.episode }?.let { e -> play(s, e, false) }
+            }
+            is MainViewModel.Outside.Open -> lib.show(o.show)?.let { s -> entry = null; showId = s.id; lastShow = s.id }
+            is MainViewModel.Outside.Search -> { showId = null; entry = null; query = o.text; tab = Tab.LIBRARY; searchAsk++ }
+        }
+    }
+    androidx.compose.runtime.LaunchedEffect(lib?.generated) { vm.graph.watch.usePcPrefs(lib) }
+    pinFor?.let { p ->
+        io.github.patschgoo.anibox.ui.PinDialog(p, { pin -> vm.enterPin(pin) }, onDone = {}, onDismiss = vm::cancelPin)
+    }
+    if (whoOpen) {
+        BackHandler { vm.closeWho() }
+        io.github.patschgoo.anibox.ui.WhoScreen(vm.graph.sync.profiles, vm.graph.store.profile) { vm.pickWho(it.id) }
+        return
+    }
+
+    BackHandler(enabled = entry != null || open != null || page != null || tab != Tab.HOME) {
+        if (entry != null) entry = null else if (open != null) showId = null
+        else if (page == "history") page = if (tab == Tab.SETTINGS) null else "profile" else if (page != null) page = null else tab = Tab.HOME
+    }
+    LaunchedEffect(AniLook.simple) { if (tab == Tab.REVIEW && AniLook.simple && !tvDevice) tab = Tab.HOME }
+
+    // Help: the Help tab, and "Help for this page" from a page's "?" (or the remote's menu button).
+    val help = remember(tvDevice) { io.github.patschgoo.anibox.ui.loadHelp(context, tvDevice) }
+    var helpFor by remember { mutableStateOf<String?>(null) }
+    var helpStart by rememberSaveable { mutableStateOf<String?>(null) }
+    val goto: (String) -> Unit = { where ->
+        showId = null; page = null
+        tab = when (where) { "library" -> Tab.LIBRARY; "review" -> Tab.REVIEW; "settings" -> Tab.SETTINGS; else -> Tab.HOME }
+    }
+    val screen = if (open != null) "show" else page ?: tab.name.lowercase()
+    helpFor?.let { s ->
+        help.forScreen(s)?.let { t ->
+            io.github.patschgoo.anibox.ui.HelpSheet(help, t, goto, onAll = { id -> helpStart = id; showId = null; tab = Tab.HELP }, onClose = { helpFor = null })
+        }
+    }
+
+    var moreMode by remember { mutableStateOf(vm.graph.settings.moreLikeMode) } // More like this (0.32.0)
+    val content: @Composable () -> Unit = {
+        if (surpriseOpen && lib != null) {
+            val st = vm.graph.settings
+            io.github.patschgoo.anibox.ui.SurpriseDialog(
+                lib, progress, io.github.patschgoo.anibox.library.Surprise.decode(st.surpriseLibs), st.surpriseWatched,
+                onSave = { l, w -> st.surpriseLibs = io.github.patschgoo.anibox.library.Surprise.encode(l); st.surpriseWatched = w },
+                onPlay = play,
+                onShow = openShow,
+                onClose = { surpriseOpen = false },
+            )
+        }
+        val e = entry
+        if (page == "history" && open == null && e == null) {
+            val entries by vm.graph.history.entries.collectAsState()
+            io.github.patschgoo.anibox.ui.HistoryScreen(entries, vm::undo) { page = if (tab == Tab.SETTINGS) null else "profile" }
+        } else if (page == "discover" && open == null && e == null) {
+            io.github.patschgoo.anibox.ui.DiscoverScreen(vm.graph.discover, lib, progress, { entry = it }, openShow) { page = null }
+        } else if (page == "profile" && open == null && e == null) {
+            val stats = remember(lib, progress) { lib?.let { vm.graph.extras.stats(it, progress) } }
+            io.github.patschgoo.anibox.ui.ProfileScreen(
+                me, stats ?: io.github.patschgoo.anibox.extras.WatchStats(0, 0.0, 0, 0, emptyList(), 0, 0),
+                onBack = { page = null },
+                // 0.51.0: the look has one place, Settings → AniBox
+                onSettings = { page = null; tab = Tab.SETTINGS; io.github.patschgoo.anibox.ui.SettingsNav.open(io.github.patschgoo.anibox.ui.SettingsGroup.ANIBOX) },
+            )
+        } else if (e != null) {
+            io.github.patschgoo.anibox.ui.WhereEntryScreen(e, lib, vm.graph.watch, onBack = { entry = null }) { entry = null; openShow(it) }
+        } else if (open != null && lib != null) {
+            ShowScreen(
+                show = open,
+                progress = progress,
+                playable = { lib.canPlay(it) && io.github.patschgoo.anibox.net.DeviceStatus.placeId(it) !in devOff },
+                place = run {
+                    // 0.36.0: the device that holds each file (named only when the show's files are on more than one)
+                    val pcName = lib.pc.ifEmpty { "PC" }
+                    val many = io.github.patschgoo.anibox.net.DeviceStatus.devicesOf(lib, open.episodes, pcName).size > 1
+                    val f: (io.github.patschgoo.anibox.sync.Episode) -> io.github.patschgoo.anibox.net.EpisodePlace? = { e ->
+                        val off = io.github.patschgoo.anibox.net.DeviceStatus.placeId(e) in devOff
+                        if (many || off) io.github.patschgoo.anibox.net.EpisodePlace(io.github.patschgoo.anibox.net.DeviceStatus.deviceOf(lib, e, pcName), off) else null
+                    }
+                    f
+                },
+                skipFillers = remember(settingsVersion, lib) { vm.graph.settings.skipFillers(lib.prefs) },
+                skipRecaps = remember(settingsVersion, lib) { vm.graph.settings.skipRecaps(lib.prefs) },
+                onBack = { showId = null },
+                onPlay = { e, fromStart -> play(open, e, fromStart) },
+                onWatched = { keys, w -> vm.setWatched(keys, w) },
+                onTv = if (castApp != null && !tvDevice) { e, fromStart -> playOnTv(open, e, fromStart) } else null,
+                downloads = downloads,
+                onDownload = if (!tvDevice) vm::download else null,
+                onRemoveDownload = if (!tvDevice) vm::removeDownload else null,
+                decide = {
+                    androidx.compose.foundation.layout.Column {
+                        if (!vm.graph.sync.activeKids()) io.github.patschgoo.anibox.ui.ShowDecideCard(open, decide, Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
+                        // 0.60.0 (D8): "Wrong date?" for a home video, kept on this device
+                        if (open.kind == io.github.patschgoo.anibox.home.HomeVideo.HOME && !vm.graph.sync.activeKids())
+                            io.github.patschgoo.anibox.ui.HomeDateCard(open, vm.graph.homeDates, Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) { vm.graph.sync.reshow() }
+                    }
+                },
+                tracking = { io.github.patschgoo.anibox.ui.TrackingBox(open, progress, vm.graph.lists, Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) },
+                missing = { if (io.github.patschgoo.anibox.ui.Labs.on) io.github.patschgoo.anibox.ui.WhereShowBox(open, vm.graph.watch, Modifier.padding(horizontal = 20.dp, vertical = 8.dp)); lib?.let { l -> io.github.patschgoo.anibox.ui.WatchOrderBox(open, l, progress, vm.graph.extras, openShow, { entry = it }, Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) }
+                    io.github.patschgoo.anibox.ui.PeopleBox(open, vm.graph.discover, Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
+                    if (io.github.patschgoo.anibox.ui.Labs.on) lib?.let { l -> io.github.patschgoo.anibox.ui.MoreLikeBox(open, l, vm.graph.discover, vm.graph.watch, moreMode, { m -> moreMode = m; vm.graph.settings.moreLikeMode = m }, openShow, { entry = it }, Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) } },
+                extra = io.github.patschgoo.anibox.ui.ShowMore(
+                    titlePick = open.titlePick.takeIf { open.lock != "locked" && open.malId != null },
+                    onTitle = { pick -> vm.setTitles(listOf(open.id), pick, confirmAsk = true) },
+                    onCollections = if (tvDevice) null else ({ colDialog = true }),
+                    onWatchAgain = { ep -> again(open, ep) },
+                    onStartAgain = { ep -> vm.startAgain(open, ep.key) },
+                ),
+                onExtra = { x -> context.startActivity(PlayerActivity.extra(context, open.id, x.key)) },
+            )
+            if (colDialog) io.github.patschgoo.anibox.ui.CollectionDialog(lib, open, selection, { c -> vm.removeFromCollection(listOf(open.id), c) }) { colDialog = false }
+        } else {
+            when (tab) {
+                Tab.HOME -> HomeScreen(
+                    library = lib,
+                    progress = progress,
+                    status = status,
+                    homeRun = vm.graph.home.state.collectAsState().value,
+                    syncLoading = vm.graph.sync.loading.collectAsState().value,
+                    // 0.60.0 (review D5): Continue watching passes over fillers/recaps like Play does
+                    skipFillers = remember(settingsVersion, lib) { lib != null && vm.graph.settings.skipFillers(lib.prefs) },
+                    skipRecaps = remember(settingsVersion, lib) { lib != null && vm.graph.settings.skipRecaps(lib.prefs) },
+                    onSync = vm::syncNow,
+                    onSignInAgain = vm::signInAgain,
+                    onPlay = { s, e -> play(s, e, false) },
+                    onShow = openShow,
+                    onLibrary = { name ->
+                        kind = lib?.shows?.firstOrNull { it.library == name }?.let { io.github.patschgoo.anibox.library.Browse.kindOf(it) }
+                        libName = name
+                        atype = ""
+                        tab = Tab.LIBRARY
+                    },
+                    onTv = if (castApp != null && !tvDevice) { s, e -> playOnTv(s, e, false) } else null,
+                    focusShow = lastShow,
+                    onSurprise = if (io.github.patschgoo.anibox.ui.Labs.on) ({ surpriseOpen = true }) else null,
+                    greeting = {
+                        if (me != null && (vm.graph.sync.profiles.size > 1 || me.look != null)) {
+                            io.github.patschgoo.anibox.ui.Greeting(me, { page = "profile" }, Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+                        }
+                    },
+                    notices = {
+                        lib?.takeIf { it.channels.isNotEmpty() }?.let { l ->
+                            var tick by remember { mutableStateOf(0) }
+                            LaunchedEffect(l.generated) { while (true) { kotlinx.coroutines.delay(60_000); tick++ } }
+                            var list by remember { mutableStateOf(emptyList<io.github.patschgoo.anibox.data.ChannelNow>()) }
+                            LaunchedEffect(l, tick) {
+                                list = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { vm.graph.channels.now(l, vm.graph.store.all()) }
+                            }
+                            io.github.patschgoo.anibox.ui.ChannelsBlock(list, tuneIn, fromStart)
+                        }
+                        val airing by vm.graph.extras.airing.collectAsState()
+                        lib?.let { l ->
+                            LaunchedEffect(l.generated) { vm.graph.extras.refresh(l, progress) }
+                            val items = remember(l, progress, airing) { vm.graph.extras.newEpisodes(l, progress) }
+                            io.github.patschgoo.anibox.ui.NewEpisodesBlock(items, openShow)
+                        }
+                        if (io.github.patschgoo.anibox.ui.Labs.on) io.github.patschgoo.anibox.ui.WhereNewsBlock(vm.graph.watch, lib) { entry = it }
+                        io.github.patschgoo.anibox.ui.DiscoverRows(vm.graph.discover, lib, progress, { entry = it }, openShow) { page = "discover" }
+                    },
+                    footer = {
+                        lib?.let { l ->
+                            val st = remember(l, progress) { vm.graph.extras.stats(l, progress) }
+                            io.github.patschgoo.anibox.ui.StatsBlock(st)
+                        }
+                    },
+                )
+                Tab.LIBRARY -> LibraryScreen(
+                    library = lib,
+                    progress = progress,
+                    filter = LibraryFilter(kind, atype, libName, query, sort, watchState, langFilter, wwFilter, colFilter, playsNowFilter),
+                    onFilter = { f -> kind = f.kind; atype = f.atype; libName = f.library; query = f.query; sort = f.sort; watchState = f.state; langFilter = f.lang; wwFilter = f.ww; colFilter = f.collection; playsNowFilter = f.playsNow },
+                    // 0.36.0: "Plays now" while a show's files are on more than one device or a device is off
+                    playsNow = lib?.let { l ->
+                        if (devOff.isEmpty() && l.hosts.isEmpty() && l.shows.none { s -> s.episodes.any { it.local } }) null
+                        else ({ s: io.github.patschgoo.anibox.sync.Show -> s.episodes.any { e -> l.canPlay(e) && io.github.patschgoo.anibox.net.DeviceStatus.placeId(e) !in devOff } })
+                    },
+                    onShow = openShow,
+                    syncing = status == SyncStatus.Running,
+                    onSync = vm::syncNow,
+                    searchAsk = searchAsk,
+                    where = run {
+                        val ws by vm.graph.watch.state.collectAsState()
+                        var flags by remember { mutableStateOf(emptyMap<String, Pair<Boolean, Boolean>>()) }
+                        LaunchedEffect(lib, ws.version, ws.ready, ws.country, ws.mine, ws.paid) { flags = lib?.let { vm.graph.watch.libraryFlags(it) }.orEmpty() }
+                        if (io.github.patschgoo.anibox.ui.Labs.on) flags else emptyMap<String, Pair<Boolean, Boolean>>()
+                    },
+                    searchMore = { q -> if (io.github.patschgoo.anibox.ui.Labs.on) io.github.patschgoo.anibox.ui.WhereSearchBlock(q, lib, vm.graph.watch, { entry = it }) { vm.titles(true) } },
+                    // a kids profile picks nothing to lock, retitle or collect (final review #5)
+                    selection = selection.takeIf { lib != null && !vm.graph.sync.activeKids() },
+                    kids = vm.graph.sync.profiles.filter { it.kids },
+                    subLangs = vm.graph.settings.subLangs.split(',', ' ').filter { it.isNotBlank() },
+                    collectionTools = { c ->
+                        io.github.patschgoo.anibox.ui.CollectionTools(c,
+                            onRename = { n -> vm.renameCollection(c.id, n) },
+                            onPin = { on -> vm.pinCollection(c.id, on) },
+                            onDelete = { vm.deleteCollection(c.id); colFilter = "" })
+                    },
+                    onSurprise = if (io.github.patschgoo.anibox.ui.Labs.on) ({ surpriseOpen = true }) else null,
+                )
+                Tab.REVIEW -> io.github.patschgoo.anibox.ui.ReviewScreen(lib, decide, openShow, reviewOnly) { reviewOnly = null }
+                Tab.HELP -> io.github.patschgoo.anibox.ui.HelpScreen(help, helpStart, goto)
+                Tab.SETTINGS -> {
+                    val homeState by vm.graph.home.state.collectAsState()
+                    val updateState by vm.graph.update.state.collectAsState()
+                    val linkState by vm.graph.linkRepo.state.collectAsState()
+                    val listsState by vm.graph.lists.state.collectAsState()
+                    val base = remember(settingsVersion, status, lib, progress) { settingsUi(vm, status) }
+                    // 0.51.0: the status card and the groups' one-line summaries
+                    val ui = remember(base, linkState, listsState, updateState, look, homeState) {
+                        base.copy(
+                            linkOn = linkState.on,
+                            linkMembers = if (linkState.linked) linkState.members.size else 0,
+                            linkReachable = if (linkState.linked) linkState.members.count { it.connected } else 0,
+                            updateNewer = updateState.newer,
+                            accounts = listOf("mal" to "MyAnimeList", "anilist" to "AniList").filter { it.first in listsState.accounts }.map { it.second } +
+                                listOfNotNull("Plex".takeIf { listsState.plex.signedIn }),
+                            theme = look.theme,
+                        )
+                    }
+                    val s = vm.graph.settings
+                    val h = vm.graph.home
+                    SettingsScreen(
+                        ui, remember(vm) { settingsActions(vm) },
+                        io.github.patschgoo.anibox.ui.SettingsSlots(
+                            profile = { if (me != null) io.github.patschgoo.anibox.ui.ProfileRow(me) { page = "profile" } },
+                            player = { io.github.patschgoo.anibox.ui.SkipEpisodesRows(s, lib?.prefs, settingsVersion) },
+                            spoiler = { io.github.patschgoo.anibox.ui.SpoilerFreeRow(s, lib?.prefs, settingsVersion) },
+                            look = {
+                                // one switch for Labs and Simple mode (both keys stay underneath)
+                                io.github.patschgoo.anibox.ui.LookCard(look, io.github.patschgoo.anibox.ui.Labs.on && !look.simple,
+                                    onLook = { l -> s.setLook(me?.id ?: vm.graph.store.profile, l) },
+                                    onAdvanced = { v ->
+                                        s.labsMode = if (v) "on" else "off"
+                                        io.github.patschgoo.anibox.ui.Labs.on = v
+                                        s.setLook(me?.id ?: vm.graph.store.profile, look.copy(simple = !v))
+                                    })
+                            },
+                            device = { io.github.patschgoo.anibox.ui.DeviceNameCard(vm.graph.linkAsk, s, h.deviceName(), settingsVersion) },
+                            link = {
+                                val found by vm.nearby.collectAsState()
+                                val pairCode by vm.graph.nearby.pairCode.collectAsState()
+                                var showMine by remember { mutableStateOf(0) }
+                                io.github.patschgoo.anibox.ui.LinkCard(
+                                    openRequest = showMine,
+                                    qr = { vm.linkQr() }, name = h.displayName(), address = { h.ownAddress() },
+                                    code = pairCode, found = found,
+                                    showing = remember(settingsVersion) { s.showNearby }, onShowing = vm::setShowNearby,
+                                    onOpenPairing = { vm.graph.nearby.openPairing() }, onClosePairing = { vm.graph.nearby.closePairing() },
+                                    onCode = vm::useCode, linked = vm.linkedIds(found),
+                                    onAsk = { vm.graph.linkAsk.ask(it) },
+                                    // 0.60.0 (D1): found devices (Wi-Fi, Tailscale, Plex account) stay in view; Always
+                                    // accept and the Tailscale key moved into the Advanced linking fold below
+                                    more = {
+                                        io.github.patschgoo.anibox.ui.PlexLinkSettings(vm.graph.plexLink)
+                                    },
+                                )
+                                // 0.60.0 (D1): one box for every code (6 digits on the Wi-Fi, 12 characters from anywhere)
+                                io.github.patschgoo.anibox.ui.UseCodeCard(vm.graph.linkRepo, vm::useCode) { showMine++ }
+                                // 0.60.0 (D2): Link doctor and "Link: N of M devices reached"
+                                io.github.patschgoo.anibox.ui.LinkDoctorCard(vm.graph.linkRepo)
+                                val linkSt by vm.graph.linkRepo.state.collectAsState()
+                                val tsSt by vm.graph.tsFind.state.collectAsState()
+                                val foldChanged = remember(settingsVersion, linkSt.keeperName, linkSt.maxDevices, tsSt.key) {
+                                    s.linkAccept == "always" || vm.graph.linkAsk.everywhereLeft() > 0 || linkSt.keeperName.isNotEmpty() ||
+                                        linkSt.maxDevices != 0 || tsSt.key
+                                }
+                                io.github.patschgoo.anibox.ui.LinkAdvancedFold(foldChanged) {
+                                    io.github.patschgoo.anibox.ui.LinkGroupSettings(vm.graph.linkRepo)
+                                    io.github.patschgoo.anibox.ui.LinkAcceptSettings(vm.graph.linkAsk, s, h.deviceName(), settingsVersion, showName = false)
+                                    io.github.patschgoo.anibox.ui.TsFindSettings(vm.graph.tsFind)
+                                }
+                            },
+                            linked = {
+                                io.github.patschgoo.anibox.ui.AniBoxLinkCard(vm.graph.linkRepo) { ids -> ids.filter { vm.graph.plexLink.gone(it) }.toSet() }
+                                io.github.patschgoo.anibox.ui.Gap(12)
+                                io.github.patschgoo.anibox.ui.GuestSettings(vm.graph.guest) // 0.59.0 (I57): Share with friends
+                            },
+                            share = { io.github.patschgoo.anibox.ui.ShareFilesCard(vm.graph.share) { vm.syncNow() } },
+                            linkAdvanced = { io.github.patschgoo.anibox.ui.AniBoxLinkAdvanced(vm.graph.linkRepo) },
+                            homeBase = {
+                                val homeUi = remember(settingsVersion, homeState, lib) {
+                                    io.github.patschgoo.anibox.ui.HomeUi(
+                                        available = h.availableNow(), on = s.homeBase, state = homeState,
+                                        lastRun = s.homeLastRun, lastResult = s.homeLastResult, picks = s.homePicks,
+                                        folderHere = h.folderHereNow(), // 0.61.1: no drive access on the main thread
+                                        backup = s.syncBackup,
+                                        copies = (listOfNotNull(s.target?.display) + s.syncCopies.map { it.display }).distinct(),
+                                    )
+                                }
+                                io.github.patschgoo.anibox.ui.HomeBaseCard(homeUi, remember(vm) { homeActions(vm) })
+                            },
+                            locks = { io.github.patschgoo.anibox.ui.LibraryLocksCard(lib, decide) },
+                            lists = {
+                                io.github.patschgoo.anibox.ui.ListsCard(vm.graph.lists)
+                                io.github.patschgoo.anibox.ui.SubsCard(vm.graph.subtitles)
+                            },
+                            infoFiles = { io.github.patschgoo.anibox.ui.InfoFilesCard(vm.graph.infoFiles, lib) },
+                            where = { if (io.github.patschgoo.anibox.ui.Labs.on) io.github.patschgoo.anibox.ui.WhereCard(vm.graph.watch) },
+                            tv = {
+                                if (h.availableNow() && !AniLook.simple) {
+                                    io.github.patschgoo.anibox.ui.LiveTvCard(vm.graph.liveTv)
+                                    io.github.patschgoo.anibox.ui.BurnInCard(vm.graph.burnIn)
+                                }
+                                if (io.github.patschgoo.anibox.ui.Labs.on && (tvDevice || h.availableNow())) io.github.patschgoo.anibox.ui.PartyCard(vm.graph.party)
+                            },
+                            update = {
+                                io.github.patschgoo.anibox.ui.UpdateLine(updateState, remember(vm) {
+                                    object : io.github.patschgoo.anibox.ui.UpdateActions {
+                                        override fun check() = vm.graph.update.check()
+                                        override fun install() = vm.graph.update.install()
+                                    }
+                                })
+                            },
+                            onHistory = if (tvDevice) null else ({ page = "history" }),
+                            moveSyncFolder = { onClose ->
+                                // 0.52.0: Devices and link → Sync folder → Change… (copies, checks, switches, then deletes the old copies)
+                                val places = remember { vm.graph.ownSync.ownPlaces() }
+                                io.github.patschgoo.anibox.ui.SyncPlaceDialog(
+                                    own = places, drives = h.availableNow(),
+                                    listLocal = { p -> vm.listLocal(p) }, driveFolder = { p -> vm.localFolder(p) },
+                                    move = { f -> vm.moveSyncFolder(f) }, onClose = onClose,
+                                )
+                            },
+                        ),
+                    )
+                }
+            }
+        }
+    }
+
+    val openHelp: (String) -> Unit = { s -> helpFor = s }
+    if (LocalTv.current) {
+        // TV: a menu on the left (Left reaches it from any page), the page on the right; no bottom bar.
+        // The remote's menu button opens the help for the page on screen.
+        androidx.compose.runtime.CompositionLocalProvider(io.github.patschgoo.anibox.ui.LocalHelp provides openHelp) {
+            Row(
+                Modifier.fillMaxSize().background(AniColors.bg).onPreviewKeyEvent { e ->
+                    if (e.key == Key.Menu && e.type == KeyEventType.KeyUp && tab != Tab.HELP) { helpFor = screen; true }
+                    else e.key == Key.Menu && tab != Tab.HELP
+                },
+            ) {
+                if (open == null) TvMenu(tab.ordinal, { tab = Tab.entries[it]; page = null; reviewOnly = null; if (Tab.entries[it] == Tab.HELP) helpStart = null }) { tab = Tab.LIBRARY; searchAsk++ }
+                Box(Modifier.weight(1f).fillMaxHeight().background(AniColors.bg).padding(top = 12.dp)) { content() }
+            }
+        }
+        return
+    }
+
+    Scaffold(
+        containerColor = AniColors.bg,
+        bottomBar = {
+            if (open == null) {
+                NavigationBar(containerColor = AniColors.s1) {
+                    val colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = AniColors.acc,
+                        selectedTextColor = AniColors.text,
+                        indicatorColor = AniColors.s2,
+                        unselectedIconColor = AniColors.muted,
+                        unselectedTextColor = AniColors.muted,
+                    )
+                    NavigationBarItem(tab == Tab.HOME && page == null, { tab = Tab.HOME; page = null }, { Icon(Icons.Filled.Home, null) }, label = { Text(stringResource(R.string.tab_home)) }, colors = colors)
+                    NavigationBarItem(tab == Tab.LIBRARY && page == null, { tab = Tab.LIBRARY; page = null }, { Icon(Icons.Filled.VideoLibrary, null) }, label = { Text(stringResource(R.string.tab_library)) }, colors = colors)
+                    if (!AniLook.simple) NavigationBarItem(tab == Tab.REVIEW && page == null, { tab = Tab.REVIEW; page = null; reviewOnly = null }, { Icon(Icons.Filled.RateReview, null) }, label = { Text(stringResource(R.string.tab_review)) }, colors = colors)
+                    NavigationBarItem(tab == Tab.SETTINGS && page == null, { tab = Tab.SETTINGS; page = null; io.github.patschgoo.anibox.ui.SettingsNav.open(null) }, { Icon(Icons.Filled.Settings, null) }, label = { Text(stringResource(R.string.tab_settings)) }, colors = colors)
+                    NavigationBarItem(tab == Tab.HELP && page == null, { tab = Tab.HELP; page = null; helpStart = null }, { Icon(Icons.AutoMirrored.Filled.Help, null) }, label = { Text(stringResource(R.string.tab_help)) }, colors = colors)
+                }
+            }
+        },
+    ) { padding ->
+        androidx.compose.runtime.CompositionLocalProvider(io.github.patschgoo.anibox.ui.LocalHelp provides openHelp) {
+            Box(Modifier.fillMaxSize().background(AniColors.bg).padding(padding)) { content() }
+        }
+    }
+}
+
+private fun settingsUi(vm: MainViewModel, status: SyncStatus): SettingsUi {
+    val g = vm.graph
+    val lib = vm.library.value
+    val s = g.settings
+    return SettingsUi(
+        target = s.target,
+        status = status,
+        pc = lib?.pc?.ifEmpty { null } ?: s.target?.pc.orEmpty(),
+        journal = "progress/" + g.sync.journalName,
+        pending = g.store.pendingCount(),
+        addresses = s.addresses(),
+        hosts = (listOfNotNull(s.target?.takeUnless { it.isHere }?.host) + lib?.shares?.map { it.host }.orEmpty()).distinctBy { it.lowercase() },
+        inUse = (listOfNotNull(s.target?.takeUnless { it.isHere }?.host) + lib?.shares?.map { it.host }.orEmpty() + s.addresses().map { it.host })
+            .mapNotNull { h -> g.shares.inUse(h)?.let { h.lowercase() to it.address } }.toMap(),
+        audio = s.audioLangs,
+        subs = s.subLangs,
+        mode = s.subsMode,
+        pcPrefs = lib?.prefs,
+        autoplay = s.autoplay,
+        resumeBack = s.resumeBack,
+        hwdec = s.hardwareDecoding,
+        matchFrameRate = s.matchFrameRate,
+        onlinePictures = s.onlinePictures,
+        skipOpenings = s.skipOpenings,
+        skipEndings = s.skipEndings,
+        version = BuildConfig.VERSION_NAME,
+        profiles = g.sync.profiles,
+        profile = g.store.profile,
+        askWho = s.askWho,
+        smartDownloads = s.smartDownloads,
+        downloadsAhead = s.downloadsAhead,
+        newEpisodeNotices = s.newEpisodeNotices,
+        aniskip = s.aniskip,
+        upscale = s.upscale,
+        subLook = s.subLook,
+        secondSubLang = s.secondSubLang,
+        shows = lib?.shows?.size ?: 0,
+        lockedShows = lib?.shows?.count { it.lock == "locked" } ?: 0,
+        drives = g.home.availableNow(),
+        homeOn = s.homeBase,
+        deviceName = s.deviceName.ifEmpty { g.home.deviceName() },
+        syncOwn = g.sync.ownDir() != null,
+        syncOutside = runCatching { g.ownSync.outside() }.getOrDefault(false),
+        moveIntoOwn = { g.ownSync.moveIntoOwn() },
+    )
+}
+
+private fun decideActions(vm: MainViewModel): io.github.patschgoo.anibox.ui.DecideActions = object : io.github.patschgoo.anibox.ui.DecideActions {
+    override fun decide(kind: String, show: String, value: String, library: String, confirmAsk: Boolean) = vm.decide(kind, show, value, library, confirmAsk)
+    override suspend fun titles(download: Boolean) = vm.titles(download)
+}
+
+private fun homeActions(vm: MainViewModel): io.github.patschgoo.anibox.ui.HomeActions {
+    val h = vm.graph.home
+    return object : io.github.patschgoo.anibox.ui.HomeActions {
+        override fun setOn(on: Boolean) = h.enable(on)
+        override fun scanNow() = h.runNow()
+        override suspend fun candidates() = h.candidates()
+        override suspend fun browse(path: String) = vm.listLocal(path).copy(here = false)
+        override fun folderAt(path: String) = vm.localFolder(path)
+        override fun savePicks(picks: List<io.github.patschgoo.anibox.home.LibraryPick>) {
+            h.savePicks(picks) // 0.52.0: Save only saves; Scan now reads them
+            vm.graph.linkRepo.aboutChanged()
+        }
+        override fun setBackup(on: Boolean) {
+            vm.graph.settings.syncBackup = on
+            if (on) vm.syncNow()
+        }
+    }
+}
+
+private fun settingsActions(vm: MainViewModel): SettingsActions {
+    val s = vm.graph.settings
+    return object : SettingsActions {
+        override fun syncNow() = vm.syncNow()
+        override fun changeFolder() = vm.openSetup(signInOnly = false)
+        override fun setProfile(id: String) = vm.setProfile(id)
+        override fun setAskWho(on: Boolean) { s.askWho = on }
+        override fun signInAgain() = vm.signInAgain()
+        override fun setAddress(host: String, address: String, tailscale: String): String? {
+            val a = address.trim()
+            val t = tailscale.trim()
+            val ip = io.github.patschgoo.anibox.sync.QrCode::isIpv4
+            if (a.isEmpty() && t.isEmpty()) return io.github.patschgoo.anibox.ui.Txt.sOr(R.string.err_type_address, "Type the address as four numbers with dots, for example 192.168.0.20.")
+            if ((a.isNotEmpty() && !ip(a)) || (t.isNotEmpty() && !ip(t))) {
+                return io.github.patschgoo.anibox.ui.Txt.sOr(R.string.err_type_address, "Type the address as four numbers with dots, for example 192.168.0.20.")
+            }
+            s.setAddresses(host, a, t)
+            vm.graph.shares.reset(host)
+            return null
+        }
+        override fun forgetAddress(host: String) {
+            s.forgetAddress(host)
+            vm.graph.shares.reset(host)
+        }
+        override fun setAudio(text: String) { s.audioLangs = text }
+        override fun setSubs(text: String) { s.subLangs = text }
+        override fun setMode(mode: String) { s.subsMode = mode }
+        override fun setAutoplay(on: Boolean) { s.autoplay = on }
+        override fun setResumeBack(seconds: Int) { s.resumeBack = seconds }
+        override fun setHwdec(on: Boolean) { s.hardwareDecoding = on }
+        override fun setMatchFrameRate(on: Boolean) { s.matchFrameRate = on }
+        override fun setOnlinePictures(on: Boolean) { s.onlinePictures = on }
+        override fun setSkipOpenings(on: Boolean) { s.skipOpenings = on }
+        override fun setSkipEndings(on: Boolean) { s.skipEndings = on }
+        override fun setSmartDownloads(on: Boolean) { s.smartDownloads = on }
+        override fun setDownloadsAhead(n: Int) { s.downloadsAhead = n }
+        override fun setNewEpisodeNotices(on: Boolean) { s.newEpisodeNotices = on }
+        override fun setAniskip(on: Boolean) { s.aniskip = on }
+        override fun setUpscale(mode: String) { s.upscale = mode }
+        override fun setSubLook(look: io.github.patschgoo.anibox.player.SubLook) { s.subLook = look }
+        override fun setSecondSubLang(code: String) { s.secondSubLang = code; if (code.isNotEmpty()) s.secondSubOn = true }
+    }
+}
+
+
+/** The look on this device: what you picked here for the profile, else its look from the PC, else dark and normal. */
+private fun lookFor(vm: MainViewModel, me: io.github.patschgoo.anibox.sync.ProfileInfo?): io.github.patschgoo.anibox.data.LookPrefs {
+    val L = io.github.patschgoo.anibox.data.LookPrefs
+    vm.graph.settings.look(me?.id ?: vm.graph.store.profile)?.let { return it }
+    val pc = me?.look ?: return io.github.patschgoo.anibox.data.LookPrefs()
+    return io.github.patschgoo.anibox.data.LookPrefs(
+        pc.theme.takeIf { it in L.THEMES } ?: "dark",
+        pc.text.takeIf { it in L.TEXTS } ?: "normal",
+        pc.simple,
+    )
+}
