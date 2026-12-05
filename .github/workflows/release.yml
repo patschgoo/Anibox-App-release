@@ -2,7 +2,8 @@
 #
 # A new version arrives on a branch "upload/v<version>" with the app's source (android/), the README
 # and notes.md. This workflow then:
-#   1. builds the APK from that source (tests first),
+#   1. builds the APK from that source (tests first): the build type "published" (the debug build's package
+#      name and key, but not debuggable), and checks its signing certificate,
 #   2. creates the release v<version> with AniBox-<version>.apk and its .sha256 file, the same APK as
 #      AniBox.apk with its .sha256 file, and the source as a zip (the app contains libmpv, which is
 #      GPL-3.0-or-later, so the source goes with every APK). The fixed name AniBox.apk must stay: the
@@ -56,7 +57,34 @@ jobs:
           ANIBOX_KEY_PASSWORD: ${{ secrets.ANIBOX_KEY_PASSWORD }}
         run: |
           echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
-          ./gradlew --no-daemon -Pkotlin.compiler.execution.strategy=in-process :app:testDebugUnitTest :app:assembleDebug
+          ./gradlew --no-daemon -Pkotlin.compiler.execution.strategy=in-process :app:testDebugUnitTest :app:assemblePublished
+      - name: Signing certificate
+        env:
+          # Set when the user's own key is configured; without them the build used the public test key.
+          HAS_OWN_KEY: ${{ secrets.ANIBOX_KEYSTORE_BASE64 != '' }}
+          # Optional repository variable: the SHA-256 of the user's certificate (64 hex digits, colons allowed).
+          EXPECTED: ${{ vars.ANIBOX_CERT_SHA256 }}
+        run: |
+          set -e
+          apk=$(ls android/app/build/outputs/apk/published/*.apk | head -1)
+          [ -n "$apk" ] || { echo "::error::no published APK built"; exit 1; }
+          tools=$(ls -d "$ANDROID_SDK_ROOT"/build-tools/*/ | sort -V | tail -1)
+          certs=$("${tools}apksigner" verify --print-certs "$apk")
+          echo "$certs"
+          got=$(echo "$certs" | sed -n 's/.*certificate SHA-256 digest: *//p' | head -1 | tr -d ': ' | tr 'A-F' 'a-f')
+          [ -n "$got" ] || { echo "::error::apksigner printed no certificate digest"; exit 1; }
+          test_key=9e5a59911e144bd7c9073a40dd582a9635a5ec1ba89e9c30ea4d94b35b1bcf8a
+          debuggable=$("${tools}aapt2" dump badging "$apk" 2>/dev/null | grep -c "application-debuggable" || true)
+          [ "$debuggable" = "0" ] || { echo "::error::the APK is debuggable"; exit 1; }
+          if [ "$HAS_OWN_KEY" = "true" ]; then
+            [ "$got" != "$test_key" ] || { echo "::error::own key configured, but the APK is signed with the public test key"; exit 1; }
+            want=$(echo "$EXPECTED" | tr -d ': ' | tr 'A-F' 'a-f')
+            if [ -n "$want" ] && [ "$got" != "$want" ]; then
+              echo "::error::signed with $got, expected $want (variable ANIBOX_CERT_SHA256)"; exit 1
+            fi
+          else
+            echo "::warning::no own signing key in the secrets: the APK is signed with the public test key"
+          fi
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -64,7 +92,7 @@ jobs:
         run: |
           set -e
           mkdir out
-          cp android/app/build/outputs/apk/debug/*.apk "out/AniBox-$V.apk"
+          cp android/app/build/outputs/apk/published/*.apk "out/AniBox-$V.apk"
           cp "out/AniBox-$V.apk" out/AniBox.apk
           (cd out && sha256sum "AniBox-$V.apk" > "AniBox-$V.apk.sha256" && sha256sum AniBox.apk > AniBox.apk.sha256)
           git archive --format=zip --prefix="AniBox-android-$V-source/" -o "out/AniBox-android-$V-source.zip" HEAD android README.md
