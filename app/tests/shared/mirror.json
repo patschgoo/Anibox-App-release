@@ -1,0 +1,17 @@
+{
+  "about": "Journal merges for copies of the Sync folder (1.64; rule for rewritten journals 2026-12-02). Read by app/tests/test_syncmirror.py and the Android app's MirrorTest. Each case: a, b (text, \\n = newline), newer (\"a\" or \"b\": the copy written last, \"a\" when left out) and the merged journal.",
+  "cases": [
+    {"name": "same", "a": "1\n2\n", "b": "1\n2\n", "merged": "1\n2\n"},
+    {"name": "b is the start of a", "a": "1\n2\n3\n", "b": "1\n", "merged": "1\n2\n3\n"},
+    {"name": "a is the start of b", "a": "1\n", "b": "1\n2\n", "merged": "1\n2\n"},
+    {"name": "a is the start of b, a newer", "a": "1\n", "b": "1\n2\n", "newer": "a", "merged": "1\n2\n"},
+    {"name": "one side empty", "a": "", "b": "1\n", "merged": "1\n"},
+    {"name": "grew from one start: newer's lines, then the older's new ones", "a": "1\n2\n", "b": "1\n3\n4\n", "newer": "b", "merged": "1\n3\n4\n2\n"},
+    {"name": "grew from one start, a newer", "a": "1\n2\n", "b": "1\n3\n4\n", "merged": "1\n2\n3\n4\n"},
+    {"name": "rewritten (compacted): the newer copy wins whole", "a": "3\n1\n", "b": "1\n2\n3\n1\n", "merged": "3\n1\n"},
+    {"name": "rewritten, the older copy is the compacted one", "a": "3\n1\n", "b": "1\n2\n3\n1\n4\n", "newer": "b", "merged": "1\n2\n3\n1\n4\n"},
+    {"name": "cut-off last line is left out", "a": "1\n2\n", "b": "1\n3\n4", "merged": "1\n2\n3\n"},
+    {"name": "blank lines dropped", "a": "1\n\n2\n", "b": "1\n5\n", "merged": "1\n2\n5\n"},
+    {"name": "lines twice in a stay once only if both had them", "a": "s\nx\n", "b": "s\ny\nx\n", "merged": "s\nx\ny\n"}
+  ]
+}
