@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.60.1: answers to the user's Shield device test (5 Dec 2026). -->
+<resources>
+    <string name="home_err_access">AniBox can see your folders but not the videos in them. Allow AniBox “All files access”, then press Scan now again.</string>
+    <string name="home_allow_access">Allow All files access</string>
+    <string name="home_sum_no_videos">no video files found in the ticked folders</string>
+    <string name="home_up_to_date_on">Up to date · library last changed on %1$s %2$s</string>
+    <string name="setup_skip">Skip for now</string>
+    <string name="setup_skip_note">Nothing breaks: your library just stays empty until you tick libraries in Settings → Library or link another device.</string>
+    <string name="sync_shared_old_note">Only for a device that still runs an AniBox older than 0.52: all devices then read one “AniBox Sync” folder on a network share. Your devices swap the library over AniBox Link, so you don\'t need this.</string>
+    <string name="sync_shared_old_btn">Pick a shared folder…</string>
+    <string name="debug_phone">Get it on your phone</string>
+    <string name="debug_phone_note">Scan this with your phone (same Wi-Fi). The page shows the report: Copy all or Save as file, then send it. It closes after 15 minutes.</string>
+    <string name="debug_phone_done">Done</string>
+    <string name="debug_phone_no_network">This device isn\'t on the home network, so the phone can\'t fetch the report.</string>
+    <string name="debug_crash_tv">On a TV: Settings → Tools and fixes → Get it on your phone.</string>
+    <!-- 0.61.0: several libraries from one folder -->
+    <plurals name="home_browse_add_many">
+        <item quantity="one">Add %d library</item>
+        <item quantity="other">Add %d libraries</item>
+    </plurals>
+    <string name="home_browse_many_note">Tick each folder that is a library, or Open one to go deeper.</string>
+    <string name="home_browse_into">Open</string>
+</resources>
