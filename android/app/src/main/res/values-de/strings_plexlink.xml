@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.55.0 (map I55): Verknüpfen über das Plex-Konto, Tailscale zählt als Zuhause (ui/PlexLinkUi.kt) -->
+<resources>
+    <string name="plexlink_title">Automatisch verknüpfen</string>
+    <string name="plexlink_switch">Geräte mit meinem Plex-Konto verknüpfen</string>
+    <string name="plexlink_note">Jede AniBox, die hier mit demselben Plex-Konto angemeldet ist, verknüpft sich von selbst (gleiches WLAN). Plex-Home-Mitglieder und verwaltete Nutzer zählen nicht. „Höchstens verknüpfte Geräte“ und der Schlüsselverwalter gelten weiter.</string>
+    <string name="plexlink_not_signed">Melde dich einmal zum Verknüpfen bei Plex an. Dadurch erscheint „AniBox Link“ unter Plex → Autorisierte Geräte.</string>
+    <string name="plexlink_status">Plex: %1$s · %2$d AniBox-Geräte gelistet</string>
+    <string name="plexlink_status_new">Plex: %1$s · Liste wird geprüft …</string>
+    <string name="plexlink_problem_signin">Plex hat die Anmeldung abgelehnt. Melde dich ab und erneut bei Plex an.</string>
+    <string name="plexlink_problem_reach">plex.tv war nicht erreichbar. AniBox versucht es in einer Minute erneut.</string>
+    <string name="plexlink_note_both">%1$s ist in deinem Plex-Konto, aber ihr habt beide schon verknüpfte Geräte. Lege die Links von Hand zusammen (Verknüpfen, dann „Die zwei Links zusammenlegen“).</string>
+    <string name="plexlink_note_full">%1$s ist in deinem Plex-Konto, aber der Link ist voll.</string>
+    <string name="plexlink_sign_in">Zum Verknüpfen bei Plex anmelden</string>
+    <string name="plexlink_sign_in_text">Dadurch kommt ein Eintrag „AniBox Link“ unter Autorisierte Geräte in dein Plex-Konto. AniBox liest nur, welche Geräte dort stehen, und ändert nichts in Plex.</string>
+    <string name="plexlink_sign_in_go">Code holen</string>
+    <string name="plexlink_asking">plex.tv wird nach einem Code gefragt …</string>
+    <string name="plexlink_code_line">Öffne plex.tv/link auf einem Gerät, das bei Plex angemeldet ist, und gib ein:</string>
+    <string name="plexlink_done">Angemeldet. Geräte in deinem Plex-Konto verknüpfen sich jetzt von selbst.</string>
+    <string name="plexlink_expired">Der Code ist abgelaufen. Hol einen neuen.</string>
+    <string name="plexlink_home_member">Das ist ein Plex-Home-Mitglied oder ein verwalteter Nutzer. Nur das Haupt-Plex-Konto kann Geräte verknüpfen. Melde dich damit an.</string>
+    <string name="plexlink_sign_out">Vom Plex-Verknüpfen abmelden</string>
+    <string name="plexlink_sign_out_text">Schon verknüpfte Geräte bleiben verknüpft. Der Eintrag „AniBox Link“ bleibt unter Plex → Autorisierte Geräte, bis du ihn dort entfernst.</string>
+    <string name="plexlink_ts_switch">Mein Tailscale-Netz zählt als Zuhause</string>
+    <string name="plexlink_ts_note">„Immer annehmen: nur zu Hause“ nimmt auch ein Gerät an, das über Tailscale fragt. Dieses Gerät kann ein von jemand anderem freigegebenes Tailscale-Gerät nicht unterscheiden, schalte es also nur ein, wenn du keine freigegebenen Geräte angenommen hast.</string>
+    <string name="plexlink_linked_note">Gleiches Plex-Konto: es hat sich von selbst verknüpft. Entferne es unter Verknüpfte Geräte, falls das falsch ist.</string>
+    <string name="plexlink_gone_row">Nicht mehr in deinem Plex-Konto. Entfernen?</string>
+    <!-- 0.60.0 (Review A6): ein entferntes Gerät wird nicht mehr von selbst verknüpft. -->
+    <string name="plex_link_removed_note">Über dein Plex-Konto verknüpft: AniBox verknüpft es nicht mehr von selbst. Um seinen Schlüssel auch aus deinem Konto zu nehmen, entferne „AniBox Link“ dafür auf plex.tv unter Einstellungen → Autorisierte Geräte.</string>
+</resources>
