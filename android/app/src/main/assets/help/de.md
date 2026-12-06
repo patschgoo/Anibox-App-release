@@ -430,13 +430,13 @@ words: zurücksetzen neuinstallation frisch neu einrichtung löschen speicher te
 - AniBox ist in keiner Android-Sicherung: Eine neue Installation startet immer sauber, ohne den alten Sync-Ordner und die alten Einstellungen.
 see: updates, link
 
-## news:0.64.3 | Weiterschauen auf dem TV-Startbildschirm
-- Der Startbildschirm der Shield hat AniBox' Weiterschauen-Reihe abgelehnt, weil AniBox Android nicht um das Recht dafür gebeten hat. Das tut es jetzt: Nach dem Update erscheinen deine Serien wenige Sekunden nach dem Öffnen von AniBox in der Reihe „Als Nächstes“. AniBox ändert dort weiterhin nur seine eigenen Karten. -> player
-
 ## news:0.64.4 | Deine Bibliothek bleibt beim Verknüpfen
 - Die neuere Bibliothek eines verknüpften Geräts (etwa eine leere von einem PC ohne Ordner) nimmt diesem Gerät nicht mehr die Serien weg, die es auf seinen eigenen Laufwerken gefunden hat. Sie bleiben und gehen zurück. -> settings
 - Ein Handy mit einer kleinen eigenen Bibliothek behält jetzt auch die Serien der Shield, statt sie beim nächsten Scan wegzulassen. -> settings
 - Konnte der Sync-Ordner eines verknüpften Geräts nicht gelesen werden, versucht AniBox es nach einer halben Minute wieder statt nach fünf. -> settings
+
+## news:0.64.3 | Weiterschauen auf dem TV-Startbildschirm
+- Der Startbildschirm der Shield hat AniBox' Weiterschauen-Reihe abgelehnt, weil AniBox Android nicht um das Recht dafür gebeten hat. Das tut es jetzt: Nach dem Update erscheinen deine Serien wenige Sekunden nach dem Öffnen von AniBox in der Reihe „Als Nächstes“. AniBox ändert dort weiterhin nur seine eigenen Karten. -> player
 
 ## news:0.64.2 | Filmsuche repariert
 - 0.64.1 hat auch Dinge wie das Soundtrack-Album eines Films als Film gezählt. Manche Filme (wie der Testfilm "Inception") passten so doppelt und wurden übersprungen. Echte Filme kommen jetzt zuerst. Drück einmal **Jetzt scannen**. -> checksetup
