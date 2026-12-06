@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.60.1: answers to the user's Shield device test (5 Dec 2026). -->
+<resources>
+    <string name="home_err_access">AniBox can see your folders but not the videos in them. Allow AniBox “All files access”, then press Scan now again.</string>
+    <string name="home_allow_access">Allow All files access</string>
+    <string name="home_sum_no_videos">no video files found in the ticked folders</string>
+    <string name="home_up_to_date_on">Up to date · library last changed on %1$s %2$s</string>
+    <string name="setup_skip">Skip for now</string>
+    <string name="setup_skip_note">Nothing breaks: your library just stays empty until you tick libraries in Settings → Library or link another device.</string>
+    <string name="sync_shared_old_note">Only for a device that still runs an AniBox older than 0.52: all devices then read one “AniBox Sync” folder on a network share. Your devices swap the library over AniBox Link, so you don\'t need this.</string>
+    <string name="sync_shared_old_btn">Pick a shared folder…</string>
+    <string name="debug_phone">Get it on your phone</string>
+    <string name="debug_phone_note">Scan this with your phone (same Wi-Fi). The page shows the report: Copy all or Save as file, then send it. It closes after 15 minutes.</string>
+    <string name="debug_phone_done">Done</string>
+    <string name="debug_phone_no_network">This device isn\'t on the home network, so the phone can\'t fetch the report.</string>
+    <string name="debug_crash_tv">On a TV: Settings → Tools and fixes → Get it on your phone.</string>
+    <!-- 0.61.0: several libraries from one folder -->
+    <plurals name="home_browse_add_many">
+        <item quantity="one">Add %d library</item>
+        <item quantity="other">Add %d libraries</item>
+    </plurals>
+    <string name="home_browse_many_note">Tick each folder that is a library, or Open one to go deeper.</string>
+    <string name="home_browse_into">Open</string>
+    <string name="err_no_library_picks">No library yet: no libraries are ticked. Settings → Library → Libraries…, tick them, then Scan now.</string>
+    <string name="err_no_library_scan">No library yet: press Scan now in Settings → Library.</string>
+    <string name="home_err_unfinished">The last scan stopped because AniBox closed. Press Scan now to try again.</string>
+    <string name="crash_title">AniBox closed unexpectedly</string>
+    <string name="crash_body">Last time AniBox crashed or froze. Open the report to see why, or send it so it can be fixed.</string>
+    <string name="crash_open">Open report</string>
+    <string name="crash_report_title">Crash report</string>
+    <string name="crash_close">Close</string>
+    <string name="tests_kicker">Device tests</string>
+    <string name="tests_intro">Tests that only read and change nothing. Run them on every device and send the report; it is also kept in the AniBox Sync folder, so the PC\'s Test report from all devices takes it along.</string>
+    <string name="tests_all">Test everything</string>
+    <string name="tests_drives">Drives</string>
+    <string name="tests_library">Library</string>
+    <string name="tests_playback">Playback</string>
+    <string name="tests_network">Network and link</string>
+    <string name="tests_online">Online services</string>
+    <string name="tests_memory">Memory and speed</string>
+    <string name="tests_running">Testing: %1$s …</string>
+    <string name="tests_done">Report ready.</string>
+    <string name="tests_open">Open report</string>
+    <string name="tests_report_title">AniBox device tests</string>
+    <string name="tests_send">Send</string>
+    <string name="tests_copy">Copy</string>
+</resources>
