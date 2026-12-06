@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings in 8 groups + Tools and fixes, the same names and order as on the PC (0.51.0, ui/SettingsScreen.kt) -->
+<resources>
+    <string name="settings_g_library">Library</string>
+    <string name="settings_g_locks">Locks</string>
+    <string name="settings_g_watching">Watching</string>
+    <string name="settings_g_devices">Devices and link</string>
+    <string name="settings_g_tv">TV</string>
+    <string name="settings_g_showinfo">Show info</string>
+    <string name="settings_g_accounts">Accounts and Plex</string>
+    <string name="settings_g_anibox">AniBox</string>
+    <string name="settings_g_tools">Tools and fixes</string>
+
+    <string name="settings_find">Find a setting</string>
+    <string name="settings_find_none">Nothing found for “%1$s”.</string>
+    <string name="settings_find_clear">Clear the search</string>
+
+    <string name="settings_st_sync">Sync folder</string>
+    <string name="settings_st_link">Link</string>
+    <string name="settings_st_update">Update</string>
+    <string name="settings_st_no_library">No library yet</string>
+    <string name="settings_st_failed">Couldn\'t sync</string>
+    <string name="settings_st_link_off">Off</string>
+    <string name="settings_st_link_none">Not linked yet</string>
+    <string name="settings_st_link_reach">%1$d of %2$d reachable</string>
+    <string name="settings_st_update_ready">%1$s is ready</string>
+    <string name="settings_st_update_this">You have %1$s</string>
+
+    <string name="settings_sum_from">from %1$s</string>
+    <string name="settings_sum_here">kept on this device</string>
+    <string name="settings_sum_locks">%1$d of %2$d shows locked</string>
+    <string name="settings_sum_subs">%1$s subtitles</string>
+    <string name="settings_sum_subs_off">no subtitles</string>
+    <string name="settings_sum_skip">skips openings</string>
+    <plurals name="settings_sum_linked">
+        <item quantity="one">%d device linked</item>
+        <item quantity="other">%d devices linked</item>
+    </plurals>
+    <string name="settings_sum_this">this device: %1$s</string>
+    <string name="settings_sum_tv">Channels in Plex · subtitles in the picture</string>
+    <string name="settings_sum_pictures_off">Only saved pictures</string>
+    <string name="settings_sum_signed_out">Not signed in</string>
+    <string name="settings_sum_adv_on">newer settings on</string>
+    <string name="settings_sum_adv_off">newer settings off</string>
+    <string name="settings_sum_tools">Check my setup · debug info · reset</string>
+
+    <string name="settings_this_device">This device</string>
+    <string name="settings_name_note">What your other devices call it</string>
+    <string name="settings_linked_kicker">Linked devices</string>
+    <string name="settings_advanced">Advanced</string>
+    <string name="settings_advanced_sum">Key keeper · max devices · meeting point · addresses</string>
+    <string name="settings_forget_pw">Forget share passwords…</string>
+    <string name="settings_forget_pw_title">Forget the share passwords?</string>
+    <string name="settings_forget_pw_text">AniBox forgets every user name and password for the shares saved on this device, then asks for them again. Nothing on the shares changes.</string>
+    <string name="settings_forget_pw_yes">Forget</string>
+    <string name="settings_langs_kicker">Languages and subtitles</string>
+    <string name="settings_skipping_kicker">Skipping</string>
+    <string name="settings_downloads_kicker">Downloads and notices</string>
+    <string name="settings_sublook_sum">Size, place, font and colour</string>
+    <string name="settings_sublook_preview">This is how your subtitles look.</string>
+    <string name="settings_updates_kicker">Updates</string>
+    <string name="settings_look_where">Look and text size</string>
+    <string name="settings_look_where_note">In Settings → AniBox, for this profile on this device.</string>
+</resources>
