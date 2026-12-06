@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_second_subs">%1$s zusätzlich oben zeigen</string>
+    <string name="dualsubs_title">Zweite Untertitelsprache</string>
+    <string name="dualsubs_note">Steht oben, die normalen Untertitel unten, wenn die Folge sie hat. In der Untertitelliste des Players schaltest du sie aus oder an.</string>
+    <string name="dualsubs_off">Aus</string>
+</resources>
