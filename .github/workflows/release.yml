@@ -9,7 +9,8 @@
 #      GPL-3.0-or-later, so the source goes with every APK). The fixed name AniBox.apk must stay: the
 #      Downloader link .../releases/latest/download/AniBox.apk, the app's version lookup and the update
 #      check of AniBox for Android 0.32.0 and older use it.
-#   3. puts the README and this workflow's state on main and deletes the upload branch.
+#   3. puts the README and this workflow's state on main and deletes the upload branch,
+#   4. starts "Warm the build cache" (warm-cache.yml) on main, so the next release starts with Gradle's cache.
 name: Release
 
 on:
@@ -18,6 +19,8 @@ on:
 
 permissions:
   contents: write
+  # Only to start "Warm the build cache" on main after a release (see warm-cache.yml).
+  actions: write
 
 concurrency:
   group: release
@@ -46,6 +49,8 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: "platforms;android-37.1 build-tools;37.0.0"
+      # Reads the Gradle cache that warm-cache.yml saved on main after the last release (an upload branch
+      # can't save one the next branch could read).
       - uses: gradle/actions/setup-gradle@v4
       - name: Build
         working-directory: android
@@ -109,3 +114,10 @@ jobs:
           git diff --cached --quiet || git commit -m "README for $GITHUB_REF_NAME"
           git push origin main
           git push origin --delete "$GITHUB_REF_NAME"
+      - name: Fill the build cache for the next release
+        # A failure here never fails the release: the next one is just slower.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.v.outputs.version }}
+        run: gh workflow run warm-cache.yml --repo "$GITHUB_REPOSITORY" --ref main -f tag="v$V"

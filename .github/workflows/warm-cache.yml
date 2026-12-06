@@ -1,0 +1,49 @@
+# Fills Gradle's cache on main for the next release.
+#
+# Releases run on "upload/v<version>" branches, and GitHub lets a branch read only its own caches and
+# main's. So without this, every release started with an empty cache (about 10 minutes, most of it
+# downloading and preparing the same libraries again). After each release, Release starts this workflow
+# on main; it builds that release's tag the same way and saves Gradle's downloads, transforms and build
+# cache, which the next upload branch then reads. It publishes nothing and uses no signing secrets.
+# By hand: Actions → Warm the build cache → Run workflow, with a tag such as v0.64.4.
+name: Warm the build cache
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build (e.g. v0.64.4)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: warm-cache
+  cancel-in-progress: false
+
+jobs:
+  # Same job id as in release.yml, so its cache entries are the first the release job looks for.
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx3g
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-37.1 build-tools;37.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build (the release's tasks, test key)
+        working-directory: android
+        run: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          ./gradlew --no-daemon -Pkotlin.compiler.execution.strategy=in-process :app:testDebugUnitTest :app:assemblePublished
