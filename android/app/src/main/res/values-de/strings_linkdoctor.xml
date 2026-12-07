@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.60.0 (Review D1, D2, D4, C2): einfacheres Verknüpfen (Code verwenden, Erweitertes Verknüpfen), der Link-Check,
+     Verknüpfen auf dem ersten Bildschirm und die Verknüpfungs-Schritte des Ersten Tests. -->
+<resources>
+    <string name="usecode_kicker">Code verwenden</string>
+    <string name="usecode_note">Tipp den Code ein, den dein anderes Gerät zeigt: 6 Ziffern im selben WLAN oder 12 Zeichen (Von überall verknüpfen) aus jedem Netz. Oder zeig dort den Code dieses Geräts.</string>
+    <string name="usecode_link_off">AniBox Link ist auf diesem Gerät aus. Ein 6-stelliger Code verknüpft trotzdem und schaltet ihn ein.</string>
+    <string name="usecode_field">Code von deinem anderen Gerät</string>
+    <string name="usecode_link">Verknüpfen</string>
+    <string name="usecode_show">Code dieses Geräts zeigen</string>
+    <string name="usecode_bad">Das ist kein Code: er hat 6 Ziffern oder 12 Buchstaben und Ziffern.</string>
+
+    <string name="linkfold_title">Erweitertes Verknüpfen</string>
+    <string name="linkfold_note">Schlüsselverwaltung, Höchstens verknüpfte Geräte, Immer annehmen, Tailscale-Schlüssel. Alles wie voreingestellt.</string>
+    <string name="linkfold_changed">Schlüsselverwaltung, Höchstens verknüpfte Geräte, Immer annehmen, Tailscale-Schlüssel. Hier ist etwas eingestellt.</string>
+
+    <string name="doctor_kicker">Verknüpfung prüfen</string>
+    <string name="doctor_chip">Link: %1$d von %2$d Geräten erreicht</string>
+    <string name="doctor_run">Verknüpfung prüfen</string>
+    <string name="doctor_running">Prüfe…</string>
+    <string name="doctor_all_ok">Alles sieht gut aus.</string>
+    <string name="doctor_first">Behebe zuerst: %1$s</string>
+    <string name="doctor_on_ok">AniBox Link ist an.</string>
+    <string name="doctor_on_bad">AniBox Link ist aus. Schalte ihn unter Geräte und Verknüpfung ein.</string>
+    <string name="doctor_port_ok">Der Link hört auf UDP-Port %1$s.</string>
+    <string name="doctor_port_bad">Der Link läuft nicht: auf diesem Gerät ist kein UDP-Port offen. Schalte Link aus und wieder an oder starte AniBox neu.</string>
+    <string name="doctor_meeting_ok">Der Treffpunkt wurde erreicht: Geräte unterwegs finden dieses hier.</string>
+    <string name="doctor_meeting_bad">Der Treffpunkt wurde nicht erreicht, darum finden Geräte unterwegs dieses hier nicht. Prüf die Internetverbindung.</string>
+    <string name="doctor_router_off">Kein Router-Port angefragt (Erweitert → Den Router um einen Port bitten). Zu Hause und in den meisten Netzen in Ordnung.</string>
+    <string name="doctor_router_ok">Der Router hat den Port geöffnet: andere Geräte erreichen dieses direkt.</string>
+    <string name="doctor_router_double">Ein zweiter Router sitzt davor: öffne den Port am vorderen Router von Hand oder lass es (Weiterleitungen helfen).</string>
+    <string name="doctor_router_bad">Der Router hat den Port nicht geöffnet. Hak an einer FRITZ!Box „Selbstständige Portfreigaben erlauben“ für dieses Gerät an, oder lass es (Weiterleitungen helfen).</string>
+    <string name="doctor_battery_ok">Android lässt AniBox im Hintergrund laufen.</string>
+    <string name="doctor_battery_bad">Die Akku-Optimierung ist für AniBox an: Android hält den Link im Hintergrund vielleicht an.</string>
+    <string name="doctor_battery_open">Akku-Einstellungen</string>
+    <string name="doctor_none">Noch kein anderes Gerät ist verknüpft.</string>
+    <string name="doctor_device_ok">%1$s ist erreicht.</string>
+    <string name="doctor_device_bad">%1$s ist gerade nicht erreicht.</string>
+    <string name="doctor_unreached_hint">Ein Gerät, das nicht erreicht wird, ist vielleicht aus oder schläft. Prüf an einem PC, dass Windows einmal nach AniBox gefragt hat und die Firewall-Regel da ist (Windows nennt das Netz dort Privat); öffne an einem Handy AniBox dort einmal.</string>
+
+    <string name="welcome_link_note">Hast du AniBox schon auf einem anderen Gerät?</string>
+    <string name="welcome_link">Verknüpfen</string>
+
+    <string name="first_test_link">Zwei Geräte verknüpfen</string>
+    <string name="first_test_link_do">Öffne auf beiden Geräten Einstellungen → Geräte und Verknüpfung; tipp auf einem das andere Gerät an und drück auf dem anderen Annehmen.</string>
+    <string name="first_test_link_look">beide führen einander als verknüpft und erreicht.</string>
+    <string name="first_test_linkcheck">Verknüpfung prüfen</string>
+    <string name="first_test_linkcheck_do">Öffne Einstellungen → Geräte und Verknüpfung → Verknüpfung prüfen. Wird ein Gerät nicht erreicht: schalte am Handy die Akku-Optimierung für AniBox aus; erlaub am PC AniBox in der Windows-Firewall.</string>
+    <string name="first_test_linkcheck_look">„Alles sieht gut aus“ oder genau eine klare Sache zum Beheben.</string>
+    <string name="first_test_anywhere">Von überall verknüpfen</string>
+    <string name="first_test_anywhere_do">Drück auf einem Gerät Von überall verknüpfen; tipp an einem Handy mit mobilen Daten die 12 Zeichen unter Code verwenden ein.</string>
+    <string name="first_test_anywhere_look">die beiden verknüpfen sich innerhalb einer Minute.</string>
+    <string name="doctor_soft_notes">Die Verknüpfung klappt. Die mit ! markierten Hinweise zählen nur unterwegs oder im Hintergrund.</string>
+</resources>

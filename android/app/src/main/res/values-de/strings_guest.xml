@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.59.0 (Karte I57): Mit Freunden teilen, eine geteilte Verbindung für ein Gerät eines Freundes. -->
+<resources>
+    <string name="guest_kicker">Mit Freunden teilen</string>
+    <string name="guest_out_title">Dieses Gerät mit einem Freund teilen</string>
+    <string name="guest_out_note">Sein Gerät sieht nur die Mediatheken, die du ankreuzt, nicht deine anderen Geräte oder Einstellungen. Er kann schauen; seine Gesehen-Markierungen bleiben bei ihm. Du kannst es jederzeit entfernen.</string>
+    <string name="guest_share">Dieses Gerät teilen…</string>
+    <string name="guest_pick">Was er sieht: kreuze die Mediatheken an, die du teilst.</string>
+    <string name="guest_make">Code erstellen</string>
+    <string name="guest_code_note">Schick diesen Code deinem Freund. Er tippt ihn in AniBox unter Mit Freunden teilen → Mit mir geteilt ein. Er gilt noch %1$d Minute(n), für ein Gerät. Geteilt: %2$s.</string>
+    <string name="guest_stop">Stopp</string>
+    <string name="guest_joined">%1$s ist beigetreten. Nimm es unten an.</string>
+    <string name="guest_no_sync">Richte zuerst den Sync-Ordner ein: was du teilst, kommt von dort.</string>
+    <string name="guest_no_libs">Noch keine Mediatheken. Füge zuerst unter Mediatheken einen Ordner hinzu.</string>
+    <string name="guest_err_libs">Kreuze mindestens eine Mediathek zum Teilen an.</string>
+    <string name="guest_err_full">Du teilst schon mit 16 Geräten. Entferne zuerst eins.</string>
+    <string name="guest_err_start">Teilen konnte nicht starten. Prüf die Verbindung und versuch es noch mal.</string>
+    <string name="guest_out_list">Mit Freunden geteilt</string>
+    <string name="guest_none">Noch keine.</string>
+    <string name="guest_wants">möchte beitreten</string>
+    <string name="guest_reachable">erreichbar</string>
+    <string name="guest_not_reached">nicht erreicht</string>
+    <string name="guest_sees">Sieht: %1$s</string>
+    <string name="guest_accept">Annehmen</string>
+    <string name="guest_decline">Ablehnen</string>
+    <string name="guest_change">Ändern</string>
+    <string name="guest_remove">Entfernen</string>
+    <string name="guest_save">Speichern</string>
+    <string name="guest_change_title">Was %1$s sieht</string>
+    <string name="guest_remove_text">Nicht mehr mit %1$s teilen? Sein Gerät verliert sofort den Zugriff. Deine Verbindung bleibt, wie sie ist.</string>
+    <string name="guest_forget_text">Entfernen, was %1$s mit diesem Gerät teilt? Um es wieder zu sehen, muss er es noch einmal teilen.</string>
+    <string name="guest_in_title">Mit mir geteilt</string>
+    <string name="guest_code_field">Code von einem Freund</string>
+    <string name="guest_join">Beitreten</string>
+    <string name="guest_scan">Code scannen</string>
+    <string name="guest_scan_note">Halte die Kamera auf den Code auf dem Bildschirm deines Freundes.</string>
+    <string name="guest_looking">Suche das Gerät, das diesen Code zeigt (bis zu 2 Minuten) …</string>
+    <string name="guest_join_ok">%1$s beigetreten. Es erscheint unten, sobald dort Annehmen gedrückt wird.</string>
+    <string name="guest_join_notfound">Kein Gerät mit diesem Code gefunden. Prüf den Code und ob er dort noch angezeigt wird.</string>
+    <string name="guest_join_unreachable">Gerät gefunden, aber das Beitreten wurde nicht fertig. Versuch es noch mal.</string>
+    <string name="guest_join_cancelled">Gestoppt.</string>
+    <string name="guest_join_code">Das ist kein Teilen-Code.</string>
+    <string name="guest_waiting_accept">wartet auf Annehmen</string>
+    <string name="guest_nothing_yet">Noch nichts gelesen.</string>
+    <string name="guest_open">Öffnen</string>
+    <plurals name="guest_shows">
+        <item quantity="one">%d Serie</item>
+        <item quantity="other">%d Serien</item>
+    </plurals>
+    <plurals name="guest_episodes">
+        <item quantity="one">%d Folge</item>
+        <item quantity="other">%d Folgen</item>
+    </plurals>
+    <string name="guest_shared_by">Geteilt von %1$s</string>
+    <string name="guest_shelf_waiting">%1$s hat noch nicht auf Annehmen gedrückt.</string>
+    <string name="guest_shelf_off">%1$s ist gerade nicht erreichbar. Das ist die Liste vom letzten Mal; zum Abspielen muss sein Gerät an sein.</string>
+    <string name="guest_shelf_gone">Diese Freigabe gibt es nicht mehr.</string>
+    <string name="guest_shelf_empty">Noch nichts geteilt.</string>
+    <string name="guest_all_shows">← Alle Serien</string>
+    <string name="guest_play">Abspielen</string>
+    <string name="guest_play_unreached">Das Gerät, das dies teilt, ist gerade nicht erreichbar. Versuch es in einer Minute noch mal.</string>
+    <string name="guest_play_failed">Diese Folge lief nicht. Das Gerät, das sie teilt, ist vielleicht aus.</string>
+    <!-- 0.60.0 (Review B3, D10): der Link-Schalter, zuletzt verbunden und ein Enddatum je Freigabe. -->
+    <string name="guest_link_off">AniBox Link ist aus, darum wird nichts geteilt und die Freigaben deiner Freunde werden nicht erreicht. Schalte ihn unter Geräte und Verknüpfung ein.</string>
+    <string name="guest_ended">beendet</string>
+    <string name="guest_seen_now">Gerade verbunden</string>
+    <string name="guest_seen_at">Zuletzt verbunden %1$s</string>
+    <string name="guest_seen_never">Noch nicht verbunden</string>
+    <string name="guest_ends_never">kein Enddatum</string>
+    <string name="guest_ends_on">endet %1$s</string>
+    <string name="guest_ended_on">beendet %1$s. Mit Ändern kannst du es verlängern.</string>
+    <string name="guest_ends_title">Teilen endet</string>
+    <string name="guest_ends_keep">So lassen</string>
+    <string name="guest_ends_none">Nie</string>
+    <string name="guest_ends_days">In %1$d Tagen</string>
+</resources>

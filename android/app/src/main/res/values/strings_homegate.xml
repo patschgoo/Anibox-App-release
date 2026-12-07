@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_nets_title">Home networks</string>
+    <string name="home_nets_at_home">This network is home: sharing is on.</string>
+    <string name="home_nets_paused">Paused: this isn\'t one of your home networks. Share my files and the party page wait (Tailscale still works).</string>
+    <string name="home_nets_for_now">Home for now: ends in %1$s.</string>
+    <string name="home_nets_this_is_home">This is home</string>
+    <string name="home_nets_hour">Home for 1 hour</string>
+    <string name="home_nets_today">Home until tonight</string>
+    <string name="home_nets_3days">Home for 3 days</string>
+    <string name="home_nets_end">End it now</string>
+    <string name="home_nets_none">None yet.</string>
+    <string name="home_nets_here">this network</string>
+    <string name="home_nets_remove_title">Remove %1$s?</string>
+    <string name="home_nets_remove_text">While you\'re on it, sharing pauses until you mark it as home again.</string>
+</resources>
