@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nfo_kicker">Infodateien (NFO)</string>
+    <string name="nfo_intro">Dieses Gerät kann die Infodateien, die Plex\' Agenten „Plex NFO Series“ und „Plex NFO Movie“ lesen, neben die Videos auf seinen eigenen Laufwerken legen, dieselben Dateien wie AniBox auf dem PC. Deine eigenen Dateien und die vom PC werden nie ersetzt, und jedes Schreiben lässt sich rückgängig machen.</string>
+    <string name="nfo_step_test">Zuerst: eine Testserie</string>
+    <string name="nfo_step_test_note">Such dir eine Serie aus. Du siehst, was geschrieben würde, bevor etwas passiert.</string>
+    <string name="nfo_none_ready">Noch keine Serie kann Infodateien bekommen. Bestätige zuerst eine Serie unter Prüfen.</string>
+    <string name="nfo_pick_test">Testserie aussuchen</string>
+    <string name="nfo_test_written">Testserie: %1$s</string>
+    <string name="nfo_test_check">Aktualisiere diese Serie in deiner Plex-Mediathek mit Infodateien (Plex NFO Series) und schau dir Titel, Beschreibung und Folgen an.</string>
+    <string name="nfo_looks_right">Sieht richtig aus</string>
+    <string name="nfo_undo_test">Test rückgängig machen</string>
+    <string name="nfo_other_test">Andere Testserie</string>
+    <string name="nfo_test_passed">Test mit %1$s bestanden. Du kannst jetzt ganze Mediatheken schreiben.</string>
+    <string name="nfo_lib_count">%1$d von %2$d Serien können Infodateien bekommen</string>
+    <string name="nfo_preview">Vorschau</string>
+    <string name="nfo_undo_last">Letztes Schreiben rückgängig (%1$d Dateien)</string>
+    <string name="nfo_waiting">%1$d Serien warten, meist: %2$s</string>
+    <string name="nfo_why_locked">gesperrt</string>
+    <string name="nfo_why_pc_old">erst AniBox auf dem PC aktualisieren (dann sagt er diesem Gerät, welche Folgen du gesperrt hast)</string>
+    <string name="nfo_why_approve">noch nicht unter Prüfen bestätigt</string>
+    <string name="nfo_why_unsure">Zuordnung noch nicht sicher</string>
+    <string name="nfo_pick_title">Testserie aussuchen</string>
+    <string name="nfo_pick_note">Eine kleine Serie lässt sich in Plex am leichtesten prüfen.</string>
+    <string name="nfo_asks_first">fragt zuerst</string>
+    <string name="nfo_preview_title">Infodateien für %1$s</string>
+    <string name="nfo_preview_counts">Neu: %1$d · Aktualisiert: %2$d · Schon da: %3$d · Bleibt, wie es ist: %4$d</string>
+    <string name="nfo_ask_yes">Ja, auch für die %1$d Serien, die zuerst fragen</string>
+    <string name="nfo_preview_again">Mit diesem Ja neu berechnen</string>
+    <string name="nfo_preview_note">Nichts wird umbenannt, verschoben oder gelöscht, und es wird kein Ordner angelegt. Jede Datei wird direkt vor dem Schreiben noch einmal geprüft.</string>
+    <string name="nfo_write">%1$d Dateien schreiben</string>
+    <string name="nfo_written">Fertig: %1$d neu, %2$d aktualisiert, %3$d gelassen, wie sie sind.</string>
+    <string name="nfo_undone">Zurückgenommen: %1$d Dateien. %2$d, die du seitdem geändert hast, bleiben.</string>
+    <string name="nfo_act_foreign">deine eigenen Dateien, bleiben, wie sie sind</string>
+    <string name="nfo_act_edited">von dir geändert, bleiben, wie sie sind</string>
+    <string name="nfo_act_locked">Folgen, die du gesperrt hast</string>
+    <string name="nfo_act_keep">von AniBox auf dem PC geschrieben, oder die Serie erlaubt keine Änderungen</string>
+    <string name="nfo_act_ask">die Serie fragt zuerst</string>
+    <string name="nfo_act_unsure">nicht sicher (Folgennummer passt nicht, oder die Zuordnung)</string>
+    <string name="nfo_act_no_number">keine Folgennummer im Dateinamen</string>
+    <string name="nfo_act_error">kann hier nicht geschrieben werden</string>
+</resources>
