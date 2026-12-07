@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owncast_pick_title">Auf welchem TV abspielen?</string>
+    <string name="owncast_chromecast">Chromecast</string>
+    <string name="owncast_looking">Suche TVs mit Chromecast in diesem Netzwerk …</string>
+    <string name="owncast_looking_more">Suche noch nach weiteren …</string>
+    <string name="owncast_through_castapp">Über CastApp</string>
+    <string name="owncast_through_castapp_note">CastApp TV, andere TVs und die Steuerung von CastApp</string>
+    <string name="owncast_starting">Starte auf %1$s …</string>
+    <string name="owncast_burn">Gestaltete Untertitel auf Chromecasts ins Bild brennen</string>
+    <string name="owncast_burn_note">Anime-Untertitel mit eigenen Schriften und Farben und Untertitel in der Datei sehen aus wie gemacht. Aus: einfacher Text in deinem Untertitel-Aussehen, und dieses Gerät hat weniger zu tun.</string>
+    <string name="settings_seek_previews">Vorschau beim Spulen</string>
+    <string name="settings_seek_previews_note">Ein kleines Bild der Folge über dem Balken, während du ihn ziehst.</string>
+</resources>

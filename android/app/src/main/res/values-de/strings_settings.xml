@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Einstellungen in 8 Gruppen + Werkzeuge und Lösungen, dieselben Namen und dieselbe Reihenfolge wie am PC (0.51.0) -->
+<resources>
+    <string name="settings_g_library">Bibliothek</string>
+    <string name="settings_g_locks">Sperren</string>
+    <string name="settings_g_watching">Anschauen</string>
+    <string name="settings_g_devices">Geräte und Verknüpfung</string>
+    <string name="settings_g_tv">Fernseher</string>
+    <string name="settings_g_showinfo">Serien-Infos</string>
+    <string name="settings_g_accounts">Konten und Plex</string>
+    <string name="settings_g_anibox">AniBox</string>
+    <string name="settings_g_tools">Werkzeuge und Lösungen</string>
+
+    <string name="settings_find">Einstellung suchen</string>
+    <string name="settings_find_none">Nichts gefunden für „%1$s“.</string>
+    <string name="settings_find_clear">Suche leeren</string>
+
+    <string name="settings_st_sync">Sync-Ordner</string>
+    <string name="settings_st_link">Link</string>
+    <string name="settings_st_update">Update</string>
+    <string name="settings_st_no_library">Noch keine Bibliothek</string>
+    <string name="settings_st_failed">Abgleich hat nicht geklappt</string>
+    <string name="settings_st_link_off">Aus</string>
+    <string name="settings_st_link_none">Noch nicht verknüpft</string>
+    <string name="settings_st_link_reach">%1$d von %2$d erreichbar</string>
+    <string name="settings_st_update_ready">%1$s ist bereit</string>
+    <string name="settings_st_update_this">Du hast %1$s</string>
+
+    <string name="settings_sum_from">von %1$s</string>
+    <string name="settings_sum_here">auf diesem Gerät</string>
+    <string name="settings_sum_locks">%1$d von %2$d Serien gesperrt</string>
+    <string name="settings_sum_subs">Untertitel %1$s</string>
+    <string name="settings_sum_subs_off">keine Untertitel</string>
+    <string name="settings_sum_skip">überspringt Openings</string>
+    <plurals name="settings_sum_linked">
+        <item quantity="one">%d Gerät verknüpft</item>
+        <item quantity="other">%d Geräte verknüpft</item>
+    </plurals>
+    <string name="settings_sum_this">dieses Gerät: %1$s</string>
+    <string name="settings_sum_tv">Sender in Plex · Untertitel im Bild</string>
+    <string name="settings_sum_pictures_off">Nur gespeicherte Bilder</string>
+    <string name="settings_sum_signed_out">Nicht angemeldet</string>
+    <string name="settings_sum_adv_on">neuere Einstellungen an</string>
+    <string name="settings_sum_adv_off">neuere Einstellungen aus</string>
+    <string name="settings_sum_tools">Einrichtung prüfen · Debug-Infos · zurücksetzen</string>
+
+    <string name="settings_this_device">Dieses Gerät</string>
+    <string name="settings_name_note">So nennen es deine anderen Geräte</string>
+    <string name="settings_linked_kicker">Verknüpfte Geräte</string>
+    <string name="settings_advanced">Erweitert</string>
+    <string name="settings_advanced_sum">Schlüssel · Höchstzahl · Treffpunkt · Adressen</string>
+    <string name="settings_forget_pw">Passwörter der Freigaben vergessen…</string>
+    <string name="settings_forget_pw_title">Passwörter der Freigaben vergessen?</string>
+    <string name="settings_forget_pw_text">AniBox vergisst alle Benutzernamen und Passwörter für die Freigaben, die auf diesem Gerät gespeichert sind, und fragt dann neu danach. Auf den Freigaben ändert sich nichts.</string>
+    <string name="settings_forget_pw_yes">Vergessen</string>
+    <string name="settings_langs_kicker">Sprachen und Untertitel</string>
+    <string name="settings_skipping_kicker">Überspringen</string>
+    <string name="settings_downloads_kicker">Downloads und Hinweise</string>
+    <string name="settings_sublook_sum">Größe, Ort, Schrift und Farbe</string>
+    <string name="settings_sublook_preview">So sehen deine Untertitel aus.</string>
+    <string name="settings_updates_kicker">Updates</string>
+    <string name="settings_look_where">Aussehen und Textgröße</string>
+    <string name="settings_look_where_note">Unter Einstellungen → AniBox, für dieses Profil auf diesem Gerät.</string>
+</resources>
