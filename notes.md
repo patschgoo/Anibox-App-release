@@ -1,4 +1,4 @@
-AniBox for Android 0.72.0: fixes from a check of the plans against the apps on every device. Update the PC to AniBox 1.102.0 too.
+AniBox for Android 0.72.0: fixes from a check of the plans against the apps on every device. Update the PC to AniBox 1.102.0 too (released).
 
 - The Shield and phone keep your locks, Ask first and the matches you picked by hand, also when the PC has already read them.
 - A scan on the Shield or phone keeps which device gives out the PC's episodes.
