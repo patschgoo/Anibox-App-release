@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Easier pairing (0.33.0): devices on the Wi-Fi, the 6-digit code, picking folders. -->
+<resources>
+    <string name="pair_found_kicker">Found on your Wi-Fi</string>
+    <string name="pair_found_use">Use the library from %1$s</string>
+    <string name="pair_code_field">Or type the code from the other screen</string>
+    <string name="pair_code_six">Type the 6 digits shown on the other screen.</string>
+    <string name="pair_code_not_found">No device with that code is on this Wi-Fi right now. Open AniBox on it, wait a moment, then try again.</string>
+    <string name="pair_pick_title">Pick the folder</string>
+    <string name="pair_pick_hint">Choose the drive and the folder from a list.</string>
+    <string name="pair_pick_local_note">Pick the AniBox Sync folder, or the folder where AniBox should make one.</string>
+    <string name="pair_pick_share_note">The password worked. Open the AniBox Sync folder on “%1$s” and tap Use this folder (it may still be empty).</string>
+    <string name="pair_make_here">Make the AniBox Sync folder here</string>
+    <string name="pair_use_folder">Use this folder</string>
+    <string name="pair_up">Up one folder</string>
+    <string name="pair_sync_here">AniBox Sync folder</string>
+    <string name="pair_no_drives">No drives found. Is the drive enclosure switched on?</string>
+    <string name="pair_no_folders">No folders in here.</string>
+    <string name="pair_link_title">Link a phone or PC</string>
+    <string name="pair_link_code">Code</string>
+    <string name="pair_link_note">Scan the QR code in the AniBox app on the phone, or type the code there. It holds where the library is, never a password.</string>
+    <string name="pair_link_no_folder">This device has no library yet, so there\'s no QR code. The code below still links it with your other devices.</string>
+    <string name="pair_link_hidden">“Show this device to your other devices” is off, so the code doesn\'t work right now.</string>
+    <string name="pair_seen_kicker">AniBox on your Wi-Fi</string>
+    <string name="pair_seen_none">No other AniBox found on this Wi-Fi or your Tailscale network yet.</string>
+    <string name="pair_card_kicker">Link a device</string>
+    <string name="pair_card_seen">Found: %1$s</string>
+    <string name="pair_show_me">Show this device to your other devices</string>
+    <string name="pair_show_me_note">While AniBox is open, other AniBox apps on your Wi-Fi see this device\'s name and where its library is. Never its code or a password: the code stays on this screen, and the other device asks you to type it.</string>
+    <string name="pair_code_for">Type the code %1$s shows (Settings → Devices and link → Link a device there).</string>
+    <string name="pair_code_checking">Checking the code …</string>
+    <string name="pair_code_old_app">That device runs an older AniBox that can\'t prove it\'s yours. Update it, or scan its QR code.</string>
+    <string name="pair_code_conflict">Two devices on the Wi-Fi answer as %1$s. Nothing was linked. Scan its QR code instead.</string>
+    <string name="pair_code_unreachable">This device couldn\'t reach %1$s to check the code. Keep “Link a phone or PC” open there and try again.</string>
+    <string name="pair_code_wrong">That code doesn\'t fit %1$s. Check the 6 digits on its screen.</string>
+    <string name="pair_code_closed">Open “Link a phone or PC” on %1$s to see its code, then try again.</string>
+    <string name="pair_link_code_note">The code works only while this window is open, and once: after a device linked with it, there\'s a new one.</string>
+    <!-- 0.44.0: linking works without a library -->
+    <string name="pair_found_link">Link with %1$s</string>
+    <string name="pair_no_library_there">No library there yet: link only</string>
+    <string name="pair_linked">Linked</string>
+    <string name="pair_link_other">Link with another device</string>
+    <string name="pair_code_field_link">Code from the other screen</string>
+    <string name="pair_link_button">Link</string>
+    <string name="pair_linked_with">Linked with %1$s.</string>
+    <string name="pair_linked_no_library">%1$s has no library yet, so only the link was made. Set up a library below, or later on either device.</string>
+    <string name="pair_link_off_here">AniBox Link is switched off on this device. Switch it on in Settings → Devices and link → Linked devices, then try again.</string>
+    <string name="pair_link_off_there">The code fitted, but %1$s has AniBox Link switched off, so nothing was linked. Switch it on there, then try again.</string>
+</resources>

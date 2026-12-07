@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="load_percent">%1$d %%</string>
+    <string name="load_percent_about">etwa %1$d %%</string>
+    <string name="load_left_under">noch weniger als eine Minute</string>
+    <string name="load_left_min">noch etwa %1$d Min.</string>
+    <string name="load_left_h">noch etwa %1$d Std.</string>
+    <string name="load_step">Schritt %1$d von %2$d</string>
+    <string name="load_files">%1$d Videodateien gefunden</string>
+    <string name="load_reading_library">Lese deine Mediathek … %1$d %%</string>
+</resources>
