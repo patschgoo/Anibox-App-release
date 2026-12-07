@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_playing_on">Läuft auf %1$s</string>
+    <string name="tvr_on_tv">Auf %1$s</string>
+    <string name="tvr_back10">10 s zurück</string>
+    <string name="tvr_fwd10">10 s vor</string>
+    <string name="tvr_play">Abspielen</string>
+    <string name="tvr_pause">Pause</string>
+    <string name="tvr_next">Weiter</string>
+    <string name="tvr_previous">Zurück</string>
+    <string name="tvr_more">Mehr</string>
+    <string name="tvr_waiting">Warte auf den TV …</string>
+    <string name="tvr_open_castapp">CastApp öffnen</string>
+    <string name="tvr_update_castapp">Aktualisiere CastApp auf 4.10 oder neuer, um den TV von hier zu steuern. Bis dahin hat CastApp selbst die Knöpfe.</string>
+    <string name="tvr_hide">Ausblenden</string>
+    <string name="player_cast">Am TV abspielen</string>
+    <string name="pinfo_sound">Ton</string>
+    <string name="pinfo_file">Datei</string>
+    <string name="ffi_file_type">Dateityp: %1$s</string>
+</resources>

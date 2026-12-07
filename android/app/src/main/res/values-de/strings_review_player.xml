@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rvp_mobile_ask">Du bist im mobilen Netz. Diese Folge ist die Originaldatei, %1$s, und alles läuft über dein Datenvolumen.</string>
+    <string name="rvp_download_failed">Der Download hat nicht geklappt.</string>
+    <string name="rvp_debug_failed">Die Fehlerinfo konnte nicht erstellt werden (%1$s).</string>
+    <string name="rvp_mpv_failed">mpv konnte diese Datei nicht abspielen: %1$s</string>
+    <string name="rvp_mpv_said">mpv meldete: %1$s</string>
+    <string name="rvp_mpv_send">Tippe auf „Fehlerinfo senden“, um uns zu schicken, was passiert ist.</string>
+    <string name="rvp_why_loading">Die Datei ließ sich nicht lesen. Ist das Shield noch an, und ist die Datei vollständig?</string>
+    <string name="rvp_why_vo">Die Bildausgabe ist auf diesem Handy nicht gestartet.</string>
+    <string name="rvp_why_ao">Die Tonausgabe ist auf diesem Handy nicht gestartet.</string>
+    <string name="rvp_why_nothing">In dieser Datei ist kein Bild und kein Ton, den mpv abspielen kann.</string>
+    <string name="rvp_why_format">mpv kennt diesen Dateityp nicht, oder die Datei ist nicht vollständig.</string>
+    <string name="rvp_why_other">mpv hat mit einem Fehler aufgehört (%1$s).</string>
+    <string name="rvp_track">Spur %1$s</string>
+    <string name="rvp_track_file">Datei</string>
+    <string name="rvp_track_signs">Schilder</string>
+    <string name="rvp_setup_share">AniBox-Einrichtungscheck senden</string>
+</resources>

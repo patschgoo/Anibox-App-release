@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copied from CastApp 4.10 with the castkit code (prefix ck_). -->
+<resources>
+    <string name="ck_convert_codec_10bit">10-bit</string>
+    <string name="ck_convert_reason_decoder">no decoder for %1$s video</string>
+    <string name="ck_convert_reason_file_type">it can\'t read %1$s files</string>
+    <string name="ck_convert_reason_no_video">the file has no picture</string>
+    <string name="ck_convert_reason_this_type">it can\'t read this file type</string>
+    <string name="ck_convert_reason_unreadable">couldn\'t read the file</string>
+    <string name="ck_dev_cast_device">Cast device</string>
+    <string name="ck_err_cant_reach">Can\'t reach %1$s at %2$s. Is it on the same Wi-Fi?</string>
+    <string name="ck_err_cast_tv_stopped_responding">The TV stopped responding</string>
+    <string name="ck_err_closed">Closed</string>
+    <string name="ck_err_disconnected">Disconnected</string>
+    <string name="ck_err_no_server_port">Could not open a server port</string>
+    <string name="ck_err_not_connected">Not connected</string>
+    <string name="ck_err_server_answered">The server answered %1$d</string>
+    <string name="ck_err_tv_cant_play">The TV could not play this (%1$s)</string>
+    <string name="ck_err_tv_cant_start_player">The TV could not start the player (%1$s)</string>
+    <string name="ck_err_tv_closed">The TV closed the connection</string>
+    <string name="ck_err_tv_no_player">The TV did not start the player</string>
+    <string name="ck_err_tv_timeout">The TV did not answer in time</string>
+    <string name="ck_track_channels">%1$d channels</string>
+    <string name="ck_track_forced">forced</string>
+    <string name="ck_track_mono">mono</string>
+    <string name="ck_track_n">Track %1$d</string>
+    <string name="ck_track_stereo">stereo</string>
+</resources>

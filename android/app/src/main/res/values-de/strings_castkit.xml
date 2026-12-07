@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copied from CastApp 4.10 with the castkit code (prefix ck_). -->
+<resources>
+    <string name="ck_convert_codec_10bit">10-Bit</string>
+    <string name="ck_convert_reason_decoder">kein Decoder für Videos im Format %1$s</string>
+    <string name="ck_convert_reason_file_type">es kann keine %1$s-Dateien lesen</string>
+    <string name="ck_convert_reason_no_video">die Datei hat kein Bild</string>
+    <string name="ck_convert_reason_this_type">es kann diesen Dateityp nicht lesen</string>
+    <string name="ck_convert_reason_unreadable">die Datei konnte nicht gelesen werden</string>
+    <string name="ck_dev_cast_device">Cast-Gerät</string>
+    <string name="ck_err_cant_reach">%1$s ist unter %2$s nicht erreichbar. Ist das Gerät im selben WLAN?</string>
+    <string name="ck_err_cast_tv_stopped_responding">Der Fernseher antwortet nicht mehr</string>
+    <string name="ck_err_closed">Geschlossen</string>
+    <string name="ck_err_disconnected">Verbindung getrennt</string>
+    <string name="ck_err_no_server_port">Es konnte kein Server-Port geöffnet werden</string>
+    <string name="ck_err_not_connected">Nicht verbunden</string>
+    <string name="ck_err_server_answered">Der Server hat mit %1$d geantwortet</string>
+    <string name="ck_err_tv_cant_play">Der Fernseher kann das nicht abspielen (%1$s)</string>
+    <string name="ck_err_tv_cant_start_player">Der Fernseher konnte den Player nicht starten (%1$s)</string>
+    <string name="ck_err_tv_closed">Der Fernseher hat die Verbindung getrennt</string>
+    <string name="ck_err_tv_no_player">Der Fernseher hat den Player nicht gestartet</string>
+    <string name="ck_err_tv_timeout">Der Fernseher hat nicht rechtzeitig geantwortet</string>
+    <string name="ck_track_channels">%1$d Kanäle</string>
+    <string name="ck_track_forced">erzwungen</string>
+    <string name="ck_track_mono">Mono</string>
+    <string name="ck_track_n">Spur %1$d</string>
+    <string name="ck_track_stereo">Stereo</string>
+</resources>
