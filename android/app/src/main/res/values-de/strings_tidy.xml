@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.69.0 (map I62): Aufräumen der Serienseiten und der Mediathek -->
+<resources>
+    <string name="tidy_anilist">AniList</string>
+    <string name="tidy_mal">MyAnimeList</string>
+    <string name="tidy_no_browser">Auf diesem Gerät öffnet nichts Webseiten. Öffne %1$s auf deinem Handy oder PC.</string>
+    <string name="tidy_menu_watched">%1$s als gesehen markieren</string>
+    <string name="tidy_menu_hide">Aus „Weiterschauen“ nehmen</string>
+    <string name="tidy_menu_show">Zur Serie</string>
+    <string name="tidy_related">Gehört dazu</string>
+    <string name="tidy_related_here">Du bist hier</string>
+    <string name="tidy_related_have">In deiner Bibliothek</string>
+    <string name="tidy_related_missing">Nicht auf deinen Laufwerken</string>
+    <string name="tidy_type_movie">Film</string>
+    <string name="tidy_type_special">Special</string>
+    <string name="tidy_order_show">Ganze Reihenfolge (%1$d)</string>
+    <string name="tidy_order_hide">Reihenfolge ausblenden</string>
+    <string name="tidy_all">Alle</string>
+    <string name="tidy_all_devices">Alle Geräte</string>
+    <string name="tidy_genre">Genre: %1$s</string>
+    <string name="tidy_pick_season">Staffel wählen</string>
+    <string name="tidy_expand">Aufklappen</string>
+    <string name="tidy_collapse">Zuklappen</string>
+</resources>
