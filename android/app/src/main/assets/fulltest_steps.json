@@ -1,0 +1,1830 @@
+{
+ "version": 1,
+ "problemPattern": "(?i)\\bFAIL\\b|\\bPROBLEM\\b|not reach(ed|able)|can't be read|couldn't be (listed|read|opened)|\\bfailed\\b|the test stopped|no reachable video",
+ "steps": [
+  {
+   "id": "dt1",
+   "on": [
+    "pc"
+   ],
+   "covers": [
+    "ft1",
+    "w12"
+   ],
+   "auto": "setup",
+   "pc": "settings:Updates",
+   "android": "",
+   "en": [
+    "Newest version and Check my setup",
+    "Update now if there's a newer version. Then AniBox runs Check my setup by itself."
+   ],
+   "de": [
+    "Neueste Version und Einrichtung prüfen",
+    "Aktualisiere, falls es eine neuere Version gibt. Dann prüft AniBox die Einrichtung von selbst."
+   ]
+  },
+  {
+   "id": "ft4",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "setup",
+   "pc": "",
+   "android": "settings:TOOLS",
+   "en": [
+    "Check my setup",
+    "AniBox runs Check my setup by itself. Allow notifications when Android asks."
+   ],
+   "de": [
+    "Einrichtung prüfen",
+    "AniBox prüft die Einrichtung von selbst. Erlaube Benachrichtigungen, wenn Android fragt."
+   ]
+  },
+  {
+   "id": "ft5",
+   "on": [
+    "phone"
+   ],
+   "covers": [],
+   "auto": "setup",
+   "pc": "",
+   "android": "settings:TOOLS",
+   "en": [
+    "Check my setup",
+    "AniBox runs Check my setup by itself. It also says whether the home or the Tailscale address is used."
+   ],
+   "de": [
+    "Einrichtung prüfen",
+    "AniBox prüft die Einrichtung von selbst. Sie zeigt auch, ob die Heim- oder die Tailscale-Adresse genutzt wird."
+   ]
+  },
+  {
+   "id": "p29",
+   "on": [
+    "pc",
+    "tv",
+    "phone"
+   ],
+   "covers": [
+    "p28"
+   ],
+   "auto": "devicetests",
+   "pc": "settings:Device tests",
+   "android": "settings:TOOLS",
+   "en": [
+    "Device tests",
+    "AniBox runs every device test by itself: drives, library, playback, network and link, online services, memory."
+   ],
+   "de": [
+    "Gerätetests",
+    "AniBox führt alle Gerätetests von selbst aus: Laufwerke, Bibliothek, Wiedergabe, Netzwerk und Verknüpfung, Online-Dienste, Speicher."
+   ]
+  },
+  {
+   "id": "dt5",
+   "on": [
+    "pc"
+   ],
+   "covers": [
+    "p18"
+   ],
+   "auto": "linking",
+   "pc": "settings:Linked devices",
+   "android": "",
+   "en": [
+    "Link to the Shield",
+    "Press Link next to the Shield and Accept there. AniBox then runs Check linking by itself (it also checks the firewall)."
+   ],
+   "de": [
+    "Mit dem Shield verknüpfen",
+    "Drück Verknüpfen neben dem Shield und nimm dort an. Dann prüft AniBox die Verknüpfung von selbst (auch die Firewall)."
+   ]
+  },
+  {
+   "id": "dt4",
+   "on": [
+    "tv",
+    "phone"
+   ],
+   "covers": [
+    "s22",
+    "a10"
+   ],
+   "auto": "linking",
+   "pc": "",
+   "android": "settings:DEVICES",
+   "en": [
+    "Link with one tap",
+    "On the same Wi-Fi, tap Link next to the other device and Accept there; both show the same digits. AniBox then checks the link by itself."
+   ],
+   "de": [
+    "Mit einem Tipp verknüpfen",
+    "Im selben WLAN tipp auf Verknüpfen neben dem anderen Gerät und nimm dort an; beide zeigen dieselben Ziffern. Dann prüft AniBox die Verknüpfung von selbst."
+   ]
+  },
+  {
+   "id": "ft2",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/accounts",
+   "android": "",
+   "en": [
+    "Accounts page",
+    "One row per site with what's missing. No key is ever shown."
+   ],
+   "de": [
+    "Konten-Seite",
+    "Eine Zeile pro Seite mit dem, was fehlt. Kein Schlüssel wird je gezeigt."
+   ]
+  },
+  {
+   "id": "ft3",
+   "on": [
+    "pc"
+   ],
+   "covers": [
+    "w10"
+   ],
+   "auto": "",
+   "pc": "settings:Sync folder",
+   "android": "",
+   "en": [
+    "Sync folder",
+    "Each device makes its own Sync folder. Check it's there and was written recently."
+   ],
+   "de": [
+    "Sync-Ordner",
+    "Jedes Gerät legt seinen eigenen Sync-Ordner an. Prüf, ob er da ist und vor Kurzem geschrieben wurde."
+   ]
+  },
+  {
+   "id": "ft6",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Plex wizard",
+   "android": "",
+   "en": [
+    "Plex wizard (read only)",
+    "Each step shows done, ready or needs something. Nothing changes until you press a step and confirm."
+   ],
+   "de": [
+    "Plex-Assistent (nur lesen)",
+    "Jeder Schritt zeigt erledigt, bereit oder braucht etwas. Nichts ändert sich, bis du einen Schritt drückst und bestätigst."
+   ]
+  },
+  {
+   "id": "p27",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Folders",
+   "android": "",
+   "en": [
+    "Settings tabs and scan progress",
+    "Rescan a library: percent, step and time left should show. Optional: a Home video library."
+   ],
+   "de": [
+    "Einstellungs-Reiter und Scan-Fortschritt",
+    "Bibliothek neu einlesen: Prozent, Schritt und Restzeit sollten erscheinen. Optional: eine Heimvideo-Bibliothek."
+   ]
+  },
+  {
+   "id": "r1",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/review",
+   "android": "",
+   "en": [
+    "Review: approve the easy ones",
+    "Sort Easiest first, Tick all that fit, Approve ticked. Approving changes no file."
+   ],
+   "de": [
+    "Prüfen: die einfachen freigeben",
+    "Sortier nach Einfachste zuerst, Alle passenden ankreuzen, Angekreuzte freigeben. Freigeben ändert keine Datei."
+   ]
+  },
+  {
+   "id": "r2",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/review",
+   "android": "",
+   "en": [
+    "Review: No match by hand",
+    "Match the rest by hand: C changes the match, N means not on MyAnimeList."
+   ],
+   "de": [
+    "Prüfen: Ohne Treffer von Hand",
+    "Ordne den Rest von Hand zu: C ändert die Zuordnung, N heißt nicht auf MyAnimeList."
+   ]
+  },
+  {
+   "id": "m2",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/library",
+   "android": "",
+   "en": [
+    "Series and films not matched",
+    "Filters → Missing info → Not matched. Use Find it by hand or Wrong match? on a show page."
+   ],
+   "de": [
+    "Nicht zugeordnete Serien und Filme",
+    "Filter → Fehlende Infos → Nicht zugeordnet. Auf der Serienseite Von Hand suchen oder Falsch zugeordnet? nutzen."
+   ]
+  },
+  {
+   "id": "p25",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/library",
+   "android": "",
+   "en": [
+    "Confirm Plex matches, close the window",
+    "Press Confirm match on a show matched from Plex. Close AniBox: nothing of it is left in Task Manager after 10 s."
+   ],
+   "de": [
+    "Plex-Treffer bestätigen, Fenster schließen",
+    "Drück Treffer bestätigen bei einer Serie aus Plex. Schließ AniBox: nach 10 s ist nichts mehr davon im Task-Manager."
+   ]
+  },
+  {
+   "id": "u2",
+   "on": [
+    "pc"
+   ],
+   "covers": [
+    "u7"
+   ],
+   "auto": "",
+   "pc": "settings:Locks",
+   "android": "",
+   "en": [
+    "Locks and a lock preset",
+    "Each show is Open, Semi-locked or Locked. Pick Careful or Normal, and check the Ask first list."
+   ],
+   "de": [
+    "Sperren und Voreinstellung",
+    "Jede Serie ist offen, halb gesperrt oder gesperrt. Wähl Vorsichtig oder Normal und prüf die Erst-fragen-Liste."
+   ]
+  },
+  {
+   "id": "n3",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/health",
+   "android": "",
+   "en": [
+    "Check my library",
+    "Run it again: parts of one episode, extras and editions no longer show as copies or broken files."
+   ],
+   "de": [
+    "Meine Bibliothek prüfen",
+    "Starte sie noch mal: Teile einer Folge, Extras und Fassungen erscheinen nicht mehr als Kopien oder kaputte Dateien."
+   ]
+  },
+  {
+   "id": "u5",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/library",
+   "android": "",
+   "en": [
+    "Your own info for a show",
+    "On a show not on MyAnimeList: Your own info … with title, description, picture and episode titles."
+   ],
+   "de": [
+    "Eigene Infos für eine Serie",
+    "Bei einer Serie, die nicht auf MyAnimeList ist: Eigene Infos … mit Titel, Beschreibung, Bild und Folgentiteln."
+   ]
+  },
+  {
+   "id": "p20",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Damaged files",
+   "android": "",
+   "en": [
+    "Damaged files and the test report",
+    "Quick check on one library lists cut-off videos. Then Test report from all devices should hold one report per device."
+   ],
+   "de": [
+    "Beschädigte Dateien und Testbericht",
+    "Die Schnellprüfung einer Bibliothek listet abgeschnittene Videos. Dann sollte Testbericht von allen Geräten einen Bericht pro Gerät enthalten."
+   ]
+  },
+  {
+   "id": "p26",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Reset to clean install",
+   "android": "",
+   "en": [
+    "Reset to clean install (only look)",
+    "It lists what goes and what stays. Don't press it unless you want a fresh start."
+   ],
+   "de": [
+    "Auf Neuinstallation zurücksetzen (nur ansehen)",
+    "Es zeigt, was geht und was bleibt. Drück es nur, wenn du neu anfangen willst."
+   ]
+  },
+  {
+   "id": "p4",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/home",
+   "android": "",
+   "en": [
+    "Look around the window",
+    "Episodes, folding seasons, cards, Home rows, the Tools menu. Note anything that looks wrong."
+   ],
+   "de": [
+    "Im Fenster umsehen",
+    "Folgen, aufklappbare Staffeln, Karten, Start-Reihen, das Werkzeug-Menü. Notier, was falsch aussieht."
+   ]
+  },
+  {
+   "id": "p5",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/help",
+   "android": "",
+   "en": [
+    "Help inside AniBox",
+    "The Help tab, the ? on a page with Show me, and help in German."
+   ],
+   "de": [
+    "Hilfe in AniBox",
+    "Der Hilfe-Reiter, das ? auf einer Seite mit Zeig es mir, und die Hilfe auf Deutsch."
+   ]
+  },
+  {
+   "id": "p8",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Look",
+   "android": "",
+   "en": [
+    "Look, German, Simple mode",
+    "Try German, the light theme, bigger text and Simple mode. Note texts still in English."
+   ],
+   "de": [
+    "Aussehen, Deutsch, einfacher Modus",
+    "Probier Deutsch, das helle Design, größere Schrift und den einfachen Modus. Notier Texte, die noch Englisch sind."
+   ]
+  },
+  {
+   "id": "p15",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/me",
+   "android": "",
+   "en": [
+    "Your profile page",
+    "A photo, a frame, a banner, your colour and a greeting on Home."
+   ],
+   "de": [
+    "Deine Profilseite",
+    "Ein Foto, ein Rahmen, ein Banner, deine Farbe und eine Begrüßung auf der Startseite."
+   ]
+  },
+  {
+   "id": "p14",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/library",
+   "android": "",
+   "en": [
+    "Pick shows and act on them",
+    "Tick a few shows: switch their title, lock, mark watched, add to a collection. History → Undo takes it back."
+   ],
+   "de": [
+    "Serien auswählen und bearbeiten",
+    "Kreuz ein paar Serien an: Titel wechseln, sperren, als gesehen markieren, zu einer Sammlung. Verlauf → Rückgängig nimmt es zurück."
+   ]
+  },
+  {
+   "id": "p16",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/library",
+   "android": "",
+   "en": [
+    "More like this",
+    "Below a show's episodes: All, On my server, New to me, Server + my services."
+   ],
+   "de": [
+    "Mehr wie das",
+    "Unter den Folgen einer Serie: Alle, Auf meinem Server, Neu für mich, Server + meine Dienste."
+   ]
+  },
+  {
+   "id": "p17",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/library",
+   "android": "",
+   "en": [
+    "Surprise me",
+    "Pick libraries, with or without watched shows, then Play, Show info or Re-roll."
+   ],
+   "de": [
+    "Überrasch mich",
+    "Bibliotheken wählen, mit oder ohne Gesehenes, dann Abspielen, Infos zeigen oder Neu würfeln."
+   ]
+  },
+  {
+   "id": "p9",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/discover",
+   "android": "",
+   "en": [
+    "Discover",
+    "This season, Because you watched and Your year fill, and the On your drives marks look right."
+   ],
+   "de": [
+    "Entdecken",
+    "Diese Saison, Weil du geschaut hast und Dein Jahr füllen sich, und die Auf deinen Laufwerken-Markierungen stimmen."
+   ]
+  },
+  {
+   "id": "p6",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Where to watch",
+   "android": "",
+   "en": [
+    "Where to watch",
+    "Turn it on with your country and services (needs your TMDB key). A show page then lists the services."
+   ],
+   "de": [
+    "Wo schauen",
+    "Schalt es mit Land und Diensten ein (braucht deinen TMDB-Schlüssel). Eine Serienseite listet dann die Dienste."
+   ]
+  },
+  {
+   "id": "p10",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/home",
+   "android": "",
+   "en": [
+    "A sleeping drive",
+    "With the Shield asleep, shows stay with a Drive off mark, and Check again finds the drive once it's awake."
+   ],
+   "de": [
+    "Ein schlafendes Laufwerk",
+    "Schläft der Shield, bleiben die Serien mit Laufwerk aus, und Erneut prüfen findet das Laufwerk, sobald es wach ist."
+   ]
+  },
+  {
+   "id": "p11",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Skipping",
+   "android": "",
+   "en": [
+    "AniSkip and a sharper picture",
+    "AniSkip on: Skip opening appears without chapters. On an older show, Sharper picture plays smoothly."
+   ],
+   "de": [
+    "AniSkip und schärferes Bild",
+    "AniSkip an: Vorspann überspringen erscheint auch ohne Kapitel. Bei einer älteren Serie läuft Schärferes Bild flüssig."
+   ]
+  },
+  {
+   "id": "p21",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Skipping",
+   "android": "",
+   "en": [
+    "Fillers, time left, spoiler-free, subtitle timing",
+    "Filler badges, Skip filler episodes, Spoiler-free mode, and +0.1 s subtitle timing kept for the next episode."
+   ],
+   "de": [
+    "Füller, Restzeit, spoilerfrei, Untertitel-Timing",
+    "Füller-Marken, Füller überspringen, spoilerfreier Modus und +0,1 s Untertitel-Timing bleibt für die nächste Folge."
+   ]
+  },
+  {
+   "id": "p12",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Languages and subtitles",
+   "android": "",
+   "en": [
+    "Two subtitle languages",
+    "Pick a second language; the playing bar switches between one and two."
+   ],
+   "de": [
+    "Zwei Untertitelsprachen",
+    "Wähl eine zweite Sprache; die Wiedergabeleiste wechselt zwischen einer und zwei."
+   ]
+  },
+  {
+   "id": "p13",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Phone remote",
+   "android": "",
+   "en": [
+    "Movie night",
+    "Start it, scan the QR code with your phone as a guest, add an episode: the PC plays the queue first."
+   ],
+   "de": [
+    "Filmabend",
+    "Starte ihn, scann den QR-Code mit dem Handy als Gast, füg eine Folge hinzu: der PC spielt die Warteschlange zuerst."
+   ]
+  },
+  {
+   "id": "p24",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Extras online",
+   "android": "",
+   "en": [
+    "Extras",
+    "Openings, endings and trailers sit in the Extras fold and play without marking anything."
+   ],
+   "de": [
+    "Extras",
+    "Vorspanne, Abspanne und Trailer liegen im Extras-Bereich und laufen, ohne etwas zu markieren."
+   ]
+  },
+  {
+   "id": "p2",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/collections",
+   "android": "",
+   "en": [
+    "More extras",
+    "Watch again, profiles, collections, AniList extras, openings found by sound."
+   ],
+   "de": [
+    "Weitere Extras",
+    "Nochmal schauen, Profile, Sammlungen, AniList-Extras, per Ton gefundene Vorspanne."
+   ]
+  },
+  {
+   "id": "p22",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Share my files",
+   "android": "",
+   "en": [
+    "Share my files by library",
+    "Tick the libraries to share. On the phone, they play from this PC; with the Shield asleep, Plays now shows what still plays."
+   ],
+   "de": [
+    "Meine Dateien teilen nach Bibliothek",
+    "Kreuz die Bibliotheken zum Teilen an. Auf dem Handy laufen sie von diesem PC; schläft der Shield, zeigt Läuft jetzt, was noch läuft."
+   ]
+  },
+  {
+   "id": "dt10",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Linked devices",
+   "android": "",
+   "en": [
+    "Remove the phone and link again",
+    "Remove the phone here, then link it again with one tap."
+   ],
+   "de": [
+    "Handy entfernen und neu verknüpfen",
+    "Entfern das Handy hier und verknüpf es dann wieder mit einem Tipp."
+   ]
+  },
+  {
+   "id": "a12",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Share with friends",
+   "android": "",
+   "en": [
+    "Share with friends",
+    "Needs a friend with AniBox: tick libraries, Make a code, they join, you Accept. Remove stops it."
+   ],
+   "de": [
+    "Mit Freunden teilen",
+    "Braucht einen Freund mit AniBox: Bibliotheken ankreuzen, Code erstellen, er tritt bei, du nimmst an. Entfernen beendet es."
+   ]
+  },
+  {
+   "id": "v5",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Test a TV",
+   "android": "",
+   "en": [
+    "Test this TV",
+    "Pick CastApp TV or the LG TV: a 30-second test video should play."
+   ],
+   "de": [
+    "Diesen Fernseher testen",
+    "Wähl CastApp TV oder den LG-Fernseher: ein 30-Sekunden-Testvideo sollte laufen."
+   ]
+  },
+  {
+   "id": "dt9",
+   "on": [
+    "pc",
+    "phone"
+   ],
+   "covers": [
+    "a4"
+   ],
+   "auto": "",
+   "pc": "#/library",
+   "android": "library",
+   "en": [
+    "Play on TV, next episode by itself",
+    "Send an episode to CastApp TV and let it end: the next one starts by itself."
+   ],
+   "de": [
+    "Auf dem Fernseher, nächste Folge von selbst",
+    "Schick eine Folge an CastApp TV und lass sie enden: die nächste startet von selbst."
+   ]
+  },
+  {
+   "id": "v6",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:TV sound and subtitles",
+   "android": "",
+   "en": [
+    "One subtitle look on every screen",
+    "Set size, position, font and colour once; CastApp TV and Chromecasts use it too."
+   ],
+   "de": [
+    "Ein Untertitel-Aussehen überall",
+    "Größe, Position, Schrift und Farbe einmal einstellen; CastApp TV und Chromecasts nutzen es auch."
+   ]
+  },
+  {
+   "id": "v7",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:TV sound and subtitles",
+   "android": "",
+   "en": [
+    "Chromecast: styled subtitles",
+    "Play an episode with styled subtitles on a Chromecast: they keep their look."
+   ],
+   "de": [
+    "Chromecast: gestaltete Untertitel",
+    "Spiel eine Folge mit gestalteten Untertiteln auf einem Chromecast: sie behalten ihr Aussehen."
+   ]
+  },
+  {
+   "id": "v4",
+   "on": [
+    "pc"
+   ],
+   "covers": [
+    "v3"
+   ],
+   "auto": "",
+   "pc": "settings:TV sound and subtitles",
+   "android": "",
+   "en": [
+    "DTS or TrueHD sound on the TV",
+    "Your language keeps playing: AniBox converts the sound on the way. Try a seek."
+   ],
+   "de": [
+    "DTS- oder TrueHD-Ton am Fernseher",
+    "Deine Sprache läuft weiter: AniBox wandelt den Ton unterwegs um. Probier einen Sprung."
+   ]
+  },
+  {
+   "id": "t1",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Play on TV",
+   "android": "",
+   "en": [
+    "CastApp TV: the right tracks",
+    "The full subtitle track shows (not Signs & Songs), and a dual-audio file plays your language."
+   ],
+   "de": [
+    "CastApp TV: die richtigen Spuren",
+    "Die volle Untertitelspur erscheint (nicht Signs & Songs), und eine Datei mit zwei Tonspuren spielt deine Sprache."
+   ]
+  },
+  {
+   "id": "t2",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Play on TV",
+   "android": "",
+   "en": [
+    "CastApp TV: Skip and reasons",
+    "Skip opening works on the TV, and a file it can't play shows the TV's reason here."
+   ],
+   "de": [
+    "CastApp TV: Überspringen und Gründe",
+    "Vorspann überspringen klappt am Fernseher, und eine Datei, die er nicht kann, zeigt hier den Grund."
+   ]
+  },
+  {
+   "id": "t3",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Play on TV",
+   "android": "",
+   "en": [
+    "LG TV: an MKV and an Internet Archive video",
+    "Both should start on the LG TV."
+   ],
+   "de": [
+    "LG-Fernseher: eine MKV und ein Internet-Archive-Video",
+    "Beide sollten am LG-Fernseher starten."
+   ]
+  },
+  {
+   "id": "t4",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Play on TV",
+   "android": "",
+   "en": [
+    "Chromecast: a converted episode",
+    "It plays; note whether the log says “trying it as a live stream”."
+   ],
+   "de": [
+    "Chromecast: eine umgewandelte Folge",
+    "Sie läuft; notier, ob das Protokoll „trying it as a live stream“ sagt."
+   ]
+  },
+  {
+   "id": "p7",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:TV check",
+   "android": "",
+   "en": [
+    "TV check for the whole library",
+    "Check every file: it counts what the Shield can't play as is."
+   ],
+   "de": [
+    "TV-Prüfung für die ganze Bibliothek",
+    "Jede Datei prüfen: es zählt, was der Shield nicht direkt abspielen kann."
+   ]
+  },
+  {
+   "id": "p3",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:TV copies",
+   "android": "",
+   "en": [
+    "A TV copy of a Hi10P episode",
+    "Show page → Plays on the TV? → Make TV copies. The copy goes to its own folder."
+   ],
+   "de": [
+    "Eine TV-Kopie einer Hi10P-Folge",
+    "Serienseite → Läuft am Fernseher? → TV-Kopien erstellen. Die Kopie kommt in einen eigenen Ordner."
+   ]
+  },
+  {
+   "id": "n6",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/channels",
+   "android": "",
+   "en": [
+    "Your first channel",
+    "New channel with a time slot, then Watch; N and P switch channels."
+   ],
+   "de": [
+    "Dein erster Sender",
+    "Neuer Sender mit einem Zeitfenster, dann Ansehen; N und P wechseln den Sender."
+   ]
+  },
+  {
+   "id": "n8",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/channels",
+   "android": "",
+   "en": [
+    "Breaks and a retro look",
+    "Add clips, tick them for a channel, switch on breaks. Back to live catches up after a pause."
+   ],
+   "de": [
+    "Pausen und Retro-Look",
+    "Clips hinzufügen, für einen Sender ankreuzen, Pausen einschalten. Zurück zu live holt nach einer Pause auf."
+   ]
+  },
+  {
+   "id": "n7",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "#/channels",
+   "android": "",
+   "en": [
+    "Your channel on the TV",
+    "On TV … → CastApp TV: it switches to the next item on time by itself."
+   ],
+   "de": [
+    "Dein Sender am Fernseher",
+    "Am Fernseher … → CastApp TV: es wechselt pünktlich von selbst zum nächsten Teil."
+   ]
+  },
+  {
+   "id": "u6",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Your Plex library",
+   "android": "",
+   "en": [
+    "Back up Plex",
+    "Back up Plex (with its database file), then Verify. Do it before the Plex steps below."
+   ],
+   "de": [
+    "Plex sichern",
+    "Plex sichern (mit seiner Datenbankdatei), dann Prüfen. Mach es vor den Plex-Schritten unten."
+   ]
+  },
+  {
+   "id": "h1",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Info files (NFO)",
+   "android": "",
+   "en": [
+    "Anime Movies: info files again",
+    "Write info files for Anime Movies, then Show Plex the ready shows for “Anime Movies new”."
+   ],
+   "de": [
+    "Anime Movies: Infodateien neu",
+    "Infodateien für Anime Movies schreiben, dann Plex die fertigen Serien zeigen für „Anime Movies new“."
+   ]
+  },
+  {
+   "id": "h2",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Info files (NFO)",
+   "android": "",
+   "en": [
+    "The 3 shows Plex couldn't refresh",
+    "Show Plex the ready shows again. Note if they still fail."
+   ],
+   "de": [
+    "Die 3 Serien, die Plex nicht aktualisieren konnte",
+    "Plex die fertigen Serien noch mal zeigen. Notier, ob sie noch scheitern."
+   ]
+  },
+  {
+   "id": "h3",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Info files (NFO)",
+   "android": "",
+   "en": [
+    "Optional: only approved shows",
+    "Only approved shows in a new library: unapproved ones stay out until you approve them."
+   ],
+   "de": [
+    "Optional: nur freigegebene Serien",
+    "Nur freigegebene Serien in einer neuen Bibliothek: andere bleiben draußen, bis du sie freigibst."
+   ]
+  },
+  {
+   "id": "p23",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Info files (NFO)",
+   "android": "",
+   "en": [
+    "Plex's posters and episode pictures",
+    "Info files bring the poster Plex shows today, and Copy again brings episode pictures. Try one open test show."
+   ],
+   "de": [
+    "Plex-Poster und Folgenbilder",
+    "Infodateien bringen das Poster, das Plex heute zeigt, und Erneut kopieren die Folgenbilder. Probier eine offene Testserie."
+   ]
+  },
+  {
+   "id": "p19",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Info files (NFO)",
+   "android": "",
+   "en": [
+    "Optional: info files and posters fresh",
+    "Tick Reset: only AniBox's own files are replaced, the old ones go to the bin, Undo brings them back."
+   ],
+   "de": [
+    "Optional: Infodateien und Poster neu",
+    "Zurücksetzen ankreuzen: nur AniBox' eigene Dateien werden ersetzt, die alten kommen in den Papierkorb, Rückgängig holt sie zurück."
+   ]
+  },
+  {
+   "id": "h4",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Watched marks to Plex",
+   "android": "",
+   "en": [
+    "Watched marks into the new libraries",
+    "Pick a new library, look at the preview, apply. It only adds marks; Undo takes them back."
+   ],
+   "de": [
+    "Gesehen-Markierungen in die neuen Bibliotheken",
+    "Neue Bibliothek wählen, Vorschau ansehen, anwenden. Es fügt nur hinzu; Rückgängig nimmt sie zurück."
+   ]
+  },
+  {
+   "id": "h5",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Your Plex library",
+   "android": "",
+   "en": [
+    "FRITZ!Box: Plex at home",
+    "In the FRITZ!Box, add plex.direct to the DNS rebind protection, then Sign in again here."
+   ],
+   "de": [
+    "FRITZ!Box: Plex zu Hause",
+    "In der FRITZ!Box plex.direct zum DNS-Rebind-Schutz hinzufügen, dann hier neu anmelden."
+   ]
+  },
+  {
+   "id": "u4",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Your Plex library",
+   "android": "",
+   "en": [
+    "Optional: Plex and AniBox side by side",
+    "It only reads. Save it as a web page if something looks off."
+   ],
+   "de": [
+    "Optional: Plex und AniBox nebeneinander",
+    "Es liest nur. Speicher es als Webseite, wenn etwas falsch aussieht."
+   ]
+  },
+  {
+   "id": "o1",
+   "on": [
+    "pc"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "settings:Series and movie info (TMDB)",
+   "android": "",
+   "en": [
+    "Optional: a free TMDB key",
+    "Paste the API Read Access Token from themoviedb.org. Never send the key to Claude."
+   ],
+   "de": [
+    "Optional: ein kostenloser TMDB-Schlüssel",
+    "Füg das API Read Access Token von themoviedb.org ein. Schick den Schlüssel nie an Claude."
+   ]
+  },
+  {
+   "id": "o2",
+   "on": [
+    "pc"
+   ],
+   "covers": [
+    "o3"
+   ],
+   "auto": "",
+   "pc": "settings:Series and movie matching (TVmaze, Wikidata)",
+   "android": "",
+   "en": [
+    "Optional: OMDb and Trakt",
+    "A free OMDb key and a Trakt client ID (not the secret) for better series and film matching."
+   ],
+   "de": [
+    "Optional: OMDb und Trakt",
+    "Ein kostenloser OMDb-Schlüssel und eine Trakt-Client-ID (nicht das Geheimnis) für bessere Serien- und Filmzuordnung."
+   ]
+  },
+  {
+   "id": "sk1",
+   "on": [
+    "tv",
+    "phone"
+   ],
+   "covers": [
+    "s1",
+    "a1"
+   ],
+   "auto": "",
+   "pc": "",
+   "android": "settings:ANIBOX",
+   "en": [
+    "Newest AniBox, signed with your own key",
+    "Before 0.28.1? Uninstall once, then install the newest. Later updates come in the app."
+   ],
+   "de": [
+    "Neuestes AniBox mit deinem eigenen Schlüssel",
+    "Vor 0.28.1? Einmal deinstallieren, dann das neueste installieren. Spätere Updates kommen in der App."
+   ]
+  },
+  {
+   "id": "dt2",
+   "on": [
+    "tv"
+   ],
+   "covers": [
+    "s2",
+    "s3",
+    "s26",
+    "s27"
+   ],
+   "auto": "",
+   "pc": "",
+   "android": "settings:LIBRARY",
+   "en": [
+    "Library on this device",
+    "Allow All files access, tick one small library, Scan now. It finishes without freezing the TV."
+   ],
+   "de": [
+    "Bibliothek auf diesem Gerät",
+    "Zugriff auf alle Dateien erlauben, eine kleine Bibliothek ankreuzen, Jetzt einlesen. Es endet, ohne den Fernseher einzufrieren."
+   ]
+  },
+  {
+   "id": "dt3",
+   "on": [
+    "tv"
+   ],
+   "covers": [
+    "s4"
+   ],
+   "auto": "",
+   "pc": "",
+   "android": "library",
+   "en": [
+    "Play two episodes",
+    "A normal and a 10-bit episode with subtitles. Stop, then resume where you stopped."
+   ],
+   "de": [
+    "Zwei Folgen abspielen",
+    "Eine normale und eine 10-Bit-Folge mit Untertiteln. Stopp, dann dort weiter, wo du aufgehört hast."
+   ]
+  },
+  {
+   "id": "s5",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "review",
+   "en": [
+    "Review and locks on the TV",
+    "Up and down picks an entry, OK approves. A lock on a show page reaches the PC."
+   ],
+   "de": [
+    "Prüfen und Sperren am Fernseher",
+    "Hoch und runter wählt einen Eintrag, OK gibt frei. Eine Sperre auf der Serienseite erreicht den PC."
+   ]
+  },
+  {
+   "id": "s6",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "settings:WATCHING",
+   "en": [
+    "Who's watching? and a PIN",
+    "Pick a profile with a PIN and type it with the remote."
+   ],
+   "de": [
+    "Wer schaut? und eine PIN",
+    "Wähl ein Profil mit PIN und tipp sie mit der Fernbedienung ein."
+   ]
+  },
+  {
+   "id": "s7",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "settings:ACCOUNTS",
+   "en": [
+    "Your lists and Plex",
+    "Sign in to MyAnimeList or AniList with the phone (QR), and Plex with a code. Watched marks go both ways."
+   ],
+   "de": [
+    "Deine Listen und Plex",
+    "Bei MyAnimeList oder AniList mit dem Handy anmelden (QR) und bei Plex mit einem Code. Gesehen-Markierungen gehen in beide Richtungen."
+   ]
+  },
+  {
+   "id": "s9",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "settings:SHOWINFO",
+   "en": [
+    "Info files from the Shield: one test show",
+    "Pick one test show, look at the preview, write it, check it in Plex, then It looks right or Undo."
+   ],
+   "de": [
+    "Infodateien vom Shield: eine Testserie",
+    "Eine Testserie wählen, Vorschau ansehen, schreiben, in Plex prüfen, dann Sieht richtig aus oder Rückgängig."
+   ]
+  },
+  {
+   "id": "s10",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "home",
+   "en": [
+    "Home on the TV",
+    "New episodes, pinned collections and statistics. A show page says what's still missing."
+   ],
+   "de": [
+    "Startseite am Fernseher",
+    "Neue Folgen, angeheftete Sammlungen und Statistik. Eine Serienseite zeigt, was noch fehlt."
+   ]
+  },
+  {
+   "id": "s11",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "home",
+   "en": [
+    "Your channel with the PC off",
+    "Your channels keep airing on schedule, with breaks between episodes."
+   ],
+   "de": [
+    "Dein Sender bei ausgeschaltetem PC",
+    "Deine Sender laufen nach Plan weiter, mit Pausen zwischen den Folgen."
+   ]
+  },
+  {
+   "id": "s12",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "settings:WATCHING",
+   "en": [
+    "Subtitles online on the TV",
+    "Type your Jimaku or OpenSubtitles key on the phone (QR), then Find subtitles online in the player."
+   ],
+   "de": [
+    "Untertitel online am Fernseher",
+    "Tipp deinen Jimaku- oder OpenSubtitles-Schlüssel am Handy ein (QR), dann im Player Untertitel online suchen."
+   ]
+  },
+  {
+   "id": "s16",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "settings:SHOWINFO",
+   "en": [
+    "Where to watch on the TV",
+    "Type your TMDB key with the phone (QR). Open on a service starts its TV app at the show."
+   ],
+   "de": [
+    "Wo schauen am Fernseher",
+    "Tipp deinen TMDB-Schlüssel mit dem Handy ein (QR). Öffnen bei einem Dienst startet dessen TV-App bei der Serie."
+   ]
+  },
+  {
+   "id": "s17",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "home",
+   "en": [
+    "Continue watching and voice search",
+    "Stop an episode halfway: it shows in the Shield's Continue watching row. The mic button finds a show by name."
+   ],
+   "de": [
+    "Weiterschauen und Sprachsuche",
+    "Stopp eine Folge in der Mitte: sie erscheint in der Weiterschauen-Reihe des Shield. Die Mikrofon-Taste findet eine Serie per Name."
+   ]
+  },
+  {
+   "id": "s18",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "settings:WATCHING",
+   "en": [
+    "AniSkip and Anime4K on the TV",
+    "Turn both on and watch whether a 1080p episode stutters."
+   ],
+   "de": [
+    "AniSkip und Anime4K am Fernseher",
+    "Schalt beides ein und achte darauf, ob eine 1080p-Folge ruckelt."
+   ]
+  },
+  {
+   "id": "s23",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "settings:WATCHING",
+   "en": [
+    "24 Hz and player Info",
+    "Match the TV to the video's frame rate: the TV shows 23.976 Hz while playing. Info shows the decoder."
+   ],
+   "de": [
+    "24 Hz und Player-Info",
+    "Fernseher an die Bildrate anpassen: der Fernseher zeigt beim Abspielen 23,976 Hz. Info zeigt den Decoder."
+   ]
+  },
+  {
+   "id": "s25",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "library",
+   "en": [
+    "Extras and Shows per library",
+    "A show page has the Extras row; the Library splits shows per library."
+   ],
+   "de": [
+    "Extras und Serien pro Bibliothek",
+    "Eine Serienseite hat die Extras-Reihe; die Bibliothek trennt Serien pro Bibliothek."
+   ]
+  },
+  {
+   "id": "s20",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "library",
+   "en": [
+    "Looks, picking shows, Discover, Movie night",
+    "Your profile's look, long-press to pick shows, History with Undo, Discover and Movie night."
+   ],
+   "de": [
+    "Aussehen, Serien wählen, Entdecken, Filmabend",
+    "Das Aussehen deines Profils, lang drücken zum Auswählen, Verlauf mit Rückgängig, Entdecken und Filmabend."
+   ]
+  },
+  {
+   "id": "s15",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "help",
+   "en": [
+    "Help on the TV",
+    "Move through the topics with the remote; the menu button on Home opens the Home topic."
+   ],
+   "de": [
+    "Hilfe am Fernseher",
+    "Geh mit der Fernbedienung durch die Themen; die Menütaste auf der Startseite öffnet das Startseiten-Thema."
+   ]
+  },
+  {
+   "id": "s13",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "settings:TV",
+   "en": [
+    "Optional: your channel in Plex Live TV",
+    "Show my channels in Plex, Test the tuner, then set it up in Plex Web and watch an episode change."
+   ],
+   "de": [
+    "Optional: dein Sender in Plex Live TV",
+    "Meine Sender in Plex zeigen, Tuner testen, dann in Plex Web einrichten und einen Folgenwechsel ansehen."
+   ]
+  },
+  {
+   "id": "s14",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "settings:TV",
+   "en": [
+    "Optional: subtitles in the picture",
+    "The 10-minute test says whether the Shield is fast enough for Plex Live TV subtitles."
+   ],
+   "de": [
+    "Optional: Untertitel im Bild",
+    "Der 10-Minuten-Test sagt, ob der Shield schnell genug für Untertitel in Plex Live TV ist."
+   ]
+  },
+  {
+   "id": "dt8",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "home",
+   "en": [
+    "Restart the Shield",
+    "Restart it, then play an episode on the phone on mobile data again."
+   ],
+   "de": [
+    "Shield neu starten",
+    "Starte ihn neu, dann spiel am Handy über mobile Daten wieder eine Folge."
+   ]
+  },
+  {
+   "id": "ts1",
+   "on": [
+    "tv",
+    "phone"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "",
+   "en": [
+    "Tailscale on the Shield and the phone",
+    "Install Tailscale from the Play Store on both, with the same account."
+   ],
+   "de": [
+    "Tailscale auf dem Shield und dem Handy",
+    "Installier Tailscale aus dem Play Store auf beiden, mit demselben Konto."
+   ]
+  },
+  {
+   "id": "ts2",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "",
+   "en": [
+    "Tailscale: subnet route",
+    "Tailscale → Settings → Subnet routing → your home network .0/24, then approve it in the admin console."
+   ],
+   "de": [
+    "Tailscale: Subnetz-Route",
+    "Tailscale → Einstellungen → Subnet-Routing → dein Heimnetz .0/24, dann in der Admin-Konsole freigeben."
+   ]
+  },
+  {
+   "id": "ts4",
+   "on": [
+    "tv"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "",
+   "en": [
+    "Tailscale after a restart",
+    "Restart the Shield, wait a minute: Tailscale is back by itself."
+   ],
+   "de": [
+    "Tailscale nach einem Neustart",
+    "Shield neu starten, eine Minute warten: Tailscale ist von selbst wieder da."
+   ]
+  },
+  {
+   "id": "s24",
+   "on": [
+    "tv",
+    "phone"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "settings:DEVICES",
+   "en": [
+    "Sync copies and Share my files",
+    "Tick a library in Share my files: it plays on your other devices. A folder inside a library is refused under Advanced."
+   ],
+   "de": [
+    "Sync-Kopien und Meine Dateien teilen",
+    "Kreuz eine Bibliothek unter Meine Dateien teilen an: sie läuft auf deinen anderen Geräten. Ein Ordner in einer Bibliothek wird unter Erweitert abgelehnt."
+   ]
+  },
+  {
+   "id": "s19",
+   "on": [
+    "tv",
+    "phone"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "settings:WATCHING",
+   "en": [
+    "Two subtitle languages",
+    "Pick a second language, then switch between one and two in the player's subtitle list."
+   ],
+   "de": [
+    "Zwei Untertitelsprachen",
+    "Wähl eine zweite Sprache und wechsle in der Untertitelliste des Players zwischen einer und zwei."
+   ]
+  },
+  {
+   "id": "s21",
+   "on": [
+    "tv",
+    "phone"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "library",
+   "en": [
+    "More like this and Surprise me",
+    "A show page has More like this; Surprise me picks a random show."
+   ],
+   "de": [
+    "Mehr wie das und Überrasch mich",
+    "Eine Serienseite hat Mehr wie das; Überrasch mich wählt eine zufällige Serie."
+   ]
+  },
+  {
+   "id": "dt6",
+   "on": [
+    "phone"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "library",
+   "en": [
+    "Library, playing, watched mark",
+    "The library shows, an episode plays, and its watched mark reaches the PC."
+   ],
+   "de": [
+    "Bibliothek, Abspielen, Gesehen-Markierung",
+    "Die Bibliothek erscheint, eine Folge läuft, und ihre Gesehen-Markierung erreicht den PC."
+   ]
+  },
+  {
+   "id": "a2",
+   "on": [
+    "phone"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "library",
+   "en": [
+    "A Hi10P episode",
+    "Sound, subtitles, seeking and the next episode work."
+   ],
+   "de": [
+    "Eine Hi10P-Folge",
+    "Ton, Untertitel, Springen und die nächste Folge klappen."
+   ]
+  },
+  {
+   "id": "a3",
+   "on": [
+    "phone"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "library",
+   "en": [
+    "Progress both ways",
+    "Stop halfway here: the PC continues at the same place, and the other way round."
+   ],
+   "de": [
+    "Fortschritt in beide Richtungen",
+    "Hier in der Mitte stoppen: der PC macht an derselben Stelle weiter, und umgekehrt."
+   ]
+  },
+  {
+   "id": "dt7",
+   "on": [
+    "phone"
+   ],
+   "covers": [
+    "a9",
+    "ts5"
+   ],
+   "auto": "",
+   "pc": "",
+   "android": "library",
+   "en": [
+    "On mobile data",
+    "Turn off Wi-Fi: the library opens and an episode plays from the Shield."
+   ],
+   "de": [
+    "Über mobile Daten",
+    "WLAN aus: die Bibliothek öffnet sich und eine Folge läuft vom Shield."
+   ]
+  },
+  {
+   "id": "ts6",
+   "on": [
+    "phone"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "settings:DEVICES",
+   "en": [
+    "Home and Tailscale address",
+    "Once at home with Tailscale off and once on mobile data: both connect without typing."
+   ],
+   "de": [
+    "Heim- und Tailscale-Adresse",
+    "Einmal zu Hause ohne Tailscale und einmal über mobile Daten: beide verbinden ohne Eintippen."
+   ]
+  },
+  {
+   "id": "a11",
+   "on": [
+    "phone"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "settings:DEVICES",
+   "en": [
+    "Max devices, key keeper, Plex account",
+    "Max linked devices, This device keeps the keys with Accept, and Link automatically with Plex."
+   ],
+   "de": [
+    "Max. Geräte, Schlüsselhalter, Plex-Konto",
+    "Max. verknüpfte Geräte, Dieses Gerät verwaltet die Schlüssel mit Annehmen, und Automatisch verknüpfen mit Plex."
+   ]
+  },
+  {
+   "id": "a6",
+   "on": [
+    "phone"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "help",
+   "en": [
+    "Help on the phone",
+    "Search a word, open a topic, Take me there. In German too."
+   ],
+   "de": [
+    "Hilfe am Handy",
+    "Ein Wort suchen, ein Thema öffnen, Bring mich hin. Auch auf Deutsch."
+   ]
+  },
+  {
+   "id": "a7",
+   "on": [
+    "phone"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "settings:SHOWINFO",
+   "en": [
+    "Where to watch on the phone",
+    "Open on a service opens its app; search finds shows you don't own."
+   ],
+   "de": [
+    "Wo schauen am Handy",
+    "Öffnen bei einem Dienst öffnet dessen App; die Suche findet Serien, die du nicht hast."
+   ]
+  },
+  {
+   "id": "a8",
+   "on": [
+    "phone"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "settings:WATCHING",
+   "en": [
+    "Smart downloads and new-episode notices",
+    "Smart downloads keeps the next episodes and deletes watched ones; a notice comes for a new episode."
+   ],
+   "de": [
+    "Schlaue Downloads und Hinweise auf neue Folgen",
+    "Schlaue Downloads hält die nächsten Folgen bereit und löscht gesehene; bei einer neuen Folge kommt ein Hinweis."
+   ]
+  },
+  {
+   "id": "a5",
+   "on": [
+    "phone"
+   ],
+   "covers": [],
+   "auto": "",
+   "pc": "",
+   "android": "library",
+   "en": [
+    "Download and play offline",
+    "Download an episode on Wi-Fi, switch on flight mode, play it."
+   ],
+   "de": [
+    "Herunterladen und offline abspielen",
+    "Eine Folge im WLAN herunterladen, Flugmodus an, abspielen."
+   ]
+  }
+ ]
+}

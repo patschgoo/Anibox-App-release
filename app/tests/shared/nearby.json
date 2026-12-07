@@ -1,0 +1,170 @@
+{
+  "codes": [
+    {
+      "id": "abc123",
+      "code": "143157"
+    },
+    {
+      "id": "pc1",
+      "code": "814745"
+    },
+    {
+      "id": "0f3a9c2e7b1d4e56",
+      "code": "759382"
+    },
+    {
+      "id": "SHIELD",
+      "code": "568974"
+    }
+  ],
+  "txt": {
+    "id": "abc123",
+    "kind": "tv",
+    "name": "SHIELD",
+    "ver": "0.33.0",
+    "host": "SHIELD",
+    "share": "External USB drive-1a2b3c4d",
+    "path": "NVIDIA_SHIELD/Anime/AniBox Sync",
+    "addr": "192.0.2.10"
+  },
+  "ids": [
+    {
+      "raw": "ab-12 cd",
+      "clean": "ab12cd"
+    },
+    {
+      "raw": "äb1ü",
+      "clean": "b1"
+    },
+    {
+      "raw": "０１２",
+      "clean": ""
+    }
+  ],
+  "refused": [
+    {
+      "host": "?\\C:",
+      "share": "D"
+    },
+    {
+      "host": "SHIELD",
+      "share": "C:"
+    },
+    {
+      "host": "a\\b",
+      "share": "D"
+    },
+    {
+      "host": "SHIELD",
+      "share": ".."
+    }
+  ],
+  "paths": [
+    {
+      "raw": "x/../NVIDIA_SHIELD/./AniBox Sync",
+      "clean": "x/NVIDIA_SHIELD/AniBox Sync"
+    }
+  ],
+  "longPath": "ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ",
+  "pair": {
+    "secret": "482913",
+    "salt": "5eed5eed",
+    "txt": {
+      "v": "1",
+      "id": "abc123",
+      "kind": "tv",
+      "name": "SHIELD",
+      "ver": "0.35.2",
+      "pv": "5",
+      "host": "SHIELD",
+      "share": "External USB drive-1a2b3c4d",
+      "path": "NVIDIA_SHIELD/Anime",
+      "addr": "192.0.2.10",
+      "salt": "5eed5eed",
+      "pp": "49999"
+    },
+    "canonical": "v3|abc123|tv|SHIELD|SHIELD|External USB drive-1a2b3c4d|NVIDIA_SHIELD/Anime|192.0.2.10||",
+    "key": "c0eb1164e8d2b5ff56b9eb3621ddc249a51fdcdf65946a07e91a3d880e69b29a",
+    "nj": "0123456789abcdef",
+    "nd": "fedcba9876543210",
+    "m1": "48f1072e021ef5b319942e947e52b272",
+    "m2": "17b0f8d1ac05511e472572d2671b5731",
+    "wrong": "482914",
+    "m1Wrong": "123495fdd2ec1ae34a1a88671bd68ae2",
+    "note": "pv=4 (1.69 / 0.41: the TXT says pv=4; m1 and m2 are as in pv=3, AniBox Link's key goes over one-time X25519 keys, see docs/anibox-link.md). pv=3 (1.63.3 / 0.35.2): K = PBKDF2-HMAC-SHA256(code, salt+id, 100000, 32 bytes); canonical v3 = v3|id|kind|name|host|share|path|addr|ts|pc; m1 = HMAC-SHA256(K, 'join|'+nj+'|'+canon) first 32 hex; m2 = HMAC-SHA256(K, 'device|'+nj+'|'+nd+'|'+canon) first 32 hex; one TCP line of JSON each way to the announced port pp: {id,nj,m1} -> {nd,m2} or {err:'code'}; only with pv=3, salt [0-9A-Za-z]{4,32}, pp 1..65535",
+    "oldV2": {
+      "v": "1",
+      "id": "abc123",
+      "kind": "tv",
+      "name": "SHIELD",
+      "ver": "0.35.0",
+      "pv": "2",
+      "host": "SHIELD",
+      "share": "External USB drive-1a2b3c4d",
+      "path": "NVIDIA_SHIELD/Anime",
+      "addr": "192.0.2.10",
+      "salt": "5eed5eed",
+      "proof": "547d5d1e88c1e754"
+    },
+    "closedTxt": {
+      "v": "1",
+      "id": "abc123",
+      "kind": "tv",
+      "name": "SHIELD",
+      "ver": "0.35.2",
+      "pv": "5",
+      "host": "SHIELD",
+      "share": "External USB drive-1a2b3c4d",
+      "path": "NVIDIA_SHIELD/Anime",
+      "addr": "192.0.2.10"
+    },
+    "badPorts": [
+      {
+        "salt": "5eed5eed",
+        "pp": "0"
+      },
+      {
+        "salt": "5eed5eed",
+        "pp": "65536"
+      },
+      {
+        "salt": "5eed5eed",
+        "pp": "12a"
+      },
+      {
+        "salt": "5eed5eed",
+        "pp": "-5"
+      },
+      {
+        "salt": "5e/d5eed",
+        "pp": "49999"
+      },
+      {
+        "salt": "",
+        "pp": "49999"
+      },
+      {
+        "salt": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "pp": "49999"
+      }
+    ]
+  },
+  "unicast_answer_hex": "000084000000000300000000075f616e69626f78045f746370056c6f63616c00000c000100000078002510416e69426f78206f6e20534849454c44075f616e69626f78045f746370056c6f63616c0010416e69426f78206f6e20534849454c44075f616e69626f78045f746370056c6f63616c00001000010000007800a003763d310969643d616263313233076b696e643d74760b6e616d653d534849454c440a7665723d302e33352e320470763d350b686f73743d534849454c442173686172653d45787465726e616c205553422064726976652d316132623363346418706174683d4e56494449415f534849454c442f416e696d650f616464723d3139322e302e322e31300d73616c743d35656564356565640870703d343939393910416e69426f78206f6e20534849454c44075f616e69626f78045f746370056c6f63616c000021000100000078001400000000c1f406534849454c44056c6f63616c00",
+  "unicast_answer_from": "192.0.2.10",
+  "replay": {
+    "txt": {
+      "v": "1",
+      "id": "abc123",
+      "kind": "tv",
+      "name": "SHIELD",
+      "ver": "0.35.2",
+      "pv": "5",
+      "host": "SHIELD",
+      "share": "External USB drive-1a2b3c4d",
+      "path": "NVIDIA_SHIELD/Anime",
+      "salt": "5eed5eed",
+      "pp": "49999"
+    },
+    "from": "192.0.2.66"
+  }
+}

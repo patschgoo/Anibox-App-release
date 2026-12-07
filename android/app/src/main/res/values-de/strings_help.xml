@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_help">Hilfe</string>
+    <string name="help_title">Hilfe</string>
+    <string name="help_button">Hilfe zu dieser Seite</string>
+    <string name="help_for_page">Hilfe zu dieser Seite</string>
+    <string name="help_search">Hilfe durchsuchen</string>
+    <string name="help_good_to_know">Gut zu wissen</string>
+    <string name="help_see_also">Siehe auch</string>
+    <string name="help_take_me">Dorthin</string>
+    <string name="help_all">Alle Hilfethemen</string>
+    <string name="help_new">Neu in %1$s</string>
+    <string name="help_none">Nichts gefunden. Probier andere Wörter.</string>
+    <string name="help_menu_hint">Die Menütaste der Fernbedienung öffnet die Hilfe zu dem Bildschirm, auf dem du bist.</string>
+</resources>

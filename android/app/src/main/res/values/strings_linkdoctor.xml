@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.60.0 (review D1, D2, D4, C2): simpler linking (Use a code, Advanced linking), the Link doctor, Link it on the
+     first screen and the linking steps of the First test. -->
+<resources>
+    <string name="usecode_kicker">Use a code</string>
+    <string name="usecode_note">Type the code your other device shows: 6 digits on the same Wi-Fi, or 12 characters (Link from anywhere) from any network. Or show this device\'s code there.</string>
+    <string name="usecode_link_off">AniBox Link is off on this device. A 6-digit code still links, and switches it on.</string>
+    <string name="usecode_field">Code from your other device</string>
+    <string name="usecode_link">Link</string>
+    <string name="usecode_show">Show this device\'s code</string>
+    <string name="usecode_bad">That isn\'t a code: it has 6 digits, or 12 letters and digits.</string>
+
+    <string name="linkfold_title">Advanced linking</string>
+    <string name="linkfold_note">Key keeper, Max linked devices, Always accept, Tailscale key. All as they come.</string>
+    <string name="linkfold_changed">Key keeper, Max linked devices, Always accept, Tailscale key. Something here is set.</string>
+
+    <string name="doctor_kicker">Check linking</string>
+    <string name="doctor_chip">Link: %1$d of %2$d devices reached</string>
+    <string name="doctor_run">Check linking</string>
+    <string name="doctor_running">Checking…</string>
+    <string name="doctor_all_ok">Everything looks fine.</string>
+    <string name="doctor_first">Fix this first: %1$s</string>
+    <string name="doctor_on_ok">AniBox Link is on.</string>
+    <string name="doctor_on_bad">AniBox Link is off. Turn it on under Devices and link.</string>
+    <string name="doctor_port_ok">The link listens on UDP port %1$s.</string>
+    <string name="doctor_port_bad">The link isn\'t running: no UDP port is open on this device. Turn Link off and on again, or restart AniBox.</string>
+    <string name="doctor_meeting_ok">The meeting point was reached: devices away from home can find this one.</string>
+    <string name="doctor_meeting_bad">The meeting point wasn\'t reached, so devices away from home can\'t find this one. Check the internet connection.</string>
+    <string name="doctor_router_off">No router port asked for (Advanced → Ask the router to open a port). Fine at home and on most networks.</string>
+    <string name="doctor_router_ok">The router opened the port: other devices can reach this one directly.</string>
+    <string name="doctor_router_double">A second router sits in front: open the port on the front router by hand, or leave it (relays help).</string>
+    <string name="doctor_router_bad">The router didn\'t open the port. On a FRITZ!Box tick “Permit independent port sharing” for this device, or leave it (relays help).</string>
+    <string name="doctor_battery_ok">Android lets AniBox run in the background.</string>
+    <string name="doctor_battery_bad">Battery optimization is on for AniBox: Android may stop the link in the background.</string>
+    <string name="doctor_battery_open">Battery settings</string>
+    <string name="doctor_none">No other device is linked yet.</string>
+    <string name="doctor_device_ok">%1$s is reached.</string>
+    <string name="doctor_device_bad">%1$s isn\'t reached right now.</string>
+    <string name="doctor_unreached_hint">A device that isn\'t reached may be off or asleep. On a PC, check that Windows asked about AniBox once and its firewall rule exists (Windows calls the network Private there); on a phone, open AniBox there once.</string>
+
+    <string name="welcome_link_note">Already have AniBox on another device?</string>
+    <string name="welcome_link">Link it</string>
+
+    <string name="first_test_link">Link two devices</string>
+    <string name="first_test_link_do">On both devices open Settings → Devices and link; tap the other device on one and press Accept on the other.</string>
+    <string name="first_test_link_look">both list each other as linked and reached.</string>
+    <string name="first_test_linkcheck">Check linking</string>
+    <string name="first_test_linkcheck_do">Open Settings → Devices and link → Check linking. If a device isn\'t reached: on a phone turn off battery optimization for AniBox; on the PC let Windows Firewall allow AniBox.</string>
+    <string name="first_test_linkcheck_look">“Everything looks fine”, or one clear thing to fix.</string>
+    <string name="first_test_anywhere">Link from anywhere</string>
+    <string name="first_test_anywhere_do">On one device press Link from anywhere; on a phone on mobile data type the 12 characters under Use a code.</string>
+    <string name="first_test_anywhere_look">the two link within a minute.</string>
+</resources>
