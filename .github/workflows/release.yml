@@ -29,7 +29,7 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx3g
     steps:
@@ -48,7 +48,7 @@ jobs:
           java-version: "21"
       - uses: android-actions/setup-android@v3
         with:
-          packages: "platforms;android-37.1 build-tools;37.0.0"
+          packages: "platforms;android-37.1 build-tools;37.0.0 ndk;29.0.14206865 cmake;3.22.1"
       # Reads the Gradle cache that warm-cache.yml saved on main after the last release (an upload branch
       # can't save one the next branch could read).
       - uses: gradle/actions/setup-gradle@v4
