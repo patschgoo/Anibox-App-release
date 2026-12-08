@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.72.0: Korrekturen aus dem Lückencheck vom 7. Dez. -->
+<resources>
+    <string name="gap_cast_failed_title">Der Fernseher konnte eine Folge nicht abspielen</string>
+    <string name="gap_cast_failed">CastApp konnte %1$s nicht abspielen. Die Liste geht mit der nächsten weiter.</string>
+    <string name="gap_cast_convert">Achtung: Der TV-Check des PCs sagt, diese Serie braucht eine TV-Kopie. CastApp TV spielt sie vielleicht nicht ab.</string>
+    <plurals name="gap_cast_type">
+        <item quantity="one">Achtung: %1$d Folge hat einen Dateityp, den CastApp TV nicht öffnen kann (.m2ts, .ogv, .wmv).</item>
+        <item quantity="other">Achtung: %1$d Folgen haben einen Dateityp, den CastApp TV nicht öffnen kann (.m2ts, .ogv, .wmv).</item>
+    </plurals>
+    <string name="gap_plex_away">Unterwegs: über Plex</string>
+    <string name="gap_plex_720">720p</string>
+    <string name="gap_plex_480">480p (weniger Daten)</string>
+    <string name="gap_plex_off">Aus</string>
+    <string name="gap_plex_away_note">Wenn du bei Plex angemeldet bist (Konten und Plex): Mit mobilen Daten, oder wenn die Datei nicht erreichbar ist, läuft die Folge als kleinerer Stream von Plex. Downloads und die eigenen Laufwerke dieses Geräts kommen immer zuerst.</string>
+</resources>

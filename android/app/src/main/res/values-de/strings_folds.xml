@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fold_sum_profiles">Wer schaut, PIN</string>
+    <string name="fold_sum_player">Weiter abspielen, Fortsetzen, Sprungzeit, Ton</string>
+    <string name="fold_sum_langs">Ton- und Untertitelsprachen, Untertitel-Aussehen</string>
+    <string name="fold_sum_skipping">Openings, Endings, Rückblicke, Filler</string>
+    <string name="fold_sum_downloads">Kluge Downloads, Hinweise auf neue Folgen</string>
+    <string name="fold_sum_device">Name dieses Geräts</string>
+    <string name="fold_sum_link">Gerät verbinden, Code eingeben, Verbindung prüfen</string>
+    <string name="fold_sum_linked">Deine verbundenen Geräte, mit Freunden teilen</string>
+    <string name="fold_sum_sharing">Welche Mediatheken deine anderen Geräte bekommen</string>
+    <string name="fold_sum_live">Deine Serien als Sender in Plex</string>
+    <string name="fold_sum_burnin">Untertitel ins Bild gebrannt</string>
+    <string name="fold_sum_party">Freunde fügen Folgen vom Handy hinzu</string>
+    <string name="fold_sum_nfo">Info-Dateien neben den Videos, für Plex</string>
+    <string name="fold_sum_where">Streamingdienste pro Serie</string>
+    <string name="fold_sum_lists">MyAnimeList, AniList, Plex</string>
+    <string name="fold_sum_subs">Wo AniBox nach Untertiteln sucht</string>
+    <string name="fold_sum_look">Hell oder dunkel, Textgröße</string>
+    <string name="fold_sum_about">Datenschutz, Lizenzen</string>
+    <string name="fold_sum_check">Was in deiner Einrichtung fehlt</string>
+    <string name="fold_sum_tests">Laufwerke, Wiedergabe, Netzwerk, online</string>
+    <string name="fold_sum_first">Ein kurzer erster Test</string>
+    <string name="fold_sum_full">Jeder Schritt, ein Bericht</string>
+    <string name="fold_sum_debug">Debug-Infos senden oder kopieren</string>
+    <string name="fold_sum_reset">Wie frisch installiert starten</string>
+    <string name="fold_lib_open">%1$s öffnen</string>
+
+    <string name="clean_kicker">Alte Update-Dateien</string>
+    <string name="clean_note">Update-Dateien, die AniBox geladen hat, und APKs von AniBox oder CastApp im Download-Ordner, die schon installiert sind. Andere Dateien werden nie angefasst.</string>
+    <string name="clean_looking">Suche …</string>
+    <string name="clean_none">Nichts aufzuräumen.</string>
+    <string name="clean_found">%1$s können frei werden</string>
+    <string name="clean_button">Alte Updates aufräumen</string>
+    <string name="clean_done">%1$s frei geworden.</string>
+    <string name="clean_no_access">Erlaube Zugriff auf alle Dateien, damit auch der Download-Ordner geprüft wird.</string>
+</resources>
