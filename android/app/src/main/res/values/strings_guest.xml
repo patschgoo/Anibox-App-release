@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.59.0 (map I57): Share with friends, a shared link for one friend's device. -->
+<resources>
+    <string name="guest_kicker">Share with friends</string>
+    <string name="guest_out_title">Share this device with a friend</string>
+    <string name="guest_out_note">Their device sees only the libraries you tick, not your other devices or settings. They can watch; their watched marks stay theirs. You can remove it any time.</string>
+    <string name="guest_share">Share this device…</string>
+    <string name="guest_pick">What they see: tick the libraries to share.</string>
+    <string name="guest_make">Make a code</string>
+    <string name="guest_code_note">Send this code to your friend. They type it in AniBox under Share with friends → Shared with me. It works for %1$d more minute(s), for one device. Sharing: %2$s.</string>
+    <string name="guest_stop">Stop</string>
+    <string name="guest_joined">%1$s joined. Accept it below.</string>
+    <string name="guest_no_sync">Set up the Sync folder first: what you share comes from there.</string>
+    <string name="guest_no_libs">No libraries yet. Add a folder under Libraries first.</string>
+    <string name="guest_err_libs">Tick at least one library to share.</string>
+    <string name="guest_err_full">You share with 16 devices already. Remove one first.</string>
+    <string name="guest_err_start">Sharing couldn\'t start. Check the connection and try again.</string>
+    <string name="guest_out_list">Shared with friends</string>
+    <string name="guest_none">None yet.</string>
+    <string name="guest_wants">wants to join</string>
+    <string name="guest_reachable">reachable</string>
+    <string name="guest_not_reached">not reached</string>
+    <string name="guest_sees">Sees: %1$s</string>
+    <string name="guest_accept">Accept</string>
+    <string name="guest_decline">Decline</string>
+    <string name="guest_change">Change</string>
+    <string name="guest_remove">Remove</string>
+    <string name="guest_save">Save</string>
+    <string name="guest_change_title">What %1$s sees</string>
+    <string name="guest_remove_text">Stop sharing with %1$s? Their device loses access at once. Your link isn\'t touched.</string>
+    <string name="guest_forget_text">Remove what %1$s shares from this device? To see it again they need to share it once more.</string>
+    <string name="guest_in_title">Shared with me</string>
+    <string name="guest_code_field">Code from a friend</string>
+    <string name="guest_join">Join</string>
+    <string name="guest_scan">Scan the code</string>
+    <string name="guest_scan_note">Point the camera at the code on your friend\'s screen.</string>
+    <string name="guest_looking">Looking for the device that shows this code (up to 2 minutes) …</string>
+    <string name="guest_join_ok">Joined %1$s. It shows up below once they press Accept.</string>
+    <string name="guest_join_notfound">No device showing this code was found. Check the code, and that it\'s still shown there.</string>
+    <string name="guest_join_unreachable">Found the device, but joining didn\'t finish. Try again.</string>
+    <string name="guest_join_cancelled">Stopped.</string>
+    <string name="guest_join_code">That isn\'t a share code.</string>
+    <string name="guest_waiting_accept">waiting for Accept</string>
+    <string name="guest_nothing_yet">Nothing read yet.</string>
+    <string name="guest_open">Open</string>
+    <plurals name="guest_shows">
+        <item quantity="one">%d show</item>
+        <item quantity="other">%d shows</item>
+    </plurals>
+    <plurals name="guest_episodes">
+        <item quantity="one">%d episode</item>
+        <item quantity="other">%d episodes</item>
+    </plurals>
+    <string name="guest_shared_by">Shared by %1$s</string>
+    <string name="guest_shelf_waiting">%1$s hasn\'t pressed Accept yet.</string>
+    <string name="guest_shelf_off">%1$s isn\'t reached right now. This is the list from last time; playing needs their device on.</string>
+    <string name="guest_shelf_gone">This share is gone.</string>
+    <string name="guest_shelf_empty">Nothing shared yet.</string>
+    <string name="guest_all_shows">← All shows</string>
+    <string name="guest_play">Play</string>
+    <string name="guest_play_unreached">The device that shares this isn\'t reached right now. Try again in a minute.</string>
+    <string name="guest_play_failed">This episode didn\'t play. The device that shares it may have gone off.</string>
+    <!-- 0.60.0 (review B3, D10): the Link switch, last connected and an end date per share. -->
+    <string name="guest_link_off">AniBox Link is off, so nothing is shared and friends\' shares aren\'t reached. Turn it on under Devices and link.</string>
+    <string name="guest_ended">ended</string>
+    <string name="guest_seen_now">Connected now</string>
+    <string name="guest_seen_at">Last connected %1$s</string>
+    <string name="guest_seen_never">Not connected yet</string>
+    <string name="guest_ends_never">no end date</string>
+    <string name="guest_ends_on">ends %1$s</string>
+    <string name="guest_ended_on">ended %1$s. Change can extend it.</string>
+    <string name="guest_ends_title">Sharing ends</string>
+    <string name="guest_ends_keep">Keep as it is</string>
+    <string name="guest_ends_none">Never</string>
+    <string name="guest_ends_days">In %1$d days</string>
+    <string name="guest_own_media">Share only videos you own or may share. Passing on bought, rented or recorded anime to friends can be against the law where you live.</string>
+</resources>

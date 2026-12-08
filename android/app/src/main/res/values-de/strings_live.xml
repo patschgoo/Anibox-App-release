@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_kicker">Deine Sender in Plex (Test)</string>
+    <string name="live_intro">AniBox spielt für Plex Live TV den TV-Tuner: Deine Sender und ihr Programm tauchen in jeder Plex-App auf, auch unterwegs. Das Bild geht unverändert raus, nimm also einen Sender mit H.264- oder HEVC-Dateien. Der Ton geht immer als AAC raus: AAC unverändert, alles andere (AC-3, DTS, TrueHD, FLAC, Opus) wird beim Abspielen in AAC-Stereo umgewandelt. Deine Dateien bleiben, wie sie sind.</string>
+    <string name="live_switch">Meine Sender in Plex zeigen</string>
+    <string name="live_off">Aus. Nichts läuft und Plex sieht nichts.</string>
+    <string name="live_starting">Startet …</string>
+    <string name="live_ready">Bereit: %1$d Sender für Plex.</string>
+    <string name="live_watching">Plex schaut gerade (%1$d).</string>
+    <string name="live_error">Konnte nicht starten: %1$s</string>
+    <string name="live_no_address">(die Adresse dieses Geräts)</string>
+    <string name="live_steps_title">In Plex Web auf deinem PC</string>
+    <string name="live_step1">1. Einstellungen → Live TV &amp; DVR → Plex DVR einrichten.</string>
+    <string name="live_step2">2. „Gerät nicht gefunden?“ → %1$s eingeben und verbinden.</string>
+    <string name="live_step3">3. Als Programmführer „XMLTV“ wählen und %1$s eingeben.</string>
+    <string name="live_step4">4. Die Sender angehakt lassen, weiter, dann Live TV in Plex öffnen. Unter Live TV &amp; DVR kannst du ihn jederzeit wieder entfernen.</string>
+    <string name="live_files_note">AniBox läuft dafür im Hintergrund weiter (eine Benachrichtigung zeigt es) und startet nach einem Neustart oder einem Update von AniBox wieder (ab Android 15: wenn du AniBox das nächste Mal öffnest). Nur Geräte in deinem Heimnetz können es ansprechen.</string>
+    <string name="live_events">Was zuletzt passiert ist</string>
+    <string name="live_channel">Sender für Plex</string>
+    <string name="live_running">Deine Sender für Plex</string>
+    <string name="live_running_text">AniBox ist der TV-Tuner für Plex Live TV.</string>
+    <string name="live_test">Tuner testen</string>
+    <string name="live_testing">Teste … (etwa 10 Sekunden)</string>
+    <string name="live_test_note">Fragt den Tuner dieses Geräts, was Plex fragen würde, und sieht sich fünf Sekunden vom Stream des ersten Senders an. Dafür ist kurz einer der zwei Tuner belegt; geändert wird nichts.</string>
+    <string name="live_test_ok">Der Tuner funktioniert: Plex kann ihn finden und der Stream von %1$s ist in Ordnung.</string>
+    <string name="live_test_bad">Der Tuner antwortet, aber der Stream von %1$s ist nicht in Ordnung.</string>
+    <string name="live_test_discover">Der Tuner antwortet unter %1$s nicht (%2$s). Schalte ihn aus und wieder ein.</string>
+    <string name="live_test_lineup">Der Tuner antwortet, aber seine Senderliste lässt sich nicht lesen (%1$s).</string>
+    <string name="live_test_none">Der Tuner funktioniert, aber es gibt noch keine Sender. Leg einen in AniBox auf dem PC an.</string>
+    <string name="live_test_busy">Beide Tuner sind gerade belegt (Plex schaut oder nimmt auf). Teste noch mal, wenn einer frei ist.</string>
+    <string name="live_test_stream">Die Senderliste passt, aber von %1$s kam kein Stream (%2$s).</string>
+    <string name="live_test_found">Plex findet ihn unter %1$s · %2$d Sender</string>
+    <string name="live_test_picture">Bild: %1$s %2$s · Ton: %3$s · %4$s Mbit/s</string>
+    <string name="live_test_no_picture">kein Bild in fünf Sekunden</string>
+    <string name="live_test_no_sound">kein Ton</string>
+    <string name="live_test_clock_ok">Takt gleichmäßig (höchstens alle %1$d ms) · keine Pakete fehlen · erste Daten nach %2$d ms</string>
+    <string name="live_test_clock_bad">Takt: längste Pause %1$d ms, %2$d Sprünge zurück · %3$d Pakete fehlen · erste Daten nach %4$d ms</string>
+    <string name="live_plex_elsewhere">Plex auf einem anderen Gerät</string>
+    <string name="live_plex_elsewhere_note">Der Tuner antwortet nur Plex auf diesem Gerät. Läuft dein Plex-Server auf einem anderen Computer, gib hier seine Adresse ein.</string>
+</resources>
