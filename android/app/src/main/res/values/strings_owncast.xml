@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owncast_pick_title">Play on which TV?</string>
+    <string name="owncast_chromecast">Chromecast</string>
+    <string name="owncast_looking">Looking for TVs with Chromecast on this network …</string>
+    <string name="owncast_looking_more">Still looking for more …</string>
+    <string name="owncast_through_castapp">Through CastApp</string>
+    <string name="owncast_through_castapp_note">CastApp TV, other TVs and CastApp\'s own controls</string>
+    <string name="owncast_starting">Starting on %1$s …</string>
+    <string name="owncast_burn">Burn styled subtitles into the picture on Chromecasts</string>
+    <string name="owncast_burn_note">Anime subtitles with their own fonts and colours, and subtitles inside the file, look as made. Off: plain text in your subtitle look, and this device works less.</string>
+    <string name="settings_seek_previews">Seek previews</string>
+    <string name="settings_seek_previews_note">A small picture of the episode over the bar while you drag it.</string>
+</resources>
