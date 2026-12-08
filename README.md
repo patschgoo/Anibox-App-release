@@ -13,4 +13,5 @@ released APK is not debuggable.
 
 Each release also holds the app's source as a zip: AniBox for Android contains
 [libmpv](https://github.com/jarnedemeulemeester/libmpv-android) (GPL-3.0-or-later), so the app as a whole
-is distributed under GPL-3.0-or-later.
+is distributed under GPL-3.0-or-later. Since 0.77.0 it also contains
+[whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT) for subtitles made from speech on the device.
