@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_nets_title">Heimnetzwerke</string>
+    <string name="home_nets_at_home">Dieses Netzwerk ist Zuhause: Teilen ist an.</string>
+    <string name="home_nets_paused">Pausiert: Das ist keines deiner Heimnetzwerke. „Meine Dateien teilen“ und die Party-Seite warten (Tailscale geht weiter).</string>
+    <string name="home_nets_for_now">Vorerst Zuhause: endet in %1$s.</string>
+    <string name="home_nets_this_is_home">Das ist Zuhause</string>
+    <string name="home_nets_hour">1 Stunde Zuhause</string>
+    <string name="home_nets_today">Bis heute Nacht Zuhause</string>
+    <string name="home_nets_3days">3 Tage Zuhause</string>
+    <string name="home_nets_end">Jetzt beenden</string>
+    <string name="home_nets_none">Noch keine.</string>
+    <string name="home_nets_here">dieses Netzwerk</string>
+    <string name="home_nets_remove_title">%1$s entfernen?</string>
+    <string name="home_nets_remove_text">Solange du darin bist, pausiert das Teilen, bis du es wieder als Zuhause markierst.</string>
+</resources>

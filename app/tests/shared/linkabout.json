@@ -1,0 +1,542 @@
+{
+ "about": "AniBox Link ABOUT frame (F_ABOUT = 8; PC 1.82.0, Android 0.52.0, map I50): compact JSON (no spaces, ASCII), libraries left out from the end until the body fits max bytes and counted in more; names cleaned to 40 characters (control characters out, trimmed), the Sync folder place to 120; empty names dropped, negative shows 0. expect null = not even the frame without libraries fits. size = the body's bytes. Cases use only ASCII and no slash so both JSON writers give the same bytes. lines: how the device list shows an ABOUT (PC linknet.about_line); \"\" = never sent: show \"Update AniBox there to see its libraries.\".",
+ "encode": [
+  {
+   "why": "everything fits",
+   "libs": [
+    [
+     "Anime",
+     812
+    ],
+    [
+     "Movies",
+     40
+    ],
+    [
+     "OVA's",
+     12
+    ]
+   ],
+   "sync": "D:\\AniBox Sync",
+   "t": 1764720000,
+   "max": 1145,
+   "expect": {
+    "kept": [
+     [
+      "Anime",
+      812
+     ],
+     [
+      "Movies",
+      40
+     ],
+     [
+      "OVA's",
+      12
+     ]
+    ],
+    "more": 0,
+    "sync": "D:\\AniBox Sync",
+    "size": 130
+   }
+  },
+  {
+   "why": "trimmed from the end, counted in more",
+   "libs": [
+    [
+     "Library 01 with a long name",
+     10
+    ],
+    [
+     "Library 02 with a long name",
+     20
+    ],
+    [
+     "Library 03 with a long name",
+     30
+    ],
+    [
+     "Library 04 with a long name",
+     40
+    ],
+    [
+     "Library 05 with a long name",
+     50
+    ],
+    [
+     "Library 06 with a long name",
+     60
+    ],
+    [
+     "Library 07 with a long name",
+     70
+    ],
+    [
+     "Library 08 with a long name",
+     80
+    ],
+    [
+     "Library 09 with a long name",
+     90
+    ],
+    [
+     "Library 10 with a long name",
+     100
+    ],
+    [
+     "Library 11 with a long name",
+     110
+    ],
+    [
+     "Library 12 with a long name",
+     120
+    ],
+    [
+     "Library 13 with a long name",
+     130
+    ],
+    [
+     "Library 14 with a long name",
+     140
+    ],
+    [
+     "Library 15 with a long name",
+     150
+    ],
+    [
+     "Library 16 with a long name",
+     160
+    ],
+    [
+     "Library 17 with a long name",
+     170
+    ],
+    [
+     "Library 18 with a long name",
+     180
+    ],
+    [
+     "Library 19 with a long name",
+     190
+    ],
+    [
+     "Library 20 with a long name",
+     200
+    ],
+    [
+     "Library 21 with a long name",
+     210
+    ],
+    [
+     "Library 22 with a long name",
+     220
+    ],
+    [
+     "Library 23 with a long name",
+     230
+    ],
+    [
+     "Library 24 with a long name",
+     240
+    ],
+    [
+     "Library 25 with a long name",
+     250
+    ],
+    [
+     "Library 26 with a long name",
+     260
+    ],
+    [
+     "Library 27 with a long name",
+     270
+    ],
+    [
+     "Library 28 with a long name",
+     280
+    ],
+    [
+     "Library 29 with a long name",
+     290
+    ],
+    [
+     "Library 30 with a long name",
+     300
+    ],
+    [
+     "Library 31 with a long name",
+     310
+    ],
+    [
+     "Library 32 with a long name",
+     320
+    ],
+    [
+     "Library 33 with a long name",
+     330
+    ],
+    [
+     "Library 34 with a long name",
+     340
+    ],
+    [
+     "Library 35 with a long name",
+     350
+    ],
+    [
+     "Library 36 with a long name",
+     360
+    ],
+    [
+     "Library 37 with a long name",
+     370
+    ],
+    [
+     "Library 38 with a long name",
+     380
+    ],
+    [
+     "Library 39 with a long name",
+     390
+    ],
+    [
+     "Library 40 with a long name",
+     400
+    ]
+   ],
+   "sync": "Internal storage\\Android\\data\\AniBox Sync",
+   "t": 1764720000,
+   "max": 1145,
+   "expect": {
+    "kept": [
+     [
+      "Library 01 with a long name",
+      10
+     ],
+     [
+      "Library 02 with a long name",
+      20
+     ],
+     [
+      "Library 03 with a long name",
+      30
+     ],
+     [
+      "Library 04 with a long name",
+      40
+     ],
+     [
+      "Library 05 with a long name",
+      50
+     ],
+     [
+      "Library 06 with a long name",
+      60
+     ],
+     [
+      "Library 07 with a long name",
+      70
+     ],
+     [
+      "Library 08 with a long name",
+      80
+     ],
+     [
+      "Library 09 with a long name",
+      90
+     ],
+     [
+      "Library 10 with a long name",
+      100
+     ],
+     [
+      "Library 11 with a long name",
+      110
+     ],
+     [
+      "Library 12 with a long name",
+      120
+     ],
+     [
+      "Library 13 with a long name",
+      130
+     ],
+     [
+      "Library 14 with a long name",
+      140
+     ],
+     [
+      "Library 15 with a long name",
+      150
+     ],
+     [
+      "Library 16 with a long name",
+      160
+     ],
+     [
+      "Library 17 with a long name",
+      170
+     ],
+     [
+      "Library 18 with a long name",
+      180
+     ],
+     [
+      "Library 19 with a long name",
+      190
+     ],
+     [
+      "Library 20 with a long name",
+      200
+     ],
+     [
+      "Library 21 with a long name",
+      210
+     ],
+     [
+      "Library 22 with a long name",
+      220
+     ],
+     [
+      "Library 23 with a long name",
+      230
+     ],
+     [
+      "Library 24 with a long name",
+      240
+     ]
+    ],
+    "more": 16,
+    "sync": "Internal storage\\Android\\data\\AniBox Sync",
+    "size": 1142
+   }
+  },
+  {
+   "why": "small packet",
+   "libs": [
+    [
+     "Anime",
+     812
+    ],
+    [
+     "Movies",
+     40
+    ],
+    [
+     "OVA's",
+     12
+    ]
+   ],
+   "sync": "\\\\SHIELD\\Drive\\AniBox Sync",
+   "t": 1764720000,
+   "max": 120,
+   "expect": {
+    "kept": [
+     [
+      "Anime",
+      812
+     ]
+    ],
+    "more": 2,
+    "sync": "\\\\SHIELD\\Drive\\AniBox Sync",
+    "size": 102
+   }
+  },
+  {
+   "why": "no library fits",
+   "libs": [
+    [
+     "Anime",
+     812
+    ]
+   ],
+   "sync": "D:\\AniBox Sync",
+   "t": 1764720000,
+   "max": 70,
+   "expect": {
+    "kept": [],
+    "more": 1,
+    "sync": "D:\\AniBox Sync",
+    "size": 66
+   }
+  },
+  {
+   "why": "nothing fits",
+   "libs": [
+    [
+     "Anime",
+     812
+    ]
+   ],
+   "sync": "D:\\AniBox Sync",
+   "t": 1764720000,
+   "max": 20,
+   "expect": null
+  },
+  {
+   "why": "names cut at 40, sync at 120, empty names dropped, negative shows 0",
+   "libs": [
+    [
+     "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     3
+    ],
+    [
+     "  ",
+     9
+    ],
+    [
+     "Movies",
+     -4
+    ]
+   ],
+   "sync": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+   "t": 1764720000,
+   "max": 1145,
+   "expect": {
+    "kept": [
+     [
+      "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      3
+     ],
+     [
+      "Movies",
+      0
+     ]
+    ],
+    "more": 0,
+    "sync": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+    "size": 246
+   }
+  },
+  {
+   "why": "control characters out and trimmed",
+   "libs": [
+    [
+     "  Anime\tTV \u0001 ",
+     2
+    ]
+   ],
+   "sync": " D:\\AniBox Sync\n",
+   "t": 1764720000,
+   "max": 1145,
+   "expect": {
+    "kept": [
+     [
+      "AnimeTV",
+      2
+     ]
+    ],
+    "more": 0,
+    "sync": "D:\\AniBox Sync",
+    "size": 87
+   }
+  }
+ ],
+ "parse": [
+  {
+   "body": "{\"v\":1,\"t\":1764720000,\"libs\":[{\"n\":\"Anime\",\"s\":812},{\"n\":\"Movies\",\"s\":40}],\"more\":2,\"sync\":\"D:\\\\AniBox Sync\"}",
+   "expect": {
+    "t": 1764720000,
+    "libs": [
+     [
+      "Anime",
+      812
+     ],
+     [
+      "Movies",
+      40
+     ]
+    ],
+    "more": 2,
+    "sync": "D:\\AniBox Sync"
+   }
+  },
+  {
+   "body": "{\"v\":2,\"t\":5,\"libs\":[{\"n\":\"\",\"s\":1},{\"n\":\"X\",\"s\":-3},{\"s\":4}],\"sync\":\"\",\"extra\":true}",
+   "expect": {
+    "t": 5,
+    "libs": [
+     [
+      "X",
+      0
+     ]
+    ],
+    "more": 0,
+    "sync": ""
+   }
+  },
+  {
+   "body": "{\"v\":1}",
+   "expect": {
+    "t": 0,
+    "libs": [],
+    "more": 0,
+    "sync": ""
+   }
+  },
+  {
+   "body": "{\"v\":0,\"libs\":[]}",
+   "expect": null
+  },
+  {
+   "body": "{\"libs\":[]}",
+   "expect": null
+  },
+  {
+   "body": "not json",
+   "expect": null
+  }
+ ],
+ "lines": [
+  {
+   "about": {
+    "libs": [
+     {
+      "n": "Anime",
+      "s": 812
+     },
+     {
+      "n": "Movies",
+      "s": 40
+     }
+    ],
+    "more": 2,
+    "sync": "D:\\AniBox Sync"
+   },
+   "line": "Libraries: Anime (812 shows), Movies (40) +2 more · Sync folder: D:\\AniBox Sync"
+  },
+  {
+   "about": {
+    "libs": [
+     {
+      "n": "Anime",
+      "s": 1
+     }
+    ],
+    "more": 0,
+    "sync": "Internal storage/AniBox Sync"
+   },
+   "line": "Libraries: Anime (1 show) · Sync folder: Internal storage/AniBox Sync"
+  },
+  {
+   "about": {
+    "libs": [],
+    "more": 3,
+    "sync": ""
+   },
+   "line": "Libraries: +3 more · Sync folder: none"
+  },
+  {
+   "about": {
+    "libs": [],
+    "more": 0,
+    "sync": ""
+   },
+   "line": "Libraries: none · Sync folder: none"
+  },
+  {
+   "about": null,
+   "line": ""
+  }
+ ]
+}
