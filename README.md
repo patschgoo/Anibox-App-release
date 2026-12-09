@@ -8,7 +8,7 @@ progress shared with AniBox on the PC.
 same file with its version in the name, e.g. `AniBox-0.48.0.apk`, on the
 [Releases page](https://github.com/patschgoo/Anibox-App-release/releases).
 
-Signed with the owner's own key since 0.28.1, so updates install over the app you have. Since 0.60.0 the
+Signed with the owner's own key since 0.28.1, so updates install over the app you have. Since 0.83.0 the app updates itself in the background (Android 12 and newer without a question; on Android 11, like the Shield, Android asks once when AniBox opens). Since 0.60.0 the
 released APK is not debuggable.
 
 Each release also holds the app's source as a zip: AniBox for Android contains
