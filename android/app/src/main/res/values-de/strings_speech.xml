@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.77.0: subtitles made from speech on this device (whisper.cpp). -->
+<resources>
+    <string name="speech_row">Untertitel aus Sprache machen …</string>
+    <string name="speech_title">Untertitel aus Sprache</string>
+    <string name="speech_intro">Dieses Gerät hört sich die Folge an und schreibt Untertitel. Nichts wird online geschickt; das Sprachmodell wird einmal geladen. Eine Folge mit 24 Minuten dauert etwa 5 bis 20 Minuten.</string>
+    <string name="speech_model">Modell</string>
+    <string name="speech_model_base">Schnell (60 MB)</string>
+    <string name="speech_model_small">Besser (190 MB, etwa 3x langsamer)</string>
+    <string name="speech_language">Sprache</string>
+    <string name="speech_language_spoken">Wie gesprochen</string>
+    <string name="speech_language_english">Englisch (übersetzt)</string>
+    <string name="speech_start">Starten</string>
+    <string name="speech_stop">Stoppen</string>
+    <string name="speech_note_downloading">Sprachmodell wird geladen …</string>
+    <string name="speech_note_listening">Untertitel aus Sprache werden gemacht …</string>
+    <string name="speech_keeps_going">Es läuft weiter, wenn du dieses Fenster oder den Player schließt.</string>
+    <string name="speech_done">Fertig. Die neuen Untertitel sind an und bleiben bei dieser Folge.</string>
+    <string name="speech_busy_other">Gerade werden Untertitel für %1$s gemacht. Eine Folge nach der anderen.</string>
+    <string name="speech_channel">Untertitel aus Sprache</string>
+    <string name="speech_err_unsupported">Dieses Gerät kann die Spracherkennung nicht ausführen.</string>
+    <string name="speech_err_missing">Das Sprachmodell ist noch nicht geladen.</string>
+    <string name="speech_err_unreadable">Das Sprachmodell konnte nicht gelesen werden. Lade es erneut.</string>
+    <string name="speech_err_failed">Die Spracherkennung ist bei diesem Ton stehen geblieben.</string>
+    <string name="speech_err_download">Das Sprachmodell konnte nicht geladen werden (%1$s).</string>
+    <string name="speech_err_damaged">Das geladene Sprachmodell war beschädigt. Versuch es noch einmal.</string>
+    <string name="speech_err_no_file">Die Datei der Folge war nicht erreichbar.</string>
+    <string name="speech_err_nothing">In dieser Folge wurde keine Sprache gehört.</string>
+    <string name="speech_err_no_sound">Diese Folge hat keine Tonspur.</string>
+    <string name="speech_err_codec">Dieses Gerät kann den Ton der Folge nicht dekodieren (%1$s).</string>
+</resources>
