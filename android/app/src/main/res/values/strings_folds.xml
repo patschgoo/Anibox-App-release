@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.80.0: Settings sections that open and close (Fold.kt), and Tools and fixes → Old update files (UpdateFiles.kt). -->
+<resources>
+    <string name="fold_sum_profiles">Who\'s watching, PIN</string>
+    <string name="fold_sum_player">Autoplay, resume, skip time, sound</string>
+    <string name="fold_sum_langs">Audio and subtitle languages, subtitle look</string>
+    <string name="fold_sum_skipping">Openings, endings, recaps, fillers</string>
+    <string name="fold_sum_downloads">Smart downloads, new episode notices</string>
+    <string name="fold_sum_device">This device\'s name</string>
+    <string name="fold_sum_link">Link a device, use a code, check linking</string>
+    <string name="fold_sum_linked">Your linked devices, share with friends</string>
+    <string name="fold_sum_sharing">Which libraries your other devices get</string>
+    <string name="fold_sum_live">Your shows as channels in Plex</string>
+    <string name="fold_sum_burnin">Subtitles burned into the picture</string>
+    <string name="fold_sum_party">Friends add episodes from their phones</string>
+    <string name="fold_sum_nfo">Info files next to the videos, for Plex</string>
+    <string name="fold_sum_where">Streaming services per show</string>
+    <string name="fold_sum_lists">MyAnimeList, AniList, Plex</string>
+    <string name="fold_sum_subs">Where AniBox looks for subtitles</string>
+    <string name="fold_sum_look">Light or dark, text size</string>
+    <string name="fold_sum_about">Privacy, licences</string>
+    <string name="fold_sum_check">What\'s missing in your setup</string>
+    <string name="fold_sum_tests">Drives, playback, network, online</string>
+    <string name="fold_sum_first">A short first test</string>
+    <string name="fold_sum_full">Every step, one report</string>
+    <string name="fold_sum_debug">Send or copy the debug info</string>
+    <string name="fold_sum_reset">Start like just installed</string>
+    <string name="fold_lib_open">Open %1$s</string>
+
+    <string name="clean_kicker">Old update files</string>
+    <string name="clean_note">Update files AniBox downloaded, and AniBox or CastApp APKs in Download that are already installed. Other files are never touched.</string>
+    <string name="clean_looking">Looking …</string>
+    <string name="clean_none">Nothing to clean up.</string>
+    <string name="clean_found">%1$s can be freed</string>
+    <string name="clean_button">Clean up old updates</string>
+    <string name="clean_done">Freed %1$s.</string>
+    <string name="clean_no_access">Allow all files access to also check the Download folder.</string>
+</resources>
