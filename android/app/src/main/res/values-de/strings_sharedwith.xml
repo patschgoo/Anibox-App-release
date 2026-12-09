@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sw_title">Geteilt mit</string>
+    <string name="sw_note">Wer jede Bibliothek sieht. Nur dieses Gerät: deine anderen Geräte zeigen und spielen sie nicht. Meine Geräte: sie zeigen sie und spielen sie vom Laufwerk oder über AniBox hier, solange es läuft.</string>
+    <string name="sw_here">Nur dieses Gerät</string>
+    <string name="sw_devices">Meine Geräte</string>
+    <string name="sw_friends">Meine Geräte + Freunde</string>
+    <string name="sw_kicker">Teilen</string>
+    <string name="sw_none_own">Dieses Gerät hat keine eigene Bibliothek. Wähle eine unter Einstellungen → Bibliothek.</string>
+    <string name="sw_count">%1$d von %2$d Bibliotheken gehen an deine anderen Geräte. Jede Bibliothek wählt unter Einstellungen → Bibliothek, wer sie sieht.</string>
+    <string name="sw_serving">Deine anderen Geräte spielen sie über AniBox auf diesem Gerät, solange es läuft, zu Hause oder über Tailscale.</string>
+    <string name="sw_change">In der Bibliothek ändern</string>
+    <string name="sw_line">%1$s: %2$s</string>
+    <string name="pf_drive">Spielt vom Laufwerk von %1$s</string>
+    <string name="pf_device">Spielt von %1$s (AniBox muss dort offen sein)</string>
+    <string name="pf_here">Spielt von diesem Gerät</string>
+    <string name="pf_downloaded">Spielt aus deinen Downloads</string>
+    <string name="pf_off">Hier nicht abspielbar: %1$s antwortet nicht oder teilt es nicht</string>
+    <string name="pf_password">Spielt vom Laufwerk von %1$s, sobald du sein Passwort eingibst</string>
+    <!-- 0.78.0 -->
+    <string name="sw_password">AniBox auf deinen anderen Geräten lässt Bibliotheken aus, die auf diesem Gerät bleiben, auch mit dem Laufwerkspasswort. Das Passwort selbst öffnet aber weiter jedes Laufwerk in einem Dateimanager. Um das auch zu schließen, schalte in den Speicher-Einstellungen dieses Geräts „Dateien über lokales Netzwerk übertragen“ aus: deine Geräte spielen die geteilten Bibliotheken dann über AniBox hier.</string>
+</resources>
