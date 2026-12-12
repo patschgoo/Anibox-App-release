@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.69.0 (map I62): the tidy-up of the show pages and the Mediathek -->
+<resources>
+    <string name="tidy_anilist">AniList</string>
+    <string name="tidy_mal">MyAnimeList</string>
+    <string name="tidy_no_browser">Nothing on this device opens web pages. Open %1$s on your phone or PC.</string>
+    <string name="tidy_menu_watched">Mark %1$s watched</string>
+    <string name="tidy_menu_hide">Remove from Continue watching</string>
+    <string name="tidy_menu_show">Open the show</string>
+    <string name="tidy_related">Belongs to it</string>
+    <string name="tidy_related_here">You are here</string>
+    <string name="tidy_related_have">In your library</string>
+    <string name="tidy_related_missing">Not on your drives</string>
+    <string name="tidy_type_movie">Film</string>
+    <string name="tidy_type_special">Special</string>
+    <string name="tidy_order_show">Whole watch order (%1$d)</string>
+    <string name="tidy_order_hide">Hide the watch order</string>
+    <string name="tidy_all">All</string>
+    <string name="tidy_all_devices">All devices</string>
+    <string name="tidy_genre">Genre: %1$s</string>
+    <string name="tidy_pick_season">Pick a season</string>
+    <string name="tidy_expand">Open</string>
+    <string name="tidy_collapse">Close</string>
+</resources>

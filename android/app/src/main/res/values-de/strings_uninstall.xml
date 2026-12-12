@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="err_no_sign_in">AniBox hat noch keinen Benutzernamen und kein Passwort für „%1$s“ auf %2$s. Melde dich einmal an.</string>
+    <!-- Link verlassen -->
+    <string name="leave_tell">Meinen verknüpften Geräten sagen, dass sie dieses vergessen</string>
+    <string name="leave_tell_note">Sie bekommen einen neuen Link-Schlüssel ohne dieses Gerät, so kann es nicht von selbst zurück. Geräte, die gerade aus sind, erfahren es von den anderen.</string>
+    <string name="leave_keeper_me">Dieses Gerät verwaltet die Schlüssel. Gib diese Rolle zuerst an ein anderes Gerät ab (dort: Einstellungen → Geräte und Verknüpfung → Erweitert → Dieses Gerät verwaltet die Schlüssel), oder mach weiter, ohne es ihnen zu sagen: Dann führen sie dieses Gerät weiter, bis du es dort entfernst.</string>
+    <string name="leave_busy">Sage es deinen verknüpften Geräten…</string>
+    <string name="leave_told">Link verlassen. Bescheid bekommen: %1$s.</string>
+    <string name="leave_told_none">Link verlassen. Kein verknüpftes Gerät hat geantwortet: Entferne dieses Gerät auf den anderen.</string>
+    <string name="leave_missed">Gerade nicht erreicht: %1$s. Sie erfahren es von den anderen, wenn sie wieder da sind.</string>
+    <string name="leave_via_keeper">Link verlassen. Der Schlüsselverwalter (%1$s) hat dieses Gerät für alle entfernt.</string>
+    <string name="leave_keeper_off">Link hier verlassen, aber der Schlüsselverwalter (%1$s) hat nicht geantwortet: Entferne dieses Gerät dort.</string>
+    <string name="leave_not_told">Link hier verlassen. Niemand hat Bescheid bekommen: Entferne dieses Gerät auf den anderen.</string>
+    <!-- Auf Neuinstallation zurücksetzen -->
+    <string name="reset_tell">Meinen verknüpften Geräten sagen, dass sie dieses vergessen</string>
+    <string name="reset_sync_outside">Dein Sync-Ordner liegt außerhalb des eigenen Speichers von AniBox, in %1$s. Das Zurücksetzen lässt ihn dort, außer du hakst das an.</string>
+    <string name="reset_remove_sync">Diesen AniBox-Sync-Ordner auch entfernen (nur die eigenen Dateien von AniBox darin)</string>
+    <string name="reset_working">Einen Moment… AniBox startet gleich neu.</string>
+    <!-- Immer annehmen mit einem alten Eintrag -->
+    <string name="link_twin_auto">%1$s hat sich von selbst verknüpft (Immer annehmen). Ist es dasselbe Gerät, neu eingerichtet, entferne unten seinen alten Eintrag.</string>
+</resources>

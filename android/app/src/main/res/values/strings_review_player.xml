@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Player texts from the review (0.40.x) -->
+    <string name="rvp_mobile_ask">You\'re on mobile data. This episode is the original file, %1$s, and it all comes over your phone\'s data plan.</string>
+    <string name="rvp_download_failed">The download failed.</string>
+    <string name="rvp_debug_failed">The debug info couldn\'t be made (%1$s).</string>
+    <string name="rvp_mpv_failed">mpv couldn\'t play this file: %1$s</string>
+    <string name="rvp_mpv_said">mpv said: %1$s</string>
+    <string name="rvp_mpv_send">Tap “Send debug info” to send us what happened.</string>
+    <string name="rvp_why_loading">it couldn\'t read the file. Is the Shield still on, and is the file all there?</string>
+    <string name="rvp_why_vo">the picture output didn\'t start on this phone.</string>
+    <string name="rvp_why_ao">the sound output didn\'t start on this phone.</string>
+    <string name="rvp_why_nothing">it found no picture or sound it can play in this file.</string>
+    <string name="rvp_why_format">it doesn\'t know this file type, or the file isn\'t all there.</string>
+    <string name="rvp_why_other">it stopped with an error (%1$s).</string>
+    <string name="rvp_track">Track %1$s</string>
+    <string name="rvp_track_file">file</string>
+    <string name="rvp_track_signs">signs</string>
+    <string name="rvp_setup_share">Send the AniBox setup check</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.56.0 (map I56): find your AniBoxes through Tailscale, and the code under "Other ways to link". -->
+<resources>
+    <string name="tsfind_title">Find my devices through Tailscale</string>
+    <string name="tsfind_note">With a read-only Tailscale key, this device finds your AniBoxes on your Tailscale network by itself, at home or away. Without one, link it from the PC: the PC finds it through Tailscale.</string>
+    <string name="tsfind_using">Using your Tailscale key (%1$s).</string>
+    <string name="tsfind_devices">Tailscale lists %1$d devices.</string>
+    <string name="tsfind_problem_key">Tailscale didn\'t take the key. Make a new one and add it again.</string>
+    <string name="tsfind_problem_reach">Tailscale\'s list couldn\'t be read (no internet?).</string>
+    <string name="tsfind_shared">Devices someone shared into your Tailscale network from theirs are left out.</string>
+    <string name="tsfind_add">Add a Tailscale key</string>
+    <string name="tsfind_forget">Forget the key</string>
+    <string name="tsfind_forget_text">Forget the Tailscale key on this device? Remove it in Tailscale\'s admin page too (Settings → Trust credentials) if you don\'t need it anywhere else.</string>
+    <string name="tsfind_steps">1. Open login.tailscale.com/admin → Settings → Trust credentials.\n2. Press Credential, pick OAuth, and under Devices → Core tick only Read.\n3. Press Generate credential and copy the client ID and the secret (the secret shows only once).\nPasting is easiest on the phone. The Shield doesn\'t need a key: link it from the phone or the PC.</string>
+    <string name="tsfind_id">Client ID</string>
+    <string name="tsfind_secret">Client secret</string>
+    <string name="tsfind_kept">It can only read the list of your Tailscale devices. It\'s kept on this device, encrypted.</string>
+    <string name="tsfind_save">Save</string>
+    <string name="tsfind_err_empty">Paste the client secret (and the client ID) from Tailscale\'s Trust credentials page.</string>
+    <string name="tsfind_err_id">Paste the client ID too: Tailscale shows it next to the secret.</string>
+    <string name="pair_via_ts">through Tailscale</string>
+    <string name="pair_other_ways">Other ways to link</string>
+    <string name="pair_other_ways_note">Type the code another device shows: for one that isn\'t on your Wi-Fi or Tailscale network, or one with an older AniBox.</string>
+</resources>

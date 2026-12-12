@@ -1,0 +1,18 @@
+{
+ "about": "Review LOGIC-001 (12 Dec 2026): episode numbers from file names, the same on the PC (anibox_check.folders.episode_number / half_episode) and on Android (Folders.episodeNumber / halfEpisode). \"Show - 06.5.mkv\" is a half (recap) episode: no regular number, shown as Episode 6.5 after episode 6. \"AAC 5.1\" is sound, not an episode. number = [season, episode] or null; half = [whole, part] or null.",
+ "cases": [
+  {"title": "Show", "file": "Show - 06.5.mkv", "number": null, "half": [6, 5]},
+  {"title": "Show", "file": "Show 06.5.mkv", "number": null, "half": [6, 5]},
+  {"title": "Show", "file": "Show - 13.5v2.mkv", "number": null, "half": [13, 5]},
+  {"title": "Sousou no Frieren", "file": "Sousou no Frieren - 02.5.mkv", "number": null, "half": [2, 5]},
+  {"title": "", "file": "Show - 01.5.mkv", "number": null, "half": [1, 5]},
+  {"title": "Show", "file": "Show - 06.mkv", "number": [1, 6], "half": null},
+  {"title": "", "file": "Show - 06.mkv", "number": [1, 6], "half": null},
+  {"title": "Show", "file": "Show 01v2.mkv", "number": [1, 1], "half": null},
+  {"title": "Show", "file": "Show - 03 AAC 5.1.mkv", "number": [1, 3], "half": null},
+  {"title": "Show", "file": "Show - 03 DDP5.1.mkv", "number": [1, 3], "half": null},
+  {"title": "Show", "file": "Show S01E05.mkv", "number": [1, 5], "half": null},
+  {"title": "Show", "file": "[Group] Show - 05 (1080p) [ABCD1234].mkv", "number": [1, 5], "half": null},
+  {"title": "Show", "file": "Show 01.English.mp4", "number": [1, 1], "half": null}
+ ]
+}

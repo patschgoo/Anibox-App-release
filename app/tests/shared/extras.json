@@ -1,0 +1,305 @@
+{
+ "about": "Shared by app/tests/test_shared_fixtures.py and android ExtrasTest.kt (1.66 / 0.38.0): extras.classify + label, and libsetup.show_of(keep_extras) = Folders.placeOf in library 'Anime'.",
+ "cases": [
+  {
+   "inside": [],
+   "name": "NCOP1.mkv",
+   "show": "Made Up Show",
+   "kind": "op",
+   "label": "Opening 1"
+  },
+  {
+   "inside": [],
+   "name": "Made Up Show - NCED 2 [1080p].mkv",
+   "show": "Made Up Show",
+   "kind": "ed",
+   "label": "Ending 2"
+  },
+  {
+   "inside": [],
+   "name": "Creditless Opening.mkv",
+   "show": "",
+   "kind": "op",
+   "label": "Opening"
+  },
+  {
+   "inside": [],
+   "name": "Clean Ending v2.mkv",
+   "show": "",
+   "kind": "ed",
+   "label": "Ending"
+  },
+  {
+   "inside": [],
+   "name": "Made Up Show - 05 - The Teaser.mkv",
+   "show": "Made Up Show",
+   "kind": null,
+   "label": null
+  },
+  {
+   "inside": [],
+   "name": "Made Up Show PV2.mp4",
+   "show": "Made Up Show",
+   "kind": "trailer",
+   "label": "PV2"
+  },
+  {
+   "inside": [],
+   "name": "Made Up Show CM.mp4",
+   "show": "Made Up Show",
+   "kind": "trailer",
+   "label": "CM"
+  },
+  {
+   "inside": [],
+   "name": "Season 2 Trailer.mkv",
+   "show": "",
+   "kind": "trailer",
+   "label": "Season 2 Trailer"
+  },
+  {
+   "inside": [],
+   "name": "Making of-featurette.mkv",
+   "show": "",
+   "kind": "bonus",
+   "label": "Making of"
+  },
+  {
+   "inside": [],
+   "name": "Big Reveal-trailer.mkv",
+   "show": "",
+   "kind": "trailer",
+   "label": "Big Reveal"
+  },
+  {
+   "inside": [],
+   "name": "Menu 01.mkv",
+   "show": "",
+   "kind": "bonus",
+   "label": "Menu 01"
+  },
+  {
+   "inside": [],
+   "name": "Made Up Show 01.mkv",
+   "show": "Made Up Show",
+   "kind": null,
+   "label": null
+  },
+  {
+   "inside": [],
+   "name": "Made Up Show - S01E03.mkv",
+   "show": "Made Up Show",
+   "kind": null,
+   "label": null
+  },
+  {
+   "inside": [
+    "Extras"
+   ],
+   "name": "Interview with the cast.mkv",
+   "show": "",
+   "kind": "bonus",
+   "label": "Interview with the cast"
+  },
+  {
+   "inside": [
+    "NC"
+   ],
+   "name": "Opening.mkv",
+   "show": "",
+   "kind": "op",
+   "label": "Opening"
+  },
+  {
+   "inside": [
+    "NC"
+   ],
+   "name": "NCED.mkv",
+   "show": "",
+   "kind": "ed",
+   "label": "Ending"
+  },
+  {
+   "inside": [
+    "NCOP"
+   ],
+   "name": "01.mkv",
+   "show": "",
+   "kind": "op",
+   "label": "Opening 1"
+  },
+  {
+   "inside": [
+    "Trailers"
+   ],
+   "name": "Teaser.mkv",
+   "show": "",
+   "kind": "trailer",
+   "label": "Teaser"
+  },
+  {
+   "inside": [
+    "Samples"
+   ],
+   "name": "Sample.mkv",
+   "show": "",
+   "kind": "sample",
+   "label": null
+  },
+  {
+   "inside": [
+    "Season 01"
+   ],
+   "name": "Made Up Show 02.mkv",
+   "show": "Made Up Show",
+   "kind": null,
+   "label": null
+  },
+  {
+   "inside": [
+    "Bonus"
+   ],
+   "name": "[Group] Made Up Show - Textless OP 3 [ABCD1234].mkv",
+   "show": "Made Up Show",
+   "kind": "op",
+   "label": "Opening 3"
+  },
+  {
+   "inside": [],
+   "name": "Promo.mp4",
+   "show": "",
+   "kind": "trailer",
+   "label": "Promo"
+  },
+  {
+   "inside": [],
+   "name": "The Clean Room 04.mkv",
+   "show": "",
+   "kind": null,
+   "label": null
+  },
+  {
+   "inside": [
+    "NC"
+   ],
+   "name": "ED2.mkv",
+   "show": "",
+   "kind": "ed",
+   "label": "Ending 2"
+  },
+  {
+   "inside": [],
+   "name": "S2 PV.mkv",
+   "show": "",
+   "kind": "trailer",
+   "label": "S2 PV"
+  }
+ ],
+ "places": [
+  {
+   "rel": [
+    "Made Up Show",
+    "NCOP",
+    "NCOP1.mkv"
+   ],
+   "mode": "folders",
+   "expect": [
+    "Made Up Show",
+    "NCOP\\NCOP1.mkv",
+    "op"
+   ]
+  },
+  {
+   "rel": [
+    "Made Up Show",
+    "Made Up Show 01.mkv"
+   ],
+   "mode": "folders",
+   "expect": [
+    "Made Up Show",
+    "Made Up Show 01.mkv",
+    ""
+   ]
+  },
+  {
+   "rel": [
+    "Made Up Show",
+    "Made Up Show PV.mkv"
+   ],
+   "mode": "folders",
+   "expect": [
+    "Made Up Show",
+    "Made Up Show PV.mkv",
+    "trailer"
+   ]
+  },
+  {
+   "rel": [
+    "Extras",
+    "Trailer.mkv"
+   ],
+   "mode": "folders",
+   "expect": null
+  },
+  {
+   "rel": [
+    "Made Up Show",
+    "Samples",
+    "Sample.mkv"
+   ],
+   "mode": "folders",
+   "expect": null
+  },
+  {
+   "rel": [
+    "Group",
+    "Made Up Show",
+    "Extras",
+    "Bonus.mkv"
+   ],
+   "mode": "all",
+   "expect": [
+    "Made Up Show",
+    "Extras\\Bonus.mkv",
+    "bonus"
+   ]
+  },
+  {
+   "rel": [
+    "Group",
+    "Made Up Show",
+    "Season 02",
+    "Extras",
+    "NCED.mkv"
+   ],
+   "mode": "all",
+   "expect": [
+    "Made Up Show",
+    "Season 02\\Extras\\NCED.mkv",
+    "ed"
+   ]
+  },
+  {
+   "rel": [
+    "Group",
+    "Made Up Show",
+    "Season 02",
+    "Made Up Show 01.mkv"
+   ],
+   "mode": "all",
+   "expect": [
+    "Made Up Show",
+    "Season 02\\Made Up Show 01.mkv",
+    ""
+   ]
+  },
+  {
+   "rel": [
+    "Extras",
+    "Trailer.mkv"
+   ],
+   "mode": "all",
+   "expect": null
+  }
+ ]
+}

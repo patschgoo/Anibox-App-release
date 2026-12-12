@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uninstall follow-ups (0.54.0 / PC 1.84.0, map I54): an old Sync folder outside this device's storage, not seen for
+     30 days, stop using a key keeper, to-do buttons (ui/CleanResetUi.kt, ui/LinkUi.kt, ui/SettingsScreen.kt) -->
+<resources>
+    <!-- 1. An old Sync folder outside this device's own storage -->
+    <string name="reset_old_sync">Your Sync folder is outside this device\'s own storage: %1$s. A reset leaves it there unless you tick something below.</string>
+    <string name="reset_old_reading">Looking at the Sync folder…</string>
+    <string name="reset_old_unreadable">The Sync folder can\'t be reached now (%1$s). A reset leaves it as it is.</string>
+    <string name="reset_old_entries">Remove this device\'s entries from the Sync folder at %1$s</string>
+    <string name="reset_old_none">This device has no entries of its own there.</string>
+    <string name="reset_old_whole">Remove the whole AniBox Sync folder at %1$s (%2$d files, only AniBox\'s own; anything else in it stays)</string>
+    <string name="reset_old_blocked">The whole folder stays: other devices used copies of it in the last 30 days (%1$s).</string>
+    <string name="reset_old_files">These files are removed:</string>
+    <string name="reset_old_edit">%1$s (only this device\'s entry is taken out)</string>
+    <string name="reset_old_more">… and %1$d more files in %2$s</string>
+    <string name="sync_move_own">Move into this device\'s storage</string>
+    <string name="sync_move_own_note">Other devices that still use the old folder keep their copy; linked devices swap over AniBox Link.</string>
+    <!-- 2. Not seen for 30 days -->
+    <string name="link_stale_notice">%1$s hasn\'t been connected for 30 days. If it was uninstalled, remove it below.</string>
+    <string name="link_stale_hide">Hide</string>
+    <string name="link_stale_row">Not seen since %1$s. Remove it?</string>
+    <!-- 3. Stop using a key keeper -->
+    <string name="drop_button">Stop using %1$s as key keeper</string>
+    <string name="drop_note">Only when %1$s is gone for good (uninstalled, broken). It is removed from the link.</string>
+    <string name="drop_soon">If %1$s is gone for good, you can stop using it as key keeper here once it hasn\'t been connected for 7 days.</string>
+    <string name="drop_title">Stop using %1$s as key keeper?</string>
+    <string name="drop_text">Each of your other linked devices has to accept this on its own screen, with 6 digits to compare. Devices that are off are asked when they\'re back (up to 30 days). Once all have accepted, they get a new link key without %1$s, and no device keeps the keys any more.</string>
+    <string name="drop_yes">Ask my devices</string>
+    <string name="drop_running">Stopping %1$s as key keeper. Your other devices are asked:</string>
+    <string name="drop_waiting">%1$s: waiting, digits %2$s</string>
+    <string name="drop_waiting_off">%1$s: asked when it connects next</string>
+    <string name="drop_accepted">%1$s: accepted</string>
+    <string name="drop_finish">Finish without them</string>
+    <string name="drop_finish_note">Devices that haven\'t accepted yet are removed from the link too and need linking again.</string>
+    <string name="drop_cancel">Take it back</string>
+    <string name="drop_done">Done: no device keeps the keys any more, and the old key keeper was removed from the link.</string>
+    <string name="drop_keeper_here">The key keeper is connected, so it isn\'t gone. Nothing changed.</string>
+    <string name="drop_keeper_here_on">%1$s is connected to the key keeper, so it isn\'t gone. Nothing changed.</string>
+    <string name="drop_declined">%1$s declined. Nothing changed.</string>
+    <string name="drop_expired">Not everyone answered within 30 days. Nothing changed.</string>
+    <string name="drop_cancelled">Taken back. Nothing changed.</string>
+    <string name="drop_ask_title">Stop using %1$s as key keeper?</string>
+    <string name="drop_ask_text">%1$s asks to stop using %2$s as key keeper. Only accept when %2$s is gone for good (uninstalled, broken): it is then removed from the link.</string>
+    <!-- 6. To-do buttons -->
+    <string name="todo_title">Access you gave AniBox elsewhere</string>
+    <string name="todo_note">These open the website, where you take it back. AniBox changes nothing in your accounts.</string>
+    <string name="todo_plex">Plex: Authorized Devices</string>
+    <string name="todo_mal">MyAnimeList: app access</string>
+    <string name="todo_anilist">AniList: app access</string>
+</resources>

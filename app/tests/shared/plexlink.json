@@ -1,0 +1,88 @@
+{
+ "about": "Link by Plex account (PC 1.85 plexlink.py, Android 0.55 net/PlexLink.kt): the same fingerprint, client id and proofs on both sides.",
+ "proof": {
+  "eph_priv_a": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+  "eph_priv_d": "2122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40",
+  "static_priv_a": "4142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60",
+  "static_priv_d": "6162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80",
+  "ea": "07a37cbc142093c8b755dc1b10e86cb426374ad16aa853ed0bdfc0b2b86d1c7c",
+  "ed": "5869aff450549732cbaaed5e5df9b30a6da31cb0e5742bad5ad4a1a768f1a67b",
+  "static_pub_a": "64b101b1d0be5a8704bd078f9895001fc03e8e9f9522f188dd128d9846d48466",
+  "static_pub_d": "244fe3b963e899dd295baffce248d3530f3a9a7479ba063002680ebfe7adad49",
+  "nj": "0123456789abcdef",
+  "nd": "fedcba9876543210",
+  "fp_a": "9ea5bd08e8825773571af945f8f6ff0c",
+  "client_id_a": "anibox-link-9ea5bd08e8825773571af945f8f6ff0c",
+  "pm_a": "522ec3ad7e368a3efcaba95afab028243c8e1369f4442201e81ae4739b7449b8",
+  "pm_d": "63b6e9be141766aa28fde62fc46f77ce82acc03bd6a93409de985a49ef0bca77"
+ },
+ "devices_xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MediaContainer size=\"4\"><Device name=\"AniBox Link\" product=\"AniBox Link\" clientIdentifier=\"anibox-link-9ea5bd08e8825773571af945f8f6ff0c\"/><Device name=\"Plex Web\" product=\"Plex Web\" clientIdentifier=\"abc123\"/><Device name=\"AniBox Link\" product=\"AniBox Link\" clientIdentifier=\"anibox-link-NOTHEX\"/><Device name=\"SHIELD\" product=\"Plex Media Server\" clientIdentifier=\"anibox-link-eceff49a072601f03a0350f2fbf85df0\"><Connection uri=\"http://192.0.2.9:32400\"/></Device></MediaContainer>",
+ "devices_fps": [
+  "9ea5bd08e8825773571af945f8f6ff0c",
+  "eceff49a072601f03a0350f2fbf85df0"
+ ],
+ "main_account": [
+  [
+   {
+    "uuid": "u1",
+    "home": false,
+    "restricted": false
+   },
+   true
+  ],
+  [
+   {
+    "uuid": "u1",
+    "home": true,
+    "homeAdmin": true
+   },
+   true
+  ],
+  [
+   {
+    "uuid": "u1",
+    "home": true,
+    "homeAdmin": false
+   },
+   false
+  ],
+  [
+   {
+    "uuid": "u1",
+    "restricted": true
+   },
+   false
+  ],
+  [
+   {
+    "home": false
+   },
+   false
+  ]
+ ],
+ "should_ask": [
+  [
+   "a1",
+   "b2",
+   true
+  ],
+  [
+   "b2",
+   "a1",
+   false
+  ],
+  [
+   "a1",
+   "a1",
+   false
+  ],
+  [
+   "",
+   "b2",
+   false
+  ]
+ ],
+ "txt": {
+  "fp": "9ea5bd08e8825773571af945f8f6ff0c"
+ }
+}

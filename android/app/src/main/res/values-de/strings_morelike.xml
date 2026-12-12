@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mehr wie das (0.32.0) -->
+<resources>
+    <string name="ml_kicker">Mehr wie das</string>
+    <string name="ml_all">Alle</string>
+    <string name="ml_server">Auf meinem Server</string>
+    <string name="ml_new">Neu für mich</string>
+    <string name="ml_services">Server + meine Dienste</string>
+    <string name="ml_on_service">Bei %1$s</string>
+    <string name="ml_same_genres">Gleiche Genres</string>
+    <string name="ml_none_all">AniList hat noch keine Empfehlungen zu dieser Serie.</string>
+    <string name="ml_none_server">Keine der empfohlenen Serien ist auf deinen Laufwerken.</string>
+    <string name="ml_none_new">Du hast schon alles, was AniList zu dieser Serie empfiehlt.</string>
+    <string name="ml_none_services">Keine der empfohlenen Serien ist auf deinen Laufwerken oder bei deinen Diensten.</string>
+    <string name="ml_services_hint">Schalte „Wo streamen“ in den Einstellungen ein und hake deine Dienste an, dann zählen Serien dort hier auch.</string>
+</resources>

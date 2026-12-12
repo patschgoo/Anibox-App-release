@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Audit PROD-002/003/004 (decisions 1 A, 10 A, 2 A): the Device test (10 steps) and the updates it pauses. -->
+<resources>
+    <string name="device_test_open">Device test (10 steps)</string>
+    <string name="device_test_back">Back to the full test</string>
+    <string name="device_test_intro">The 10 steps that end the feature freeze, in one order. Each step says which device to pick up; a step on another device can be answered here too, so one report holds all ten.</string>
+    <string name="device_test_count">%1$d of %2$d answered · one order across PC, Shield and phone</string>
+    <string name="device_test_tailscale">Away from home: Tailscale first</string>
+    <string name="device_test_tailscale_note">The way from away this test expects. Do these before dt7; the report names the way that was used.</string>
+    <string name="device_test_paused">Test build %1$s: automatic updates wait on this device until dt10 is answered.</string>
+    <string name="device_test_route">Route used: %1$s</string>
+    <string name="update_test_paused">Test build %1$s — updates paused for the device test.</string>
+    <string name="update_test_paused_note">Nothing new installs by itself until dt10 is answered in Tools and fixes → Full test → Device test. Look for an update still works.</string>
+    <string name="update_test_resume">Resume updates</string>
+</resources>

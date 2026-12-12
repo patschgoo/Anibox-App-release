@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dl_save">In Downloads speichern</string>
+    <string name="dl_saved">Gespeichert unter %1$s. Öffne deine Dateien-App → Downloads → AniBox, um sie zu senden.</string>
+    <string name="dl_failed">Konnte nicht in Downloads speichern: %1$s</string>
+</resources>

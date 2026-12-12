@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.31.0: Discover, cast and trailer, watch order (strings_discover.xml) -->
+<resources>
+    <string name="disc_winter">Winter</string>
+    <string name="disc_spring">Frühling</string>
+    <string name="disc_summer">Sommer</string>
+    <string name="disc_fall">Herbst</string>
+    <string name="disc_have">Deins</string>
+    <string name="disc_because_short">Wegen</string>
+    <string name="disc_season_kicker">Neu im %1$s %2$d</string>
+    <string name="disc_for_you">Weil du gesehen hast</string>
+    <string name="disc_open">Mehr unter Entdecken</string>
+    <string name="disc_title">Entdecken</string>
+    <string name="disc_note">Von AniList. Gesendet werden nur die Staffel und die MyAnimeList-Nummern von Serien, die du beendet hast, nichts über deine Bibliothek.</string>
+    <string name="disc_earlier">Früher</string>
+    <string name="disc_later">Später</string>
+    <string name="disc_offline">AniList ist gerade nicht erreichbar.</string>
+    <string name="disc_empty">Für diese Staffel ist noch nichts eingetragen.</string>
+    <string name="disc_year_kicker">Dein %1$d</string>
+    <string name="disc_year_none">In dem Jahr auf diesem Gerät nichts gesehen.</string>
+    <string name="disc_year_total">%1$d Folgen · %2$.1f Stunden · an %3$d Tagen</string>
+    <string name="disc_year_busiest">Am meisten im %1$s</string>
+    <string name="disc_hours">%1$.1f Std.</string>
+    <string name="disc_finished">beendet</string>
+    <string name="disc_cast">Figuren und Stimmen</string>
+    <string name="disc_trailer">Trailer</string>
+    <string name="disc_order_kicker">Reihenfolge</string>
+    <string name="disc_order_next">Als Nächstes: %1$s</string>
+    <string name="disc_order_before">Noch nicht gesehen, von davor: %1$s</string>
+    <string name="disc_order_watched">gesehen</string>
+    <string name="disc_order_partly">angefangen</string>
+    <string name="disc_order_unwatched">deins, nicht gesehen</string>
+    <string name="disc_order_missing">nicht auf deinen Laufwerken</string>
+    <string name="disc_order_optional">optional</string>
+    <string name="disc_order_all">Alle %1$d zeigen</string>
+    <plurals name="disc_year_run">
+        <item quantity="one">längste Serie %1$d Tag</item>
+        <item quantity="other">längste Serie %1$d Tage</item>
+    </plurals>
+</resources>

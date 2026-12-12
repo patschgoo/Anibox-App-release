@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 0.77.0: risk check R10 -->
+    <string name="settings_share_reports">Share reports with my devices</string>
+    <string name="settings_share_reports_note">Debug info and test reports, with the show names in them, go into the Sync folder, so your linked devices (and the PC\'s Test report from all devices) see them. Off: they stay on this device.</string>
+</resources>

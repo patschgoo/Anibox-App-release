@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_second_subs">Also show %1$s at the top</string>
+    <string name="dualsubs_title">Second subtitle language</string>
+    <string name="dualsubs_note">Shown at the top, with the normal subtitles at the bottom, when the episode has it. Switch it off or on in the player\'s subtitle list.</string>
+    <string name="dualsubs_off">Off</string>
+</resources>

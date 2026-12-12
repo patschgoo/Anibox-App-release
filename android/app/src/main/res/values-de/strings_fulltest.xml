@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="full_test_lang">de</string>
+    <string name="full_test_kicker">Ganzer Test</string>
+    <string name="full_test_intro">Jeder Punkt der Checkliste für zu Hause, den dieses Gerät testen kann, als eigener Schritt. Lass zuerst die automatischen Prüfungen laufen, geh dann den Rest mit Bring mich hin durch und sag, wie es lief. Am Ende schick den Bericht.</string>
+    <string name="full_test_auto">Automatische Prüfungen starten</string>
+    <string name="full_test_running">Prüfe … %1$s</string>
+    <string name="full_test_step_setup">Einrichtung prüfen</string>
+    <string name="full_test_step_tests">Gerätetests</string>
+    <string name="full_test_open">Schritte zeigen</string>
+    <string name="full_test_goto">Bring mich hin</string>
+    <string name="full_test_checked">von AniBox geprüft</string>
+    <string name="full_test_automatic">automatisch</string>
+    <plurals name="full_test_problems">
+        <item quantity="one">%1$d Problem</item>
+        <item quantity="other">%1$d Probleme</item>
+    </plurals>
+    <plurals name="full_test_log">
+        <item quantity="one">%1$d Protokollzeile für den Bericht gemerkt</item>
+        <item quantity="other">%1$d Protokollzeilen für den Bericht gemerkt</item>
+    </plurals>
+</resources>

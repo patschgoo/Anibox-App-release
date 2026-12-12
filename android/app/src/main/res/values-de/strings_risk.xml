@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 0.77.0: Risikoprüfung R10 -->
+    <string name="settings_share_reports">Berichte mit meinen Geräten teilen</string>
+    <string name="settings_share_reports_note">Debug-Infos und Testberichte, samt den Seriennamen darin, kommen in den Sync-Ordner, damit deine verbundenen Geräte (und der Testbericht aller Geräte am PC) sie sehen. Aus: Sie bleiben auf diesem Gerät.</string>
+</resources>
