@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.86.0: the kids lock (grown-up PIN to leave Kids, back to Kids by itself, bedtime and daily limit, PIN notes, own PIN) -->
+<resources>
+    <string name="klock_pin_grownup">A grown-up\'s PIN</string>
+    <string name="klock_pin_grownup_note">To leave Kids, enter the PIN of any grown-up.</string>
+    <string name="klock_pin_wait">Too many wrong PINs. Try again in %1$d seconds.</string>
+    <string name="klock_hist_wrong">%1$d wrong PINs</string>
+    <string name="klock_hist_ok">Grown-up PIN used</string>
+    <string name="klock_hist_ok_detail">%1$s → %2$s</string>
+    <string name="klock_hist_more">30 more minutes for %1$s</string>
+    <string name="klock_hist_pin">PIN changed</string>
+    <string name="klock_back_idle">Back to %1$s: nobody used AniBox for 30 minutes.</string>
+    <string name="klock_pin_card">PIN</string>
+    <string name="klock_pin_card_note">Change your PIN here: the old one, then the new one twice. It reaches every linked device.</string>
+    <string name="klock_pin_card_none">No PIN yet. With a PIN, nobody else can open your profile, and a kids profile needs it to switch away.</string>
+    <string name="klock_pin_change">Change my PIN</string>
+    <string name="klock_pin_set">Set a PIN</string>
+    <string name="klock_pin_old">Your current PIN</string>
+    <string name="klock_pin_new">New PIN</string>
+    <string name="klock_pin_new_note">4 to 8 digits.</string>
+    <string name="klock_pin_again">The new PIN again</string>
+    <string name="klock_pin_mismatch">The two didn\'t match. Type the new PIN once more.</string>
+    <string name="klock_pin_easy">Easy to guess</string>
+    <string name="klock_pin_easy_note">PINs like 1234, 0000 or 1212 are the first ones anyone tries. Use it anyway?</string>
+    <string name="klock_pin_easy_keep">Use it</string>
+    <string name="klock_pin_easy_change">Change</string>
+    <string name="klock_pin_done">PIN changed</string>
+    <string name="klock_pin_done_note">The new PIN counts here at once and on your other devices after their next sync.</string>
+    <string name="klock_bedtime_title">Bedtime, %1$s</string>
+    <string name="klock_bedtime_note">No watching from %1$s until 6:00 in the morning.</string>
+    <string name="klock_limit_title">Time\'s up, %1$s</string>
+    <string name="klock_limit_note">That\'s today\'s watching on all your devices. More tomorrow.</string>
+    <string name="klock_more">+30 min with a grown-up\'s PIN</string>
+    <string name="klock_more_title">30 more minutes</string>
+    <string name="klock_more_note">A grown-up types their PIN.</string>
+    <string name="klock_alerts_title">Wrong PINs</string>
+    <string name="klock_alerts_line">%1$d wrong PINs on %2$s, %3$s</string>
+    <string name="klock_alerts_history">See History</string>
+    <string name="klock_tv_blocked">Not now: bedtime or today\'s watching time is used up.</string>
+    <!-- round 2: ask a grown-up for a show (2 A), a kids-only device (1 A) -->
+    <string name="klock_hist_allowed">%1$s allowed for %2$s</string>
+    <string name="klock_hist_allowed_once">%1$s allowed once for %2$s</string>
+    <string name="klock_hist_asked">%1$s asked for %2$s</string>
+    <string name="klock_ask_section">Ask a grown-up</string>
+    <string name="klock_ask_title">Ask a grown-up: %1$s</string>
+    <string name="klock_ask_note">%1$s can\'t watch this yet. A grown-up types their PIN here.</string>
+    <string name="klock_ask_once">Allow once</string>
+    <string name="klock_ask_always">Always</string>
+    <string name="klock_ask_none">No grown-up here?</string>
+    <string name="klock_ask_send">Send the ask to %1$s</string>
+    <string name="klock_ask_sent">Sent. %1$s sees it on their phone or the PC.</string>
+    <string name="klock_asks_title">%1$s asks for a show</string>
+    <string name="klock_asks_line">%1$s would like to watch %2$s.</string>
+    <string name="klock_asks_allow">Allow</string>
+    <string name="klock_asks_no">Not now</string>
+    <string name="klock_start_as">This device starts as</string>
+    <string name="klock_start_as_note">With a kids profile here, only that profile shows when AniBox starts. Hold OK or press long on it to see the grown-ups (their PIN is asked).</string>
+    <string name="klock_start_as_who">Who\'s watching?</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.81.0: openings and endings found by comparing the sound of a show's episodes on this device (SkipFinder). -->
+<resources>
+    <string name="skipfind_switch">Find openings and endings by sound</string>
+    <string name="skipfind_note">For episodes without skip marks: when one starts, this device compares its sound with the episodes next to it and finds the opening and ending they share. Works for dubs and TV recordings. Only at home or from this device\'s own drive; nothing goes online.</string>
+    <string name="skipfind_again">Find them again</string>
+</resources>

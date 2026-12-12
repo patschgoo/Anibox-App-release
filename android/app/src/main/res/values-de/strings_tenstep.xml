@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_test_open">Gerätetest (10 Schritte)</string>
+    <string name="device_test_back">Zurück zum ganzen Test</string>
+    <string name="device_test_intro">Die 10 Schritte, die den Funktionsstopp beenden, in einer Reihenfolge. Jeder Schritt sagt, welches Gerät du nimmst; ein Schritt auf einem anderen Gerät lässt sich auch hier beantworten, so steht alles in einem Bericht.</string>
+    <string name="device_test_count">%1$d von %2$d beantwortet · eine Reihenfolge über PC, Shield und Handy</string>
+    <string name="device_test_tailscale">Unterwegs: zuerst Tailscale</string>
+    <string name="device_test_tailscale_note">Der Weg von unterwegs, den dieser Test erwartet. Mach diese vor dt7; der Bericht nennt den Weg, der genutzt wurde.</string>
+    <string name="device_test_paused">Testversion %1$s: automatische Updates warten auf diesem Gerät, bis dt10 beantwortet ist.</string>
+    <string name="device_test_route">Genutzter Weg: %1$s</string>
+    <string name="update_test_paused">Testversion %1$s — Updates pausiert für den Gerätetest.</string>
+    <string name="update_test_paused_note">Bis dt10 unter Werkzeuge und Lösungen → Ganzer Test → Gerätetest beantwortet ist, installiert sich nichts Neues von selbst. Nach Update suchen geht weiter.</string>
+    <string name="update_test_resume">Updates fortsetzen</string>
+</resources>

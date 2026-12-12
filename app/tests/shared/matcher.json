@@ -1,0 +1,323 @@
+{
+ "about": "Shared by app/tests/test_shared_rules.py (PC: library-check/anibox_check/folders.py TitleMatcher.match + is_certain, MATCHER_VERSION 3) and android MatcherTest.kt (home/Matcher.kt match + isCertain). Review ARC-007/LOGIC-008: a folder gets the same MyAnimeList entry, and the same 'certain' (locks: only certain matches get files added), on the PC and on the Shield. Made-up titles. 'expect' is the entry id or null; 'certain' is is_certain(folder, id) for a found id. The reason text of a miss is not compared (each side words it itself).",
+ "titles": [
+  {
+   "id": "1",
+   "title": "Star Pirates",
+   "type": "TV",
+   "episodes": 24,
+   "year": 2019,
+   "syn": [
+    "Hoshi no Kaizoku"
+   ],
+   "rel": [
+    "2",
+    "3"
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Star Pirates 2nd Season",
+   "type": "TV",
+   "episodes": 12,
+   "year": 2021,
+   "syn": [],
+   "rel": [
+    "1"
+   ]
+  },
+  {
+   "id": "3",
+   "title": "Star Pirates Film: Strong Wind",
+   "type": "MOVIE",
+   "episodes": 1,
+   "year": 2009,
+   "syn": [],
+   "rel": [
+    "1"
+   ]
+  },
+  {
+   "id": "4",
+   "title": "Moon Cat",
+   "type": "TV",
+   "episodes": 12,
+   "year": 2004,
+   "syn": [],
+   "rel": []
+  },
+  {
+   "id": "5",
+   "title": "Moon Cat",
+   "type": "MOVIE",
+   "episodes": 1,
+   "year": 2010,
+   "syn": [],
+   "rel": []
+  },
+  {
+   "id": "6",
+   "title": "Garden Story: Spring Days - The Blooming",
+   "type": "OVA",
+   "episodes": 2,
+   "year": 2015,
+   "syn": [],
+   "rel": []
+  },
+  {
+   "id": "7",
+   "title": "Kaze no Uta (TV)",
+   "type": "TV",
+   "episodes": 26,
+   "year": 2001,
+   "syn": [
+    "Kaze no Uta"
+   ],
+   "rel": []
+  },
+  {
+   "id": "8",
+   "title": "Code Blue Kiseki no Tanjoubi",
+   "type": "OVA",
+   "episodes": 1,
+   "year": 2012,
+   "syn": [],
+   "rel": []
+  },
+  {
+   "id": "9",
+   "title": "Yuru Camp",
+   "type": "TV",
+   "episodes": 12,
+   "year": 2018,
+   "syn": [],
+   "rel": []
+  },
+  {
+   "id": "10",
+   "title": "Yuru Camp♪♪",
+   "type": "TV",
+   "episodes": 12,
+   "year": 2020,
+   "syn": [],
+   "rel": []
+  },
+  {
+   "id": "11",
+   "title": "Café Days",
+   "type": "TV",
+   "episodes": 12,
+   "year": 2016,
+   "syn": [],
+   "rel": []
+  },
+  {
+   "id": "12",
+   "title": "Night Train Special",
+   "type": "SPECIAL",
+   "episodes": 1,
+   "year": 2017,
+   "syn": [],
+   "rel": [
+    "13"
+   ]
+  },
+  {
+   "id": "13",
+   "title": "Night Train",
+   "type": "TV",
+   "episodes": 12,
+   "year": 2016,
+   "syn": [],
+   "rel": [
+    "12"
+   ]
+  },
+  {
+   "id": "14",
+   "title": "Blue Sky (Live)",
+   "type": "TV",
+   "episodes": 10,
+   "year": 2020,
+   "syn": [],
+   "rel": []
+  }
+ ],
+ "cases": [
+  {
+   "folder": "Star Pirates",
+   "library": "Anime",
+   "files": 24,
+   "expect": "1",
+   "certain": true
+  },
+  {
+   "folder": "Star Pirates",
+   "library": "Anime",
+   "files": 30,
+   "expect": "1",
+   "certain": true
+  },
+  {
+   "folder": "Hoshi no Kaizoku",
+   "library": "Anime",
+   "files": 3,
+   "expect": "1",
+   "certain": true
+  },
+  {
+   "folder": "Star Pirates Season 2",
+   "library": "Anime",
+   "files": 12,
+   "expect": "2",
+   "certain": false
+  },
+  {
+   "folder": "Star Pirates 2nd Season",
+   "library": "Anime",
+   "files": 12,
+   "expect": "2",
+   "certain": true
+  },
+  {
+   "folder": "Moon Cat (2010)",
+   "library": "Anime Movies",
+   "files": 1,
+   "expect": "5",
+   "certain": true
+  },
+  {
+   "folder": "Moon Cat (2004)",
+   "library": "Anime",
+   "files": 12,
+   "expect": "4",
+   "certain": true
+  },
+  {
+   "folder": "Moon Cat",
+   "library": "Anime",
+   "files": 12,
+   "expect": "4",
+   "certain": false
+  },
+  {
+   "folder": "Moon Cat",
+   "library": "Anime Movies",
+   "files": 1,
+   "expect": "5",
+   "certain": false
+  },
+  {
+   "folder": "Garden Story Spring Days",
+   "library": "OVA's",
+   "files": 2,
+   "expect": "6",
+   "certain": false
+  },
+  {
+   "folder": "Garden Story - Spring Days - The Blooming",
+   "library": "OVA's",
+   "files": 2,
+   "expect": "6",
+   "certain": true
+  },
+  {
+   "folder": "Kaze no Uta TV",
+   "library": "Anime",
+   "files": 26,
+   "expect": "7",
+   "certain": true
+  },
+  {
+   "folder": "Code Blue Kiseki Tanjoubi",
+   "library": "OVA's",
+   "files": 1,
+   "expect": "8",
+   "certain": false
+  },
+  {
+   "folder": "Yuru Camp",
+   "library": "Anime",
+   "files": 12,
+   "expect": "9",
+   "certain": true
+  },
+  {
+   "folder": "Yuru Camp♪♪",
+   "library": "Anime",
+   "files": 12,
+   "expect": "10",
+   "certain": true
+  },
+  {
+   "folder": "Yuru Camp 01",
+   "library": "Anime",
+   "files": 12,
+   "expect": "9",
+   "certain": false
+  },
+  {
+   "folder": "Star Pirates (1990)",
+   "library": "Anime",
+   "files": 3,
+   "expect": null,
+   "certain": false
+  },
+  {
+   "folder": "Nothing Here",
+   "library": "Anime",
+   "files": 3,
+   "expect": null,
+   "certain": false
+  },
+  {
+   "folder": "[Grp] Star Pirates",
+   "library": "Anime",
+   "files": 3,
+   "expect": "1",
+   "certain": true
+  },
+  {
+   "folder": "Star Pirates Film - Strong Wind",
+   "library": "Anime Movies",
+   "files": 1,
+   "expect": "3",
+   "certain": true
+  },
+  {
+   "folder": "Cafe Days",
+   "library": "Anime",
+   "files": 12,
+   "expect": "11",
+   "certain": true
+  },
+  {
+   "folder": "CAFÉ DAYS",
+   "library": "Anime",
+   "files": 12,
+   "expect": "11",
+   "certain": true
+  },
+  {
+   "folder": "Night Train",
+   "library": "Anime",
+   "files": 12,
+   "expect": "13",
+   "certain": true
+  },
+  {
+   "folder": "Night Train Special",
+   "library": "OVA's",
+   "files": 1,
+   "expect": "12",
+   "certain": true
+  },
+  {
+   "folder": "Blue Sky",
+   "library": "Anime",
+   "files": 10,
+   "expect": null,
+   "certain": false
+  }
+ ]
+}

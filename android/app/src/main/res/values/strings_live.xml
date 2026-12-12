@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_kicker">Your channels in Plex (test)</string>
+    <string name="live_intro">AniBox acts as a TV tuner for Plex Live TV: your channels and their guide show up in every Plex app, also away from home. The picture goes as it is, so use a channel whose files are H.264 or HEVC. The sound always goes out as AAC: AAC as it is, every other kind (AC-3, DTS, TrueHD, FLAC, Opus) is turned into AAC stereo while it plays. Your files stay as they are.</string>
+    <string name="live_switch">Show my channels in Plex</string>
+    <string name="live_off">Off. Nothing runs and Plex sees nothing.</string>
+    <string name="live_starting">Starting …</string>
+    <string name="live_ready">Ready: %1$d channels for Plex.</string>
+    <string name="live_watching">Plex is watching (%1$d).</string>
+    <string name="live_error">Couldn\'t start: %1$s</string>
+    <string name="live_no_address">(this device\'s address)</string>
+    <string name="live_steps_title">In Plex Web on your PC</string>
+    <string name="live_step1">1. Settings → Live TV &amp; DVR → Set up Plex DVR.</string>
+    <string name="live_step2">2. \"Don\'t see your device?\" → type %1$s and Connect.</string>
+    <string name="live_step3">3. As the guide, choose \"XMLTV guide\" and type %1$s.</string>
+    <string name="live_step4">4. Keep the channels ticked, Continue, then open Live TV in Plex. Remove it again under Live TV &amp; DVR any time.</string>
+    <string name="live_files_note">AniBox stays running in the background for this (a notification shows it) and starts again after a restart or an update of AniBox (on Android 15 and later: when you open AniBox the next time). Only devices on your home network can ask it.</string>
+    <string name="live_events">What happened last</string>
+    <string name="live_channel">Channels for Plex</string>
+    <string name="live_running">Your channels for Plex</string>
+    <string name="live_running_text">AniBox is the TV tuner for Plex Live TV.</string>
+    <string name="live_test">Test the tuner</string>
+    <string name="live_testing">Testing … (about 10 seconds)</string>
+    <string name="live_test_note">Asks this device\'s own tuner what Plex would ask and looks at five seconds of the first channel\'s stream. It uses one of the two tuners for that moment and changes nothing.</string>
+    <string name="live_test_ok">The tuner works: Plex can find it and the stream of %1$s is in order.</string>
+    <string name="live_test_bad">The tuner answers, but the stream of %1$s isn\'t in order.</string>
+    <string name="live_test_discover">The tuner doesn\'t answer at %1$s (%2$s). Switch it off and on again.</string>
+    <string name="live_test_lineup">The tuner answers, but its channel list can\'t be read (%1$s).</string>
+    <string name="live_test_none">The tuner works, but there are no channels yet. Make one in AniBox on the PC.</string>
+    <string name="live_test_busy">Both tuners are in use right now (Plex is watching or recording). Test again when one is free.</string>
+    <string name="live_test_stream">The channel list is fine, but no stream came from %1$s (%2$s).</string>
+    <string name="live_test_found">Plex finds it at %1$s · %2$d channels</string>
+    <string name="live_test_picture">Picture: %1$s %2$s · sound: %3$s · %4$s Mbit/s</string>
+    <string name="live_test_no_picture">no picture in five seconds</string>
+    <string name="live_test_no_sound">no sound</string>
+    <string name="live_test_clock_ok">Clock steady (every %1$d ms at most) · no packets missing · first data after %2$d ms</string>
+    <string name="live_test_clock_bad">Clock: longest wait %1$d ms, %2$d steps back · %3$d packets missing · first data after %4$d ms</string>
+    <string name="live_plex_elsewhere">Plex on another device</string>
+    <string name="live_plex_elsewhere_note">The tuner only answers Plex on this device. If your Plex server runs on another computer, type its address here.</string>
+    <string name="live_err_start">The tuner couldn\'t start: %1$s</string>
+</resources>

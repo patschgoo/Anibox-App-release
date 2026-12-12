@@ -1,0 +1,26 @@
+{
+ "about": "1.107 / 0.78.0: show folders another device keeps to itself (a library set to Only this device, shows marked \"only\"), as share name + folder inside the share, lower case. A show this device would list from the same folder (reached with the drive password) is left out. Used by app/tests (sharedwith.private_folders, in_private) and Android (SharedWith.privateFolders, inPrivate). Made-up share names.",
+ "self": "dev-phone1",
+ "library": {
+  "shares": [
+   {"id": "s11111111", "host": "SHIELD", "share": "External USB drive-0000aaaa"},
+   {"id": "s22222222", "host": "192.168.0.20", "share": "External USB drive-0000AAAA"},
+   {"id": "s33333333", "host": "SHIELD", "share": "External USB drive-0000bbbb"}
+  ],
+  "shows": [
+   {"id": "Private\\Secret Show", "library": "Private", "only": "dev-shield1", "by": "home",
+    "episodes": [{"key": "Private\\Secret Show\\Season 01/Secret Show 01.mkv", "share": "s11111111",
+                  "path": "Private/Secret Show/Season 01/Secret Show 01.mkv", "file": "Season 01/Secret Show 01.mkv"}]},
+   {"id": "Mine\\My Own", "library": "Mine", "only": "dev-phone1", "by": "home",
+    "episodes": [{"key": "Mine\\My Own\\My Own 01.mkv", "share": "s33333333", "path": "Mine/My Own/My Own 01.mkv", "file": "My Own 01.mkv"}]}
+  ]
+ },
+ "private": [["external usb drive-0000aaaa", "private/secret show"]],
+ "cases": [
+  {"share": "s22222222", "path": "Private/Secret Show/Secret Show 02.mkv", "hidden": true, "note": "the same folder reached by another host name"},
+  {"share": "s22222222", "path": "PRIVATE/secret show/Season 02/x.mkv", "hidden": true, "note": "case and a season folder don't matter"},
+  {"share": "s11111111", "path": "Private/Secret Show 2/x.mkv", "hidden": false, "note": "a folder whose name only starts the same"},
+  {"share": "s33333333", "path": "Private/Secret Show/x.mkv", "hidden": false, "note": "another drive"},
+  {"share": "s33333333", "path": "Mine/My Own/My Own 02.mkv", "hidden": false, "note": "this device's own Only this device folder"}
+ ]
+}

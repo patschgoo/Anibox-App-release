@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Audit item 6 A: a kids profile has no Settings and no Review on this device. -->
+<resources>
+    <string name="profile_switch">Profil wechseln</string>
+    <string name="profile_kids_no_settings">Das ist ein Kinderprofil: Einstellungen und Prüfen sind für Erwachsene. Um etwas zu ändern, wechsle zu einem Erwachsenenprofil.</string>
+</resources>

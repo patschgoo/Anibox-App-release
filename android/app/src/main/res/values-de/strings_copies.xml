@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kopien des Sync-Ordners (0.36.0, „Jedes Gerät ein Host“, Schritt 1). -->
+<resources>
+    <string name="copies_using_other">Der Sync-Ordner auf %1$s ist nicht erreichbar. Die Kopie auf %2$s wird benutzt.</string>
+    <string name="copies_own_copy">Die eigene Kopie dieses Geräts wird benutzt: Du siehst die Mediathek vom letzten Abgleich; was du schaust, wird gemerkt und später geschickt.</string>
+    <string name="copies_backup">Sicherungskopie auf dem Laufwerk dieses Geräts</string>
+    <string name="copies_backup_note">Der Sync-Ordner liegt auf einem anderen Gerät. AniBox hält eine Kopie davon auf dem ersten Laufwerk dieses Geräts, damit deine Handys die Mediathek auch finden, wenn das andere Gerät aus ist.</string>
+    <string name="copies_known">Bekannte Kopien: %1$s</string>
+    <string name="devices_on">Auf %1$s</string>
+    <string name="devices_off_one">Auf %1$s · gerade aus</string>
+    <string name="devices_group">Läuft jetzt</string>
+    <string name="devices_everything">Alles</string>
+    <string name="devices_plays_now">Nur was jetzt läuft</string>
+    <string name="share_note">Deine anderen Geräte können die Videos aus den Ordnern abspielen, die du auf diesem Gerät wählst, solange AniBox hier offen ist. Nur zu Hause oder über dein Tailscale, mit einem Schlüssel aus dem Sync-Ordner. Es wird nichts geändert.</string>
+    <string name="share_pick_first">Wähle einen Ordner zum Teilen. Du kannst weitere hinzufügen.</string>
+    <string name="share_pick">Ordner wählen</string>
+    <string name="share_remove">Entfernen</string>
+    <string name="share_no_picker">Dieses Gerät hat keine Ordnerauswahl.</string>
+    <string name="share_host_off">%1$s antwortet gerade nicht. Dort muss AniBox offen sein und diese Bibliothek unter „Geteilt mit“ geteilt.</string>
+    <string name="share_note_libraries">Deine anderen Geräte können die Bibliotheken abspielen, die du hier ankreuzt, solange AniBox auf diesem Gerät offen ist. Nur zu Hause oder über dein Tailscale, mit einem Schlüssel aus dem Sync-Ordner. Es wird nichts geändert.</string>
+    <string name="share_libraries_count">%1$d von %2$d Bibliotheken geteilt. Angekreuzte laufen auf deinen anderen Geräten; nicht angekreuzte bleiben nur auf diesem Gerät.</string>
+    <string name="share_no_libraries">Dieses Gerät hat keine eigenen Bibliotheken. Teile einen Ordner unter Erweitert oder füg Bibliotheken unter Bibliothek auf diesem Gerät hinzu.</string>
+    <string name="share_all">Alle teilen</string>
+    <string name="share_none">Keine teilen</string>
+    <string name="share_advanced">Erweitert: einen einzelnen Ordner teilen</string>
+    <string name="share_advanced_title">Erweitert: einzelne Ordner</string>
+    <string name="share_advanced_note">Für Videos, die in keiner Bibliothek sind. Ein Ordner in einer Bibliothek geht hier nicht: kreuz stattdessen die Bibliothek an.</string>
+    <string name="share_in_library">Dieser Ordner gehört zu deiner Bibliothek „%1$s“. Kreuz stattdessen die Bibliothek an.</string>
+    <string name="share_add">Ordner hinzufügen</string>
+    <plurals name="share_count_folders">
+        <item quantity="one">%1$d Video geteilt · Ordner: %2$d</item>
+        <item quantity="other">%1$d Videos geteilt · Ordner: %2$d</item>
+    </plurals>
+</resources>
