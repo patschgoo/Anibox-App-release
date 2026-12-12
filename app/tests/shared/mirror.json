@@ -1,0 +1,28 @@
+{
+  "about": "Journal merges for copies of the Sync folder (1.64; rule for rewritten journals 2026-12-02). Read by app/tests/test_syncmirror.py and the Android app's MirrorTest. Each case: a, b (text, \\n = newline), newer (\"a\" or \"b\": the copy written last, \"a\" when left out) and the merged journal. libraryCases (review RED-003 / DATA-005): library.json \"newer\" (the copy written last) over \"older\": held = it isn't copied (syncmirror.hold_library, Mirror.holdLibrary).",
+  "cases": [
+    {"name": "same", "a": "1\n2\n", "b": "1\n2\n", "merged": "1\n2\n"},
+    {"name": "b is the start of a", "a": "1\n2\n3\n", "b": "1\n", "merged": "1\n2\n3\n"},
+    {"name": "a is the start of b", "a": "1\n", "b": "1\n2\n", "merged": "1\n2\n"},
+    {"name": "a is the start of b, a newer", "a": "1\n", "b": "1\n2\n", "newer": "a", "merged": "1\n2\n"},
+    {"name": "one side empty", "a": "", "b": "1\n", "merged": "1\n"},
+    {"name": "grew from one start: newer's lines, then the older's new ones", "a": "1\n2\n", "b": "1\n3\n4\n", "newer": "b", "merged": "1\n3\n4\n2\n"},
+    {"name": "grew from one start, a newer", "a": "1\n2\n", "b": "1\n3\n4\n", "merged": "1\n2\n3\n4\n"},
+    {"name": "rewritten (compacted): the newer copy wins whole", "a": "3\n1\n", "b": "1\n2\n3\n1\n", "merged": "3\n1\n"},
+    {"name": "rewritten, the older copy is the compacted one", "a": "3\n1\n", "b": "1\n2\n3\n1\n4\n", "newer": "b", "merged": "1\n2\n3\n1\n4\n"},
+    {"name": "cut-off last line is left out", "a": "1\n2\n", "b": "1\n3\n4", "merged": "1\n2\n3\n"},
+    {"name": "blank lines dropped", "a": "1\n\n2\n", "b": "1\n5\n", "merged": "1\n2\n5\n"},
+    {"name": "lines twice in a stay once only if both had them", "a": "s\nx\n", "b": "s\ny\nx\n", "merged": "s\nx\ny\n"}
+  ],
+  "libraryCases": [
+    {"name": "empty over shows: held", "newer": "{\"shows\":[]}", "older": "{\"shows\":[{\"id\":\"s0\"},{\"id\":\"s1\"},{\"id\":\"s2\"}]}", "held": true},
+    {"name": "under half of 20 or more: held", "newer": "{\"shows\":[{\"id\":\"s0\"},{\"id\":\"s1\"},{\"id\":\"s2\"},{\"id\":\"s3\"},{\"id\":\"s4\"},{\"id\":\"s5\"},{\"id\":\"s6\"},{\"id\":\"s7\"},{\"id\":\"s8\"}]}", "older": "{\"shows\":[{\"id\":\"s0\"},{\"id\":\"s1\"},{\"id\":\"s2\"},{\"id\":\"s3\"},{\"id\":\"s4\"},{\"id\":\"s5\"},{\"id\":\"s6\"},{\"id\":\"s7\"},{\"id\":\"s8\"},{\"id\":\"s9\"},{\"id\":\"s10\"},{\"id\":\"s11\"},{\"id\":\"s12\"},{\"id\":\"s13\"},{\"id\":\"s14\"},{\"id\":\"s15\"},{\"id\":\"s16\"},{\"id\":\"s17\"},{\"id\":\"s18\"},{\"id\":\"s19\"}]}", "held": true},
+    {"name": "exactly half: taken", "newer": "{\"shows\":[{\"id\":\"s0\"},{\"id\":\"s1\"},{\"id\":\"s2\"},{\"id\":\"s3\"},{\"id\":\"s4\"},{\"id\":\"s5\"},{\"id\":\"s6\"},{\"id\":\"s7\"},{\"id\":\"s8\"},{\"id\":\"s9\"}]}", "older": "{\"shows\":[{\"id\":\"s0\"},{\"id\":\"s1\"},{\"id\":\"s2\"},{\"id\":\"s3\"},{\"id\":\"s4\"},{\"id\":\"s5\"},{\"id\":\"s6\"},{\"id\":\"s7\"},{\"id\":\"s8\"},{\"id\":\"s9\"},{\"id\":\"s10\"},{\"id\":\"s11\"},{\"id\":\"s12\"},{\"id\":\"s13\"},{\"id\":\"s14\"},{\"id\":\"s15\"},{\"id\":\"s16\"},{\"id\":\"s17\"},{\"id\":\"s18\"},{\"id\":\"s19\"}]}", "held": false},
+    {"name": "a small library getting smaller: taken", "newer": "{\"shows\":[{\"id\":\"s0\"}]}", "older": "{\"shows\":[{\"id\":\"s0\"},{\"id\":\"s1\"},{\"id\":\"s2\"}]}", "held": false},
+    {"name": "0 shows but some left out on purpose (Only this PC): taken", "newer": "{\"shows\":[],\"leftOut\":5}", "older": "{\"shows\":[{\"id\":\"s0\"},{\"id\":\"s1\"},{\"id\":\"s2\"}]}", "held": false},
+    {"name": "left out on purpose counts as there: taken", "newer": "{\"shows\":[{\"id\":\"s0\"},{\"id\":\"s1\"},{\"id\":\"s2\"},{\"id\":\"s3\"},{\"id\":\"s4\"}],\"leftOut\":30}", "older": "{\"shows\":[{\"id\":\"s0\"},{\"id\":\"s1\"},{\"id\":\"s2\"},{\"id\":\"s3\"},{\"id\":\"s4\"},{\"id\":\"s5\"},{\"id\":\"s6\"},{\"id\":\"s7\"},{\"id\":\"s8\"},{\"id\":\"s9\"},{\"id\":\"s10\"},{\"id\":\"s11\"},{\"id\":\"s12\"},{\"id\":\"s13\"},{\"id\":\"s14\"},{\"id\":\"s15\"},{\"id\":\"s16\"},{\"id\":\"s17\"},{\"id\":\"s18\"},{\"id\":\"s19\"},{\"id\":\"s20\"},{\"id\":\"s21\"},{\"id\":\"s22\"},{\"id\":\"s23\"},{\"id\":\"s24\"},{\"id\":\"s25\"},{\"id\":\"s26\"},{\"id\":\"s27\"},{\"id\":\"s28\"},{\"id\":\"s29\"}]}", "held": false},
+    {"name": "not readable over shows: held", "newer": "not json", "older": "{\"shows\":[{\"id\":\"s0\"},{\"id\":\"s1\"},{\"id\":\"s2\"}]}", "held": true},
+    {"name": "both empty: taken", "newer": "{\"shows\":[]}", "older": "{\"shows\":[]}", "held": false},
+    {"name": "grows: taken", "newer": "{\"shows\":[{\"id\":\"s0\"},{\"id\":\"s1\"},{\"id\":\"s2\"},{\"id\":\"s3\"},{\"id\":\"s4\"},{\"id\":\"s5\"},{\"id\":\"s6\"},{\"id\":\"s7\"},{\"id\":\"s8\"},{\"id\":\"s9\"},{\"id\":\"s10\"},{\"id\":\"s11\"},{\"id\":\"s12\"},{\"id\":\"s13\"},{\"id\":\"s14\"},{\"id\":\"s15\"},{\"id\":\"s16\"},{\"id\":\"s17\"},{\"id\":\"s18\"},{\"id\":\"s19\"},{\"id\":\"s20\"},{\"id\":\"s21\"},{\"id\":\"s22\"},{\"id\":\"s23\"},{\"id\":\"s24\"}]}", "older": "{\"shows\":[{\"id\":\"s0\"},{\"id\":\"s1\"},{\"id\":\"s2\"},{\"id\":\"s3\"},{\"id\":\"s4\"},{\"id\":\"s5\"},{\"id\":\"s6\"},{\"id\":\"s7\"},{\"id\":\"s8\"},{\"id\":\"s9\"},{\"id\":\"s10\"},{\"id\":\"s11\"},{\"id\":\"s12\"},{\"id\":\"s13\"},{\"id\":\"s14\"},{\"id\":\"s15\"},{\"id\":\"s16\"},{\"id\":\"s17\"},{\"id\":\"s18\"},{\"id\":\"s19\"}]}", "held": false}
+  ]
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.77.0: subtitles made from speech on this device (whisper.cpp). -->
+<resources>
+    <string name="speech_row">Make subtitles from speech …</string>
+    <string name="speech_title">Subtitles from speech</string>
+    <string name="speech_intro">This device listens to the episode and writes subtitles. Nothing is sent online; the speech model is downloaded once. A 24-minute episode takes about 5 to 20 minutes.</string>
+    <string name="speech_model">Model</string>
+    <string name="speech_model_base">Quick (60 MB)</string>
+    <string name="speech_model_small">Better (190 MB, about 3x slower)</string>
+    <string name="speech_language">Language</string>
+    <string name="speech_language_spoken">As spoken</string>
+    <string name="speech_language_english">English (translated)</string>
+    <string name="speech_start">Start</string>
+    <string name="speech_stop">Stop</string>
+    <string name="speech_note_downloading">Downloading the speech model …</string>
+    <string name="speech_note_listening">Making subtitles from speech …</string>
+    <string name="speech_keeps_going">It keeps going when you close this window or the player.</string>
+    <string name="speech_done">Done. The new subtitles are on and stay with this episode.</string>
+    <string name="speech_busy_other">Subtitles are being made for %1$s. One episode at a time.</string>
+    <string name="speech_channel">Subtitles from speech</string>
+    <string name="speech_err_unsupported">This device can\'t run the speech engine.</string>
+    <string name="speech_err_missing">The speech model isn\'t downloaded yet.</string>
+    <string name="speech_err_unreadable">The speech model couldn\'t be read. Download it again.</string>
+    <string name="speech_err_failed">The speech engine stopped on this sound.</string>
+    <string name="speech_err_download">The speech model couldn\'t be downloaded (%1$s).</string>
+    <string name="speech_err_damaged">The downloaded speech model was damaged. Try again.</string>
+    <string name="speech_err_no_file">The episode\'s file couldn\'t be reached.</string>
+    <string name="speech_err_nothing">No speech was heard in this episode.</string>
+    <string name="speech_err_no_sound">This episode has no sound track.</string>
+    <string name="speech_err_codec">This device can\'t decode the episode\'s sound (%1$s).</string>
+</resources>
