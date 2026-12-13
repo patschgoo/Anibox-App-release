@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- review UX-012: error texts of subtitle sites, list sites and Plex, in the phone's language (the log keeps English) -->
+    <string name="err_jimaku_key">Jimaku braucht deinen kostenlosen API-Schlüssel.</string>
+    <string name="err_jimaku_key_bad">Jimaku hat den API-Schlüssel nicht angenommen.</string>
+    <string name="err_jimaku_busy">Jimaku ist gerade ausgelastet. Versuch es gleich noch mal.</string>
+    <string name="err_jimaku_code">Jimaku hat mit einem Fehler geantwortet (%1$d).</string>
+    <string name="err_jimaku_show">Jimaku hat nichts für diese Serie.</string>
+    <string name="err_jimaku_episode">Jimaku hat keine Dateien für diese Folge.</string>
+    <string name="err_jimaku_elsewhere">Dieser Download liegt nicht auf jimaku.cc.</string>
+    <string name="err_jimaku_download">Der Download von Jimaku ist fehlgeschlagen (%1$d).</string>
+    <string name="err_os_key">OpenSubtitles braucht deinen kostenlosen API-Schlüssel.</string>
+    <string name="err_os_limit">Du hast das heutige Download-Limit von OpenSubtitles erreicht. Versuch es morgen wieder.</string>
+    <string name="err_os_login_bad">OpenSubtitles hat Benutzername oder Passwort nicht angenommen.</string>
+    <string name="err_os_login_again">OpenSubtitles möchte, dass du dich neu anmeldest.</string>
+    <string name="err_os_key_bad">OpenSubtitles hat den API-Schlüssel nicht angenommen.</string>
+    <string name="err_os_busy">OpenSubtitles ist gerade ausgelastet. Versuch es gleich noch mal.</string>
+    <string name="err_os_nothing">OpenSubtitles hat nichts gefunden.</string>
+    <string name="err_os_code">OpenSubtitles hat mit einem Fehler geantwortet (%1$d).</string>
+    <string name="err_os_episode">OpenSubtitles hat nichts für diese Folge in deinen Sprachen.</string>
+    <string name="err_os_account">Für Downloads von OpenSubtitles brauchst du dein kostenloses OpenSubtitles-Konto (Benutzername und Passwort).</string>
+    <string name="err_os_signin">OpenSubtitles hat dich nicht angemeldet.</string>
+    <string name="err_os_download">Der Download von OpenSubtitles ist fehlgeschlagen (%1$d).</string>
+    <string name="err_os_no_download">OpenSubtitles hat keinen Download geliefert.</string>
+    <string name="err_site_unreadable_code">%1$s hat etwas geschickt, das AniBox nicht lesen kann (%2$d).</string>
+    <string name="err_site_code">%1$s hat mit einem Fehler geantwortet (%2$d).</string>
+    <string name="err_mal_signin">MyAnimeList hat die Anmeldung nicht angenommen. Prüf deine MyAnimeList-App (App-Typ „other“) und versuch es dann noch mal.</string>
+    <string name="err_mal_no_signin">MyAnimeList hat keine Anmeldung geschickt.</string>
+    <string name="err_anilist_missing">AniList hat diese Serie nicht.</string>
+    <string name="err_plextv_unreadable">plex.tv hat etwas geschickt, das AniBox nicht lesen kann.</string>
+    <string name="err_plex_unreadable">Plex hat etwas geschickt, das AniBox nicht lesen kann.</string>
+    <string name="err_plex_signin">Plex hat die Anmeldung nicht angenommen. Melde dich neu an.</string>
+</resources>

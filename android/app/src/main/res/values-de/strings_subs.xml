@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="subs_kicker">Untertitel-Seiten</string>
+    <string name="subs_intro">Hat eine Folge keine Untertitel in deiner Sprache, kann der Player bei Jimaku (Japanisch, für Anime) und OpenSubtitles suchen, mit deinen eigenen kostenlosen Schlüsseln. Es geht nichts raus, bis du suchst; dann nur der Name oder die AniList-Nummer der Serie und die Folgennummer. Downloads bleiben in dieser App, nie neben deinen Videos.</string>
+    <string name="subs_none">Noch keine Schlüssel.</string>
+    <string name="subs_have">Eingerichtet: %1$s</string>
+    <string name="subs_set_up">Auf dem Handy einrichten</string>
+    <string name="subs_change">Auf dem Handy ändern</string>
+    <string name="subs_forget">Schlüssel vergessen</string>
+    <string name="subs_qr_note">Scanne das mit deinem Handy (im WLAN zu Hause) und gib dort deine Schlüssel ein. Es klappt 15 Minuten lang.</string>
+    <string name="subs_qr_done">Gespeichert. Du kannst das schließen.</string>
+    <string name="subs_page_done">Gespeichert. Du kannst diese Seite schließen, der Fernseher ist bereit.</string>
+    <string name="subs_page_kept">gespeichert; leer lassen, um ihn zu behalten</string>
+    <string name="subs_page_intro">Beide sind kostenlos und freiwillig. Deine Schlüssel bleiben versiegelt auf dem Fernseher; sie gehen nicht an den PC oder in den Sync-Ordner.</string>
+    <string name="subs_page_jimaku">Japanische Untertitel für Anime. Melde dich auf jimaku.cc an, öffne deine Kontoseite und erstelle einen API-Schlüssel.</string>
+    <string name="subs_page_os">Viele Sprachen. Melde dich auf opensubtitles.com an, öffne opensubtitles.com/consumers, füge einen Consumer hinzu (beliebiger Name) und kopiere seinen API-Schlüssel. Für Downloads brauchst du auch deinen Benutzernamen und dein Passwort.</string>
+    <string name="subs_page_user">Benutzername</string>
+    <string name="subs_page_password">Passwort</string>
+    <string name="subs_page_save">Speichern</string>
+    <string name="subs_online_find">Untertitel online suchen …</string>
+    <string name="subs_online_title">Untertitel online</string>
+    <string name="subs_online_none">Für diese Folge in deinen Sprachen nichts gefunden.</string>
+    <string name="subs_homevideo">Das ist eine Heimvideo-Bibliothek: Dafür sucht AniBox nicht auf Untertitelseiten.</string>
+</resources>

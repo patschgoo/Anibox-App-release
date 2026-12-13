@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.83.0: Updates von selbst (data/SelfInstall.kt, AppUpdate.autoRound) -->
+<resources>
+    <string name="update_auto">Updates von selbst installieren</string>
+    <string name="update_auto_note">Alle paar Stunden schaut AniBox im WLAN oder per Kabel nach einer neuen Version, lädt sie, prüft sie und installiert sie, während du AniBox nicht benutzt. Android fragt nichts, nur beim ersten Update nach dieser Umstellung einmal.</string>
+    <string name="update_auto_note_old">Alle paar Stunden schaut AniBox im WLAN oder per Kabel nach einer neuen Version und lädt sie. Diese Android-Version fragt immer einmal: Wenn du AniBox das nächste Mal öffnest, drück auf Installieren.</string>
+    <string name="update_auto_done">Von selbst auf %1$s aktualisiert.</string>
+    <string name="update_err_install">Android hat das Update nicht installiert (%1$s). Tipp noch mal auf \"Update installieren\", dann kommt Androids Installationsseite.</string>
+    <string name="update_channel">App-Updates</string>
+    <string name="update_note_confirm_title">AniBox-Update abschließen</string>
+    <string name="update_note_confirm_text">Android möchte einen Tipp, um das neue AniBox zu installieren. Spätere Updates gehen ohne Nachfrage.</string>
+    <string name="update_note_done_title">AniBox wurde auf %1$s aktualisiert</string>
+    <string name="update_note_done_text">Es hat sich selbst aktualisiert, während du es nicht benutzt hast. Tipp zum Öffnen.</string>
+</resources>

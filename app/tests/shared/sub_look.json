@@ -1,0 +1,124 @@
+{
+ "about": "Subtitle look (sublook.py on the PC, player/SubLook.kt on Android) must give these; 'mpv' leaves out sub-font (the names differ per system).",
+ "cases": [
+  {
+   "settings": {},
+   "look": {
+    "size": "",
+    "colour": "",
+    "back": "",
+    "pos": "",
+    "font": ""
+   },
+   "substyle": "",
+   "mpv": {
+    "sub-scale": "1",
+    "sub-color": "#FFFFFFFF",
+    "sub-align-y": "bottom",
+    "sub-pos": "100",
+    "sub-border-style": "outline-and-shadow",
+    "sub-border-size": "3",
+    "sub-shadow-offset": "0"
+   }
+  },
+  {
+   "settings": {
+    "tv_sub_size": "1.35",
+    "tv_sub_colour": "FFEB3B",
+    "tv_sub_back": "box",
+    "tv_sub_pos": "raised",
+    "tv_sub_font": "serif"
+   },
+   "look": {
+    "size": "1.35",
+    "colour": "FFEB3B",
+    "back": "box",
+    "pos": "raised",
+    "font": "serif"
+   },
+   "substyle": "size=1.35;fg=FFEB3B;bg=box;pos=raised;font=serif",
+   "mpv": {
+    "sub-scale": "1.35",
+    "sub-color": "#FFEB3B",
+    "sub-align-y": "bottom",
+    "sub-pos": "88",
+    "sub-border-style": "background-box",
+    "sub-back-color": "#B3000000"
+   }
+  },
+  {
+   "settings": {
+    "tv_sub_size": "0.75",
+    "tv_sub_back": "shadow",
+    "tv_sub_pos": "top",
+    "tv_sub_font": "mono"
+   },
+   "look": {
+    "size": "0.75",
+    "colour": "",
+    "back": "shadow",
+    "pos": "top",
+    "font": "mono"
+   },
+   "substyle": "size=0.75;bg=shadow;pos=top;font=mono",
+   "mpv": {
+    "sub-scale": "0.75",
+    "sub-color": "#FFFFFFFF",
+    "sub-align-y": "top",
+    "sub-pos": "100",
+    "sub-border-style": "outline-and-shadow",
+    "sub-border-size": "0",
+    "sub-shadow-offset": "2"
+   }
+  },
+  {
+   "settings": {
+    "tv_sub_colour": "4DD0E1",
+    "tv_sub_back": "none",
+    "tv_sub_pos": "higher",
+    "tv_sub_font": "casual"
+   },
+   "look": {
+    "size": "",
+    "colour": "4DD0E1",
+    "back": "none",
+    "pos": "higher",
+    "font": "casual"
+   },
+   "substyle": "fg=4DD0E1;bg=none;pos=higher;font=casual",
+   "mpv": {
+    "sub-scale": "1",
+    "sub-color": "#4DD0E1",
+    "sub-align-y": "bottom",
+    "sub-pos": "78",
+    "sub-border-style": "outline-and-shadow",
+    "sub-border-size": "0",
+    "sub-shadow-offset": "0"
+   }
+  },
+  {
+   "settings": {
+    "tv_sub_pos": "bottom",
+    "tv_sub_size": "9",
+    "tv_sub_font": "Comic"
+   },
+   "look": {
+    "size": "",
+    "colour": "",
+    "back": "",
+    "pos": "bottom",
+    "font": ""
+   },
+   "substyle": "pos=bottom",
+   "mpv": {
+    "sub-scale": "1",
+    "sub-color": "#FFFFFFFF",
+    "sub-align-y": "bottom",
+    "sub-pos": "96",
+    "sub-border-style": "outline-and-shadow",
+    "sub-border-size": "3",
+    "sub-shadow-offset": "0"
+   }
+  }
+ ]
+}

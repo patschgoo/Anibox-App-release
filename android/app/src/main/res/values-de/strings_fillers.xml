@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Filler- und Rückblick-Folgen, Rückblicke und Vorschauen überspringen, und die verbleibende Zeit auf der Seite einer Serie. -->
+<resources>
+    <string name="fillers_badge_filler">Filler</string>
+    <string name="fillers_badge_recap">Rückblick</string>
+    <string name="fillers_skip_recap">Rückblick überspringen</string>
+    <string name="fillers_skip_preview">Vorschau überspringen</string>
+    <plurals name="fillers_left">
+        <item quantity="one">Noch %d Folge</item>
+        <item quantity="other">Noch %d Folgen</item>
+    </plurals>
+    <string name="fillers_about_h_min">etwa %1$d Std. %2$d Min.</string>
+    <string name="fillers_about_h">etwa %d Std.</string>
+    <string name="fillers_about_min">etwa %d Min.</string>
+    <string name="fillers_finish">bei %1$d am Tag bist du am %2$s fertig</string>
+    <string name="fillers_skip_fillers">Filler-Folgen überspringen</string>
+    <string name="fillers_skip_fillers_note">Weiter und die nächste Folge, die von selbst startet, lassen Folgen aus, die MyAnimeList als Filler markiert. Bis du es hier änderst, gilt die Einstellung von AniBox auf dem PC.</string>
+    <string name="fillers_skip_recaps">Rückblick-Folgen überspringen</string>
+    <string name="fillers_skip_recaps_note">Dasselbe für ganze Folgen, die MyAnimeList als Rückblick markiert.</string>
+    <string name="fillers_skip_recap_part">Rückblicke von selbst überspringen</string>
+    <string name="fillers_skip_recap_part_note">Eine Zusammenfassung früherer Folgen am Anfang (Zeiten von AniSkip, also muss AniSkip an sein). Aus: Ein Überspringen-Knopf erscheint.</string>
+    <string name="fillers_skip_preview_part">Vorschauen auf die nächste Folge von selbst überspringen</string>
+    <string name="fillers_skip_preview_part_note">Was nach dem Ending übrig ist, wenn es 15 bis 100 Sekunden lang ist; Überspringen geht direkt zur nächsten Folge. Aus: Ein Überspringen-Knopf erscheint.</string>
+</resources>

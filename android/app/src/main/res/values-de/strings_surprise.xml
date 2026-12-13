@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Überrasch mich (Karte A29): eine zufällige Serie aus den Bibliotheken, die du wählst. -->
+<resources>
+    <string name="surprise_title">Überrasch mich</string>
+    <string name="surprise_question">Was schauen wir?</string>
+    <string name="surprise_all">Alle Bibliotheken</string>
+    <string name="surprise_watched">Auch Serien, die ich schon gesehen habe</string>
+    <string name="surprise_pick">Serie auswählen</string>
+    <string name="surprise_reroll">Neu würfeln</string>
+    <string name="surprise_close">Schließen</string>
+    <string name="surprise_info">Infos zur Serie</string>
+    <string name="surprise_play">%1$s abspielen</string>
+    <string name="surprise_resume">%1$s fortsetzen</string>
+    <string name="surprise_again">Nochmal ansehen</string>
+    <string name="surprise_watched_all">gesehen</string>
+    <string name="surprise_of_watched">%1$d von %2$d gesehen</string>
+    <plurals name="surprise_episodes">
+        <item quantity="one">%d Folge</item>
+        <item quantity="other">%d Folgen</item>
+    </plurals>
+    <string name="surprise_only_one">Die einzige Serie, die passt.</string>
+    <plurals name="surprise_from">
+        <item quantity="one">Aus %d Serie ausgewählt.</item>
+        <item quantity="other">Aus %d Serien ausgewählt.</item>
+    </plurals>
+    <string name="surprise_none">In diesen Bibliotheken gibt es keine Serie zum Auswählen.</string>
+    <string name="surprise_all_watched">Du hast alle Serien in diesen Bibliotheken gesehen. Schalte „Auch Serien, die ich schon gesehen habe“ ein, um auch aus ihnen zu wählen.</string>
+</resources>

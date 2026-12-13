@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pinfo_toggle">Wiedergabe-Infos</string>
+    <string name="pinfo_picture">Bild</string>
+    <string name="pinfo_decoding">Dekodierung</string>
+    <string name="pinfo_hardware">Hardware (%1$s)</string>
+    <string name="pinfo_software">Software</string>
+    <string name="pinfo_shown">Angezeigt</string>
+    <string name="pinfo_dropped">Verlorene Bilder</string>
+    <string name="pinfo_dropped_value">%1$d Ausgabe · %2$d Decoder</string>
+    <string name="pinfo_network">Netzwerk</string>
+    <string name="pinfo_buffer">Puffer</string>
+    <string name="pinfo_hint_software">Dieses HD-Bild wird per Software dekodiert, deshalb kann es ruckeln. Eine auf dem PC gemachte TV-Kopie läuft flüssig.</string>
+    <string name="pinfo_hint_dropping">Es gehen viele Bilder verloren: Dieses Gerät kommt bei dieser Datei nicht mit.</string>
+    <string name="pinfo_hint_cache">Der Puffer läuft leer: Das Netzwerk oder die Freigabe ist langsamer als das Video.</string>
+</resources>

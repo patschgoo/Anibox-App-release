@@ -1,0 +1,20 @@
+# Where castkit/ (and the other copies listed below) come from: CastApp's code at this commit.
+# tools/castkit_drift.py compares them with it and fails on a code difference that tools/castkit_allowed.txt
+# doesn't list (review CODE-002 / PROD-007; AniBox doesn't depend on CastApp, so the code is copied).
+# Every castkit file is compared with the file at the same place under CastApp's io/github/patschgoo/castapp/.
+# Paths are from src/main/java of each app. When a cast fix lands in one app, make it in the other in the same
+# session; when castkit is copied again, change the commit here and run the tool with --write.
+repo: patschgoo/CastApp
+commit: dececca21e7e9e9dcb7837bbd05afb4c6731e95f
+
+# AniBox's own file in castkit (no CastApp original): plays content:// and the device's own files
+own: io/github/patschgoo/anibox/castkit/service/ContentMediaSource.kt
+
+# Copies outside castkit: AniBox path = CastApp path
+also: io/github/patschgoo/anibox/data/SelfInstall.kt = io/github/patschgoo/castapp/support/SelfInstall.kt
+also: io/github/patschgoo/anibox/ui/FitText.kt = io/github/patschgoo/castapp/ui/FitText.kt
+also: io/github/patschgoo/anibox/player/FrameRateMatch.kt = io/github/patschgoo/castapp/tv/FrameRateMatch.kt
+also: androidx/media3/decoder/ffmpeg/KitFfmpegAudio.java = androidx/media3/decoder/ffmpeg/CastAppFfmpegAudio.java
+
+# Names AniBox gave its copies: AniBox name = CastApp name
+rename: KitFfmpegAudio = CastAppFfmpegAudio

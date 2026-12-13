@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Audit item 6 A: a kids profile has no Settings and no Review on this device. -->
+<resources>
+    <string name="profile_switch">Switch profile</string>
+    <string name="profile_kids_no_settings">This is a kids profile: Settings and Review are for grown-ups. To change something, switch to a grown-up profile.</string>
+</resources>

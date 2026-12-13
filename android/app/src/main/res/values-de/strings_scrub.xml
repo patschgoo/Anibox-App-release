@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_skip_time">Sprungweite</string>
+    <string name="settings_skip_time_note">So weit springen Zurück und Vor. Halte sie gedrückt (am Handy die linke oder rechte Bildschirmhälfte), um zurück- oder vorzuspulen, je länger, desto schneller.</string>
+    <string name="player_back_n">%1$d Sekunden zurück</string>
+    <string name="player_forward_n">%1$d Sekunden vor</string>
+    <string name="settings_watched_at">Zählt als gesehen bei</string>
+    <string name="settings_watched_at_on">%1$d %% · eingestellt auf %2$s</string>
+    <string name="settings_watched_at_plain">%1$d %%</string>
+</resources>

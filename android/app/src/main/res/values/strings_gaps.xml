@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.72.0: fixes from the gap review of 7 Dec (plans against code on every device) -->
+<resources>
+    <string name="gap_cast_failed_title">The TV couldn\'t play an episode</string>
+    <string name="gap_cast_failed">CastApp couldn\'t play %1$s. The queue goes on with the next one.</string>
+    <string name="gap_cast_convert">Heads-up: the PC\'s TV check says this show needs a TV copy. CastApp TV may not play it.</string>
+    <plurals name="gap_cast_type">
+        <item quantity="one">Heads-up: %1$d episode is a file type CastApp TV can\'t open (.m2ts, .ogv, .wmv).</item>
+        <item quantity="other">Heads-up: %1$d episodes are a file type CastApp TV can\'t open (.m2ts, .ogv, .wmv).</item>
+    </plurals>
+    <string name="gap_plex_away">Away from home: through Plex</string>
+    <string name="gap_plex_720">720p</string>
+    <string name="gap_plex_480">480p (less data)</string>
+    <string name="gap_plex_off">Off</string>
+    <string name="gap_plex_away_note">With Plex signed in (Accounts and Plex): on mobile data, or when the file can\'t be reached, the episode plays as Plex\'s smaller stream. Downloads and this device\'s own drives always come first.</string>
+</resources>
