@@ -5,7 +5,7 @@ progress shared with AniBox on the PC.
 
 **Download:** [AniBox.apk](https://github.com/patschgoo/Anibox-App-release/releases/latest/download/AniBox.apk)
 (on the Shield or another Android TV: the Downloader app with that address). Each release also has the
-same file with its version in the name, e.g. `AniBox-0.48.0.apk`, on the
+same file with its version in the name, e.g. `AniBox-0.87.0.apk`, on the
 [Releases page](https://github.com/patschgoo/Anibox-App-release/releases).
 
 Signed with the owner's own key since 0.28.1, so updates install over the app you have. Since 0.83.0 the app updates itself in the background (Android 12 and newer without a question; on Android 11, like the Shield, Android asks once when AniBox opens). Since 0.60.0 the
