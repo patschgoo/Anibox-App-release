@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Surprise me (map A29): one random show from the libraries you pick. -->
+<resources>
+    <string name="surprise_title">Surprise me</string>
+    <string name="surprise_question">What should we watch?</string>
+    <string name="surprise_all">All libraries</string>
+    <string name="surprise_watched">Include shows I\'ve already watched</string>
+    <string name="surprise_pick">Pick a show</string>
+    <string name="surprise_reroll">Re-roll</string>
+    <string name="surprise_close">Close</string>
+    <string name="surprise_info">Show info</string>
+    <string name="surprise_play">Play %1$s</string>
+    <string name="surprise_resume">Resume %1$s</string>
+    <string name="surprise_again">Watch again</string>
+    <string name="surprise_watched_all">watched</string>
+    <string name="surprise_of_watched">%1$d of %2$d watched</string>
+    <plurals name="surprise_episodes">
+        <item quantity="one">%d episode</item>
+        <item quantity="other">%d episodes</item>
+    </plurals>
+    <string name="surprise_only_one">The only show that fits.</string>
+    <plurals name="surprise_from">
+        <item quantity="one">Picked from %d show.</item>
+        <item quantity="other">Picked from %d shows.</item>
+    </plurals>
+    <string name="surprise_none">No show to pick in these libraries.</string>
+    <string name="surprise_all_watched">You\'ve watched every show in these libraries. Turn on \"Include shows I\'ve already watched\" to pick from them too.</string>
+</resources>

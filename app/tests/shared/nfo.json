@@ -1,0 +1,244 @@
+{
+ "about": "Shared by app/tests/test_shared_rules.py (PC: app/anibox/nfo.py _finish, anibox_state, _text, _sort_title and ElementTree with ET.indent) and android InfoFilesTest.kt (home/InfoFiles.kt Nfo.finish, Nfo.state, Nfo.text, Nfo.sortTitle, Nfo.El). Review ARC-007: both apps write info files byte for byte alike and agree whether a file is AniBox's unchanged ('ours'), changed since ('edited') or the user's ('foreign'); a disagreement would make one side treat the other's file as edited by hand. 'documents': an XML tree (tag, text, attrs as [name, value] pairs, children) -> the whole file; with 'device_line' the tree comes after device_line (AniBox for Android's first line, Nfo.DEVICE_LINE).",
+ "device_line": "<!-- made by AniBox for Android -->",
+ "documents": [
+  {
+   "name": "a show file like the PC's",
+   "device_line": false,
+   "tree": {
+    "tag": "tvshow",
+    "children": [
+     {
+      "tag": "title",
+      "text": "Star Pirates"
+     },
+     {
+      "tag": "thumb",
+      "text": "https://cdn.example/p.jpg",
+      "attrs": [
+       [
+        "aspect",
+        "poster"
+       ]
+      ]
+     },
+     {
+      "tag": "uniqueid",
+      "text": "21",
+      "attrs": [
+       [
+        "type",
+        "mal"
+       ],
+       [
+        "default",
+        "true"
+       ]
+      ]
+     },
+     {
+      "tag": "year",
+      "text": "1999"
+     }
+    ]
+   },
+   "expect": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<!-- written by AniBox -->\n<!-- AniBox checksum a7b2d527a755081c: once you edit this file, AniBox leaves it alone -->\n<tvshow>\n  <title>Star Pirates</title>\n  <thumb aspect=\"poster\">https://cdn.example/p.jpg</thumb>\n  <uniqueid type=\"mal\" default=\"true\">21</uniqueid>\n  <year>1999</year>\n</tvshow>\n"
+  },
+  {
+   "name": "escapes and non-ASCII, with the device line",
+   "device_line": true,
+   "tree": {
+    "tag": "tvshow",
+    "children": [
+     {
+      "tag": "title",
+      "text": "A & B <c> \"q\""
+     },
+     {
+      "tag": "thumb",
+      "text": "x",
+      "attrs": [
+       [
+        "aspect",
+        "po\"s\nter"
+       ]
+      ]
+     },
+     {
+      "tag": "plot",
+      "text": "line1\nline2"
+     },
+     {
+      "tag": "genre",
+      "text": "Äction ✓"
+     }
+    ]
+   },
+   "expect": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<!-- written by AniBox -->\n<!-- AniBox checksum 5f67ce8f66f9a596: once you edit this file, AniBox leaves it alone -->\n<!-- made by AniBox for Android -->\n<tvshow>\n  <title>A &amp; B &lt;c&gt; \"q\"</title>\n  <thumb aspect=\"po&quot;s&#10;ter\">x</thumb>\n  <plot>line1\nline2</plot>\n  <genre>Äction ✓</genre>\n</tvshow>\n"
+  },
+  {
+   "name": "nested elements and an empty one",
+   "device_line": false,
+   "tree": {
+    "tag": "episodedetails",
+    "children": [
+     {
+      "tag": "title",
+      "text": "Episode 1"
+     },
+     {
+      "tag": "ratings",
+      "children": [
+       {
+        "tag": "rating",
+        "attrs": [
+         [
+          "name",
+          "mal"
+         ],
+         [
+          "max",
+          "10"
+         ]
+        ],
+        "children": [
+         {
+          "tag": "value",
+          "text": "8.5"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "premiered"
+     },
+     {
+      "tag": "studio",
+      "text": ""
+     },
+     {
+      "tag": "credits",
+      "text": "Tab\there",
+      "attrs": [
+       [
+        "role",
+        "a\tb > c & d"
+       ]
+      ]
+     }
+    ]
+   },
+   "expect": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<!-- written by AniBox -->\n<!-- AniBox checksum a071570fa83e299a: once you edit this file, AniBox leaves it alone -->\n<episodedetails>\n  <title>Episode 1</title>\n  <ratings>\n    <rating name=\"mal\" max=\"10\">\n      <value>8.5</value>\n    </rating>\n  </ratings>\n  <premiered />\n  <studio />\n  <credits role=\"a&#09;b &gt; c &amp; d\">Tab\there</credits>\n</episodedetails>\n"
+  },
+  {
+   "name": "a single element",
+   "device_line": true,
+   "tree": {
+    "tag": "movie",
+    "text": "Film"
+   },
+   "expect": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<!-- written by AniBox -->\n<!-- AniBox checksum 989aa9cf074157c7: once you edit this file, AniBox leaves it alone -->\n<!-- made by AniBox for Android -->\n<movie>Film</movie>\n"
+  }
+ ],
+ "states": [
+  {
+   "name": "the PC's own file",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<!-- written by AniBox -->\n<!-- AniBox checksum a7b2d527a755081c: once you edit this file, AniBox leaves it alone -->\n<tvshow>\n  <title>Star Pirates</title>\n  <thumb aspect=\"poster\">https://cdn.example/p.jpg</thumb>\n  <uniqueid type=\"mal\" default=\"true\">21</uniqueid>\n  <year>1999</year>\n</tvshow>\n",
+   "expect": "ours"
+  },
+  {
+   "name": "this device's file",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<!-- written by AniBox -->\n<!-- AniBox checksum 5f67ce8f66f9a596: once you edit this file, AniBox leaves it alone -->\n<!-- made by AniBox for Android -->\n<tvshow>\n  <title>A &amp; B &lt;c&gt; \"q\"</title>\n  <thumb aspect=\"po&quot;s&#10;ter\">x</thumb>\n  <plot>line1\nline2</plot>\n  <genre>Äction ✓</genre>\n</tvshow>\n",
+   "expect": "ours"
+  },
+  {
+   "name": "a value changed",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<!-- written by AniBox -->\n<!-- AniBox checksum a7b2d527a755081c: once you edit this file, AniBox leaves it alone -->\n<tvshow>\n  <title>Star Pirates</title>\n  <thumb aspect=\"poster\">https://cdn.example/p.jpg</thumb>\n  <uniqueid type=\"mal\" default=\"true\">21</uniqueid>\n  <year>2000</year>\n</tvshow>\n",
+   "expect": "edited"
+  },
+  {
+   "name": "the checksum line changed",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<!-- written by AniBox -->\n<!-- AniBox checksum a7b2d527a755081c: if you edit this file, AniBox leaves it alone -->\n<tvshow>\n  <title>Star Pirates</title>\n  <thumb aspect=\"poster\">https://cdn.example/p.jpg</thumb>\n  <uniqueid type=\"mal\" default=\"true\">21</uniqueid>\n  <year>1999</year>\n</tvshow>\n",
+   "expect": "ours"
+  },
+  {
+   "name": "the checksum itself changed",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<!-- written by AniBox -->\n<!-- AniBox checksum 0000000000000000: once you edit this file, AniBox leaves it alone -->\n<tvshow>\n  <title>Star Pirates</title>\n  <thumb aspect=\"poster\">https://cdn.example/p.jpg</thumb>\n  <uniqueid type=\"mal\" default=\"true\">21</uniqueid>\n  <year>1999</year>\n</tvshow>\n",
+   "expect": "edited"
+  },
+  {
+   "name": "the checksum line removed",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<!-- written by AniBox -->\n<tvshow>\n  <title>Star Pirates</title>\n  <thumb aspect=\"poster\">https://cdn.example/p.jpg</thumb>\n  <uniqueid type=\"mal\" default=\"true\">21</uniqueid>\n  <year>1999</year>\n</tvshow>\n",
+   "expect": "edited"
+  },
+  {
+   "name": "a line added at the end",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<!-- written by AniBox -->\n<!-- AniBox checksum a7b2d527a755081c: once you edit this file, AniBox leaves it alone -->\n<tvshow>\n  <title>Star Pirates</title>\n  <thumb aspect=\"poster\">https://cdn.example/p.jpg</thumb>\n  <uniqueid type=\"mal\" default=\"true\">21</uniqueid>\n  <year>1999</year>\n</tvshow>\n<!-- mine -->\n",
+   "expect": "edited"
+  },
+  {
+   "name": "Windows line ends",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<!-- written by AniBox -->\r\n<!-- AniBox checksum a7b2d527a755081c: once you edit this file, AniBox leaves it alone -->\r\n<tvshow>\r\n  <title>Star Pirates</title>\r\n  <thumb aspect=\"poster\">https://cdn.example/p.jpg</thumb>\r\n  <uniqueid type=\"mal\" default=\"true\">21</uniqueid>\r\n  <year>1999</year>\r\n</tvshow>\r\n",
+   "expect": "edited"
+  },
+  {
+   "name": "no marker: yours",
+   "text": "<tvshow><title>Mine</title></tvshow>\n",
+   "expect": "foreign"
+  },
+  {
+   "name": "empty",
+   "text": "",
+   "expect": "foreign"
+  }
+ ],
+ "texts": [
+  {
+   "in": "  plain  ",
+   "out": "plain"
+  },
+  {
+   "in": "a\r\nb\rc",
+   "out": "a\nb\nc"
+  },
+  {
+   "in": "bell\u0007 and nul\u0000 gone",
+   "out": "bell and nul gone"
+  },
+  {
+   "in": "emoji 😀 stays",
+   "out": "emoji 😀 stays"
+  },
+  {
+   "in": "￾￿ out",
+   "out": "out"
+  },
+  {
+   "in": "tab\tkept",
+   "out": "tab\tkept"
+  }
+ ],
+ "sort_titles": [
+  {
+   "in": "\"Oshi no Ko\"",
+   "out": "Oshi no Ko"
+  },
+  {
+   "in": ".hack//Sign",
+   "out": "hack//Sign"
+  },
+  {
+   "in": "Plain",
+   "out": "Plain"
+  },
+  {
+   "in": "...",
+   "out": "..."
+  },
+  {
+   "in": "[Oshi] Ko!",
+   "out": "Oshi] Ko"
+  }
+ ]
+}

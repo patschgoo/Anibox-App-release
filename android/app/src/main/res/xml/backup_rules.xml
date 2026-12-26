@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.53.0 (user, 2026-12-04: "Whenever I uninstall, I want everything uninstalled"): AniBox takes part in no backup.
+     The manifest says android:allowBackup="false"; these rules leave everything out as well, in case a device makes a
+     backup anyway (Android 11 and older; data_extraction_rules.xml is the same for 12+). A reinstall starts clean: no
+     Sync folder, settings, library copy or progress come back. Until 0.52.1 the settings came back and a restored phone
+     skipped the setup (0.42.0); that is gone. CleanReset.guardRestored wipes data that came back all the same. -->
+<full-backup-content>
+    <exclude domain="root" path="." />
+    <exclude domain="file" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="external" path="." />
+</full-backup-content>

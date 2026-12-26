@@ -1,0 +1,376 @@
+{
+ "about": "Shared by app/tests/test_shared_rules.py (PC: library-check/anibox_check/folders.py episode_number, is_season_dir, season_number, folder_episodes) and android MatcherTest.kt (home/Folders.kt episodeNumber, isSeasonDir, seasonNumber, folderEpisodes). Review ARC-007/LOGIC-008: the Shield and the PC must number the same file the same way. 'title' is the show folder's name (cut off the file name's start first). 'expect' is [season, episode] or null (no regular number). 'half' (when given) is a half/recap episode [whole, part] (\"06.5\"). Cases with 'pending' describe a rule another change brings; they are skipped until that key is removed. Keep the names free of letters whose lower case differs between Python's casefold and Kotlin's lowercase (ß).",
+ "episodes": [
+  {
+   "file": "Sousou no Frieren 01.mkv",
+   "title": "Sousou no Frieren",
+   "expect": [
+    1,
+    1
+   ]
+  },
+  {
+   "file": "Sousou no Frieren - 01.mkv",
+   "title": "Sousou no Frieren",
+   "expect": [
+    1,
+    1
+   ]
+  },
+  {
+   "file": "SOUSOU NO FRIEREN 09.mkv",
+   "title": "Sousou no Frieren",
+   "expect": [
+    1,
+    9
+   ]
+  },
+  {
+   "file": "E01.mkv",
+   "title": "",
+   "expect": [
+    1,
+    1
+   ]
+  },
+  {
+   "file": "001  Romance Dawn.mp4",
+   "title": "One Piece",
+   "expect": [
+    1,
+    1
+   ]
+  },
+  {
+   "file": "02.mkv",
+   "title": "",
+   "expect": [
+    1,
+    2
+   ]
+  },
+  {
+   "file": "Show S02E05.mkv",
+   "title": "Show",
+   "expect": [
+    2,
+    5
+   ]
+  },
+  {
+   "file": "Show.S02E10.720p.x264.mkv",
+   "title": "Show",
+   "expect": [
+    2,
+    10
+   ]
+  },
+  {
+   "file": "Show 01v2.mkv",
+   "title": "Show",
+   "expect": [
+    1,
+    1
+   ]
+  },
+  {
+   "file": "Show 01.English.mp4",
+   "title": "Show",
+   "expect": [
+    1,
+    1
+   ]
+  },
+  {
+   "file": "[Grp] Show - 12 [1080p].mkv",
+   "title": "Show",
+   "expect": [
+    1,
+    12
+   ]
+  },
+  {
+   "file": "Show [ABCD1234].mkv",
+   "title": "Show",
+   "expect": null
+  },
+  {
+   "file": "Show {tag} 08 HEVC 10bit.mkv",
+   "title": "Show",
+   "expect": [
+    1,
+    8
+   ]
+  },
+  {
+   "file": "Show x264 10.mkv",
+   "title": "Show",
+   "expect": [
+    1,
+    10
+   ]
+  },
+  {
+   "file": "Show - 07 (2018).mkv",
+   "title": "Show",
+   "expect": [
+    1,
+    7
+   ]
+  },
+  {
+   "file": "3-gatsu no Lion 05.mkv",
+   "title": "3-gatsu no Lion",
+   "expect": [
+    1,
+    5
+   ]
+  },
+  {
+   "file": "86 Part 2 03.mkv",
+   "title": "86 Part 2",
+   "expect": [
+    1,
+    3
+   ]
+  },
+  {
+   "file": "Movie (2009).mkv",
+   "title": "Movie (2009)",
+   "expect": null
+  },
+  {
+   "file": "Movie 3.mkv",
+   "title": "",
+   "expect": [
+    1,
+    3
+   ]
+  },
+  {
+   "file": "Show Ep.07.mkv",
+   "title": "Show",
+   "expect": [
+    1,
+    7
+   ]
+  },
+  {
+   "file": "Show Folge 12.mp4",
+   "title": "Show",
+   "expect": [
+    1,
+    12
+   ]
+  },
+  {
+   "file": "Episode 4 - Title.mkv",
+   "title": "",
+   "expect": [
+    1,
+    4
+   ]
+  },
+  {
+   "file": "Show_05.mkv",
+   "title": "Show",
+   "expect": [
+    1,
+    5
+   ]
+  },
+  {
+   "file": "Show 1080p.mkv",
+   "title": "Show",
+   "expect": null
+  },
+  {
+   "file": "Show 123.mkv",
+   "title": "Show",
+   "expect": [
+    1,
+    123
+   ]
+  },
+  {
+   "file": "Show 1001.mkv",
+   "title": "Show",
+   "expect": [
+    1,
+    1001
+   ]
+  },
+  {
+   "file": "Show - 06.5.mkv",
+   "title": "Show",
+   "expect": null,
+   "half": [
+    6,
+    5
+   ]
+  }
+ ],
+ "season_dirs": [
+  {
+   "name": "Season 01",
+   "parent": "One Piece",
+   "expect": true
+  },
+  {
+   "name": "Specials",
+   "parent": "Show",
+   "expect": true
+  },
+  {
+   "name": "Special",
+   "parent": "Show",
+   "expect": true
+  },
+  {
+   "name": "Staffel 2",
+   "parent": "Show",
+   "expect": true
+  },
+  {
+   "name": "S3",
+   "parent": "Show",
+   "expect": true
+  },
+  {
+   "name": "Show - Season 2",
+   "parent": "Show",
+   "expect": true
+  },
+  {
+   "name": "Other - Season 2",
+   "parent": "Show",
+   "expect": false
+  },
+  {
+   "name": "Extras",
+   "parent": "Show",
+   "expect": false
+  },
+  {
+   "name": "Season 2 Part 2",
+   "parent": "Show",
+   "expect": false
+  }
+ ],
+ "season_numbers": [
+  {
+   "name": "Season 12",
+   "expect": 12
+  },
+  {
+   "name": "Specials",
+   "expect": 0
+  },
+  {
+   "name": "Staffel 3",
+   "expect": 3
+  },
+  {
+   "name": "Season 05 ",
+   "expect": 5
+  }
+ ],
+ "folders": [
+  {
+   "name": "copies count once",
+   "title": "Show",
+   "files": [
+    "Show 01.mkv",
+    "Show 01v2.mkv",
+    "Show 02.mkv"
+   ],
+   "expect": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "season folders keep their season",
+   "title": "Show",
+   "files": [
+    "Season 01\\Show 01.mkv",
+    "Season 02\\Show 01.mkv",
+    "Specials\\Show 01.mkv"
+   ],
+   "expect": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "the same number in every file is part of the title",
+   "title": "",
+   "files": [
+    "A 86.mkv",
+    "B 86.mkv",
+    "C 86.mkv"
+   ],
+   "expect": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "name": "a single file is episode 1",
+   "title": "",
+   "files": [
+    "Film.mkv"
+   ],
+   "expect": [
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "files without a number come after the last",
+   "title": "Show",
+   "files": [
+    "Show 01.mkv",
+    "Extra thing.mkv"
+   ],
+   "expect": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  }
+ ]
+}

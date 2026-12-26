@@ -1,0 +1,362 @@
+{
+ "about": "Shared by app/tests/test_shared_fixtures.py and android AniSkipTest.kt: both must give 'expect' (fit), and 'preview' (with_preview / PlayerExtras.withPreview).",
+ "cases": [
+  {
+   "name": "opening and ending fit",
+   "length": 1420.0,
+   "results": [
+    {
+     "skipType": "op",
+     "interval": {
+      "startTime": 80,
+      "endTime": 170
+     },
+     "episodeLength": 1421
+    },
+    {
+     "skipType": "ed",
+     "interval": {
+      "startTime": 1300,
+      "endTime": 1390
+     },
+     "episodeLength": 1419
+    }
+   ],
+   "expect": [
+    [
+     "opening",
+     80.0,
+     170.0
+    ],
+    [
+     "ending",
+     1300.0,
+     1390.0
+    ]
+   ]
+  },
+  {
+   "name": "ending shifted by a longer file",
+   "length": 1440.0,
+   "results": [
+    {
+     "skipType": "ed",
+     "interval": {
+      "startTime": 1300,
+      "endTime": 1390
+     },
+     "episodeLength": 1420
+    }
+   ],
+   "expect": [
+    [
+     "ending",
+     1320.0,
+     1410.0
+    ]
+   ]
+  },
+  {
+   "name": "opening does not shift",
+   "length": 1440.0,
+   "results": [
+    {
+     "skipType": "op",
+     "interval": {
+      "startTime": 80,
+      "endTime": 170
+     },
+     "episodeLength": 1420
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "closest length wins",
+   "length": 1420.0,
+   "results": [
+    {
+     "skipType": "op",
+     "interval": {
+      "startTime": 80,
+      "endTime": 170
+     },
+     "episodeLength": 1423
+    },
+    {
+     "skipType": "op",
+     "interval": {
+      "startTime": 85,
+      "endTime": 175
+     },
+     "episodeLength": 1420.5
+    }
+   ],
+   "expect": [
+    [
+     "opening",
+     85.0,
+     175.0
+    ]
+   ]
+  },
+  {
+   "name": "too short, broken or unknown parts are left out",
+   "length": 1420.0,
+   "results": [
+    {
+     "skipType": "op",
+     "interval": {
+      "startTime": 80,
+      "endTime": 85
+     },
+     "episodeLength": 1420
+    },
+    {
+     "skipType": "ed",
+     "interval": {
+      "startTime": 200,
+      "endTime": 100
+     },
+     "episodeLength": 1420
+    },
+    {
+     "skipType": "intro-x",
+     "interval": {
+      "startTime": 0,
+      "endTime": 60
+     },
+     "episodeLength": 1420
+    },
+    {
+     "skipType": "op"
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "mixed kinds count as opening and ending",
+   "length": 1420.0,
+   "results": [
+    {
+     "skipType": "mixed-op",
+     "interval": {
+      "startTime": 0,
+      "endTime": 90
+     },
+     "episodeLength": 1420
+    },
+    {
+     "skipType": "mixed-ed",
+     "interval": {
+      "startTime": 1330,
+      "endTime": 1420
+     },
+     "episodeLength": 1420
+    }
+   ],
+   "expect": [
+    [
+     "opening",
+     0.0,
+     90.0
+    ],
+    [
+     "ending",
+     1330.0,
+     1420.0
+    ]
+   ]
+  },
+  {
+   "name": "cut to the file length",
+   "length": 1420.0,
+   "results": [
+    {
+     "skipType": "ed",
+     "interval": {
+      "startTime": 1340,
+      "endTime": 1425
+     },
+     "episodeLength": 1418
+    }
+   ],
+   "expect": [
+    [
+     "ending",
+     1340.0,
+     1420.0
+    ]
+   ]
+  },
+  {
+   "name": "no length",
+   "length": 0.0,
+   "results": [
+    {
+     "skipType": "op",
+     "interval": {
+      "startTime": 80,
+      "endTime": 170
+     },
+     "episodeLength": 1420
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "recap fits like an opening",
+   "length": 1420.0,
+   "results": [
+    {
+     "skipType": "recap",
+     "interval": {
+      "startTime": 0,
+      "endTime": 75
+     },
+     "episodeLength": 1422
+    },
+    {
+     "skipType": "recap",
+     "interval": {
+      "startTime": 5,
+      "endTime": 60
+     },
+     "episodeLength": 1450
+    },
+    {
+     "skipType": "op",
+     "interval": {
+      "startTime": 75,
+      "endTime": 165
+     },
+     "episodeLength": 1420
+    }
+   ],
+   "expect": [
+    [
+     "recap",
+     0.0,
+     75.0
+    ],
+    [
+     "opening",
+     75.0,
+     165.0
+    ]
+   ]
+  }
+ ],
+ "preview": [
+  {
+   "name": "preview after the ending",
+   "length": 1440.0,
+   "segments": [
+    [
+     "opening",
+     80.0,
+     170.0
+    ],
+    [
+     "ending",
+     1300.0,
+     1390.0
+    ]
+   ],
+   "expect": [
+    [
+     "opening",
+     80.0,
+     170.0
+    ],
+    [
+     "ending",
+     1300.0,
+     1390.0
+    ],
+    [
+     "preview",
+     1390.0,
+     1440.0
+    ]
+   ]
+  },
+  {
+   "name": "too little left: no preview",
+   "length": 1400.0,
+   "segments": [
+    [
+     "ending",
+     1300.0,
+     1390.0
+    ]
+   ],
+   "expect": [
+    [
+     "ending",
+     1300.0,
+     1390.0
+    ]
+   ]
+  },
+  {
+   "name": "too much left: a scene, not a preview",
+   "length": 1600.0,
+   "segments": [
+    [
+     "ending",
+     1300.0,
+     1390.0
+    ]
+   ],
+   "expect": [
+    [
+     "ending",
+     1300.0,
+     1390.0
+    ]
+   ]
+  },
+  {
+   "name": "no ending: nothing",
+   "length": 1440.0,
+   "segments": [
+    [
+     "opening",
+     80.0,
+     170.0
+    ]
+   ],
+   "expect": [
+    [
+     "opening",
+     80.0,
+     170.0
+    ]
+   ]
+  },
+  {
+   "name": "exactly 15 s counts",
+   "length": 1405.0,
+   "segments": [
+    [
+     "ending",
+     1300.0,
+     1390.0
+    ]
+   ],
+   "expect": [
+    [
+     "ending",
+     1300.0,
+     1390.0
+    ],
+    [
+     "preview",
+     1390.0,
+     1405.0
+    ]
+   ]
+  }
+ ]
+}

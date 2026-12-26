@@ -1,0 +1,22 @@
+{
+ "about": "Device test dt7/dt8 (audit PROD-004, decision 2 A): the way from away named in the report. PC: fulltest.route_name; Android: debug/RouteUsed.name. kind: share (the address a share was opened at), link (an AniBox Link state), plex, local. route: the words in the report, \"\" = not known.",
+ "cases": [
+  {"kind": "share", "value": "100.64.0.1", "route": "Tailscale"},
+  {"kind": "share", "value": "100.101.7.20", "route": "Tailscale"},
+  {"kind": "share", "value": "100.127.255.254", "route": "Tailscale"},
+  {"kind": "share", "value": "100.128.0.1", "route": "another address"},
+  {"kind": "share", "value": "100.63.255.255", "route": "another address"},
+  {"kind": "share", "value": "192.168.178.20", "route": "home network"},
+  {"kind": "share", "value": "10.0.0.5", "route": "home network"},
+  {"kind": "share", "value": "SHIELD", "route": "another address"},
+  {"kind": "share", "value": "", "route": ""},
+  {"kind": "link", "value": "Tailscale", "route": "Tailscale"},
+  {"kind": "link", "value": "direct", "route": "AniBox Link meeting point"},
+  {"kind": "link", "value": "through PC", "route": "AniBox Link through PC"},
+  {"kind": "link", "value": "home network", "route": "home network"},
+  {"kind": "link", "value": "offline", "route": ""},
+  {"kind": "link", "value": "", "route": ""},
+  {"kind": "plex", "value": "", "route": "Plex"},
+  {"kind": "local", "value": "", "route": "this device"}
+ ]
+}

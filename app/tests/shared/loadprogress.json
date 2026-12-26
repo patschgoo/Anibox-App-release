@@ -1,0 +1,314 @@
+{
+ "about": "Percent and time left for long loads (1.87.0 / Android 0.57.0). loadprogress.Steps (PC) and LoadProgress (Android) must give these. Each case: steps [key, default seconds], timings from the last run, then events at fake times; after each event the snapshot must equal 'expect' (keys left out aren't checked).",
+ "cases": [
+  {
+   "name": "weights from defaults, step by step",
+   "steps": [
+    [
+     "lists",
+     2
+    ],
+    [
+     "read",
+     6
+    ],
+    [
+     "save",
+     2
+    ]
+   ],
+   "timings": {},
+   "events": [
+    {
+     "t": 0,
+     "do": "start",
+     "key": "lists",
+     "expect": {
+      "percent": 0,
+      "step": 1,
+      "steps": 3,
+      "left": null
+     }
+    },
+    {
+     "t": 1,
+     "do": "update",
+     "done": 1,
+     "total": 2,
+     "expect": {
+      "percent": 10,
+      "left": null
+     }
+    },
+    {
+     "t": 2,
+     "do": "start",
+     "key": "read",
+     "expect": {
+      "percent": 20,
+      "step": 2
+     }
+    },
+    {
+     "t": 4,
+     "do": "update",
+     "done": 50,
+     "total": 100,
+     "about": true,
+     "expect": {
+      "percent": 50,
+      "about": true,
+      "left": 4
+     }
+    },
+    {
+     "t": 8,
+     "do": "start",
+     "key": "save",
+     "expect": {
+      "percent": 80,
+      "about": false,
+      "step": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "last run's timings win over defaults",
+   "steps": [
+    [
+     "read",
+     10
+    ],
+    [
+     "match",
+     10
+    ]
+   ],
+   "timings": {
+    "read": 30,
+    "match": 10
+   },
+   "events": [
+    {
+     "t": 0,
+     "do": "start",
+     "key": "match",
+     "expect": {
+      "percent": 75,
+      "step": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "unknown size: no percent, no time left",
+   "steps": [
+    [
+     "read",
+     5
+    ],
+    [
+     "match",
+     5
+    ]
+   ],
+   "timings": {},
+   "events": [
+    {
+     "t": 0,
+     "do": "start",
+     "key": "read"
+    },
+    {
+     "t": 5,
+     "do": "update",
+     "done": 120,
+     "total": 0,
+     "expect": {
+      "percent": null,
+      "left": null,
+      "about": false
+     }
+    },
+    {
+     "t": 6,
+     "do": "start",
+     "key": "match",
+     "expect": {
+      "percent": 50,
+      "left": 6
+     }
+    }
+   ]
+  },
+  {
+   "name": "never 100 % while running, and more files than last time stays at 99 % of the step",
+   "steps": [
+    [
+     "read",
+     1
+    ]
+   ],
+   "timings": {},
+   "events": [
+    {
+     "t": 0,
+     "do": "start",
+     "key": "read"
+    },
+    {
+     "t": 1,
+     "do": "update",
+     "done": 150,
+     "total": 100,
+     "about": true,
+     "expect": {
+      "percent": 99
+     }
+    }
+   ]
+  },
+  {
+   "name": "time left is smoothed",
+   "steps": [
+    [
+     "read",
+     10
+    ]
+   ],
+   "timings": {},
+   "events": [
+    {
+     "t": 0,
+     "do": "start",
+     "key": "read"
+    },
+    {
+     "t": 10,
+     "do": "update",
+     "done": 50,
+     "total": 100,
+     "expect": {
+      "left": 10
+     }
+    },
+    {
+     "t": 12,
+     "do": "update",
+     "done": 90,
+     "total": 100,
+     "expect": {
+      "percent": 90,
+      "left": 6
+     }
+    }
+   ]
+  },
+  {
+   "name": "a skipped step counts as done",
+   "steps": [
+    [
+     "download",
+     20
+    ],
+    [
+     "lists",
+     2
+    ],
+    [
+     "read",
+     18
+    ]
+   ],
+   "timings": {},
+   "events": [
+    {
+     "t": 0,
+     "do": "start",
+     "key": "read",
+     "expect": {
+      "percent": 55,
+      "step": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "starting the running step again changes nothing",
+   "steps": [
+    [
+     "read",
+     4
+    ],
+    [
+     "save",
+     4
+    ]
+   ],
+   "timings": {},
+   "events": [
+    {
+     "t": 0,
+     "do": "start",
+     "key": "read"
+    },
+    {
+     "t": 1,
+     "do": "update",
+     "done": 1,
+     "total": 2,
+     "expect": {
+      "percent": 25
+     }
+    },
+    {
+     "t": 2,
+     "do": "start",
+     "key": "read",
+     "expect": {
+      "percent": 25
+     }
+    }
+   ]
+  }
+ ],
+ "left_text": [
+  [
+   null,
+   ""
+  ],
+  [
+   4,
+   "less than a minute"
+  ],
+  [
+   59,
+   "less than a minute"
+  ],
+  [
+   60,
+   "about 1 min"
+  ],
+  [
+   61,
+   "about 2 min"
+  ],
+  [
+   600,
+   "about 10 min"
+  ],
+  [
+   5400,
+   "about 90 min"
+  ],
+  [
+   5401,
+   "about 2 h"
+  ],
+  [
+   9000,
+   "about 3 h"
+  ]
+ ]
+}

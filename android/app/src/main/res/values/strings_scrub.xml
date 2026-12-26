@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 0.75.0: skip time and hold to rewind/fast-forward -->
+    <string name="settings_skip_time">Skip time</string>
+    <string name="settings_skip_time_note">How far back and forward jump. Hold them (or hold the left or right half of the screen on a phone) to rewind or fast-forward, faster the longer you hold.</string>
+    <string name="player_back_n">Back %1$d seconds</string>
+    <string name="player_forward_n">Forward %1$d seconds</string>
+    <string name="settings_watched_at">Counts as watched at</string>
+    <string name="settings_watched_at_on">%1$d %% · set on %2$s</string>
+    <string name="settings_watched_at_plain">%1$d %%</string>
+</resources>

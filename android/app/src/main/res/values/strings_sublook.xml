@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sublook_title">Subtitle look</string>
+    <string name="sublook_note">For plain subtitles in this app\'s player. Styled anime subtitles keep their own look; the size works for them too.</string>
+    <string name="sublook_own">Own</string>
+    <string name="sublook_size">Size</string>
+    <string name="sublook_small">Small</string>
+    <string name="sublook_normal">Normal</string>
+    <string name="sublook_large">Large</string>
+    <string name="sublook_huge">Huge</string>
+    <string name="sublook_pos">Position</string>
+    <string name="sublook_bottom">Bottom</string>
+    <string name="sublook_raised">A bit higher</string>
+    <string name="sublook_higher">Higher</string>
+    <string name="sublook_top">Top</string>
+    <string name="sublook_font">Font</string>
+    <string name="sublook_sans">Sans</string>
+    <string name="sublook_serif">Serif</string>
+    <string name="sublook_mono">Mono</string>
+    <string name="sublook_casual">Casual</string>
+    <string name="sublook_colour">Colour</string>
+    <string name="sublook_white">White</string>
+    <string name="sublook_yellow">Yellow</string>
+    <string name="sublook_cyan">Cyan</string>
+    <string name="sublook_green">Green</string>
+    <string name="sublook_back">Behind the subtitles</string>
+    <string name="sublook_nothing">Nothing</string>
+    <string name="sublook_shadow">Shadow</string>
+    <string name="sublook_box">Dark box</string>
+</resources>

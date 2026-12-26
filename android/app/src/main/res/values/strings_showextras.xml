@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A show's extras (0.38.0): openings/endings without credits, trailers, bonus videos -->
+    <string name="extras_title">Extras</string>
+    <string name="extras_note">Play without counting as watched.</string>
+    <string name="extras_op">Openings</string>
+    <string name="extras_ed">Endings</string>
+    <string name="extras_trailer">Trailers and PVs</string>
+    <string name="extras_bonus">Bonus</string>
+    <plurals name="extras_count">
+        <item quantity="one">%d extra</item>
+        <item quantity="other">%d extras</item>
+    </plurals>
+    <string name="extras_missing">missing</string>
+</resources>

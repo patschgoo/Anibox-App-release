@@ -1,0 +1,403 @@
+{
+ "about": "Shared by app/tests/test_shared_rules.py (PC: app/anibox/watching.py next_up) and android WatchingTest.kt (library/Watching.kt nextUp). Review ARC-007/LOGIC-008: Continue watching and Play pick the same episode on the PC and on the Shield. Each episode's key is 'Anime\\S\\<file>'. 'progress': file -> [position, duration, watched, updated]. 'expect': the file to play next (null: nothing left), 'start': where it starts (seconds; positions under 30 s start at 0). Cases with 'pending' describe a rule another change brings; they are skipped until that key is removed.",
+ "cases": [
+  {
+   "name": "nothing watched starts at one",
+   "episodes": [
+    {
+     "file": "S 01.mkv",
+     "season": 1,
+     "number": 1
+    },
+    {
+     "file": "S 02.mkv",
+     "season": 1,
+     "number": 2
+    },
+    {
+     "file": "S 03.mkv",
+     "season": 1,
+     "number": 3
+    },
+    {
+     "file": "S 04.mkv",
+     "season": 1,
+     "number": 4
+    }
+   ],
+   "progress": {},
+   "expect": "S 01.mkv",
+   "start": 0.0
+  },
+  {
+   "name": "resumes the one you were on",
+   "episodes": [
+    {
+     "file": "S 01.mkv",
+     "season": 1,
+     "number": 1
+    },
+    {
+     "file": "S 02.mkv",
+     "season": 1,
+     "number": 2
+    },
+    {
+     "file": "S 03.mkv",
+     "season": 1,
+     "number": 3
+    },
+    {
+     "file": "S 04.mkv",
+     "season": 1,
+     "number": 4
+    }
+   ],
+   "progress": {
+    "S 01.mkv": [
+     0,
+     1400,
+     true,
+     10
+    ],
+    "S 02.mkv": [
+     600,
+     1400,
+     false,
+     20
+    ]
+   },
+   "expect": "S 02.mkv",
+   "start": 600.0
+  },
+  {
+   "name": "early positions start from the beginning",
+   "episodes": [
+    {
+     "file": "S 01.mkv",
+     "season": 1,
+     "number": 1
+    },
+    {
+     "file": "S 02.mkv",
+     "season": 1,
+     "number": 2
+    },
+    {
+     "file": "S 03.mkv",
+     "season": 1,
+     "number": 3
+    },
+    {
+     "file": "S 04.mkv",
+     "season": 1,
+     "number": 4
+    }
+   ],
+   "progress": {
+    "S 01.mkv": [
+     20,
+     1400,
+     false,
+     5
+    ]
+   },
+   "expect": "S 01.mkv",
+   "start": 0.0
+  },
+  {
+   "name": "30 seconds is kept",
+   "episodes": [
+    {
+     "file": "S 01.mkv",
+     "season": 1,
+     "number": 1
+    },
+    {
+     "file": "S 02.mkv",
+     "season": 1,
+     "number": 2
+    },
+    {
+     "file": "S 03.mkv",
+     "season": 1,
+     "number": 3
+    },
+    {
+     "file": "S 04.mkv",
+     "season": 1,
+     "number": 4
+    }
+   ],
+   "progress": {
+    "S 01.mkv": [
+     30,
+     1400,
+     false,
+     5
+    ]
+   },
+   "expect": "S 01.mkv",
+   "start": 30.0
+  },
+  {
+   "name": "after watching an old one again, back to where you were",
+   "episodes": [
+    {
+     "file": "S 01.mkv",
+     "season": 1,
+     "number": 1
+    },
+    {
+     "file": "S 02.mkv",
+     "season": 1,
+     "number": 2
+    },
+    {
+     "file": "S 03.mkv",
+     "season": 1,
+     "number": 3
+    },
+    {
+     "file": "S 04.mkv",
+     "season": 1,
+     "number": 4
+    }
+   ],
+   "progress": {
+    "S 01.mkv": [
+     0,
+     1400,
+     true,
+     30
+    ],
+    "S 02.mkv": [
+     0,
+     1400,
+     true,
+     10
+    ],
+    "S 03.mkv": [
+     0,
+     1400,
+     true,
+     20
+    ]
+   },
+   "expect": "S 04.mkv",
+   "start": 0.0
+  },
+  {
+   "name": "everything watched",
+   "episodes": [
+    {
+     "file": "S 01.mkv",
+     "season": 1,
+     "number": 1
+    },
+    {
+     "file": "S 02.mkv",
+     "season": 1,
+     "number": 2
+    },
+    {
+     "file": "S 03.mkv",
+     "season": 1,
+     "number": 3
+    },
+    {
+     "file": "S 04.mkv",
+     "season": 1,
+     "number": 4
+    }
+   ],
+   "progress": {
+    "S 01.mkv": [
+     0,
+     1400,
+     true,
+     1
+    ],
+    "S 02.mkv": [
+     0,
+     1400,
+     true,
+     2
+    ],
+    "S 03.mkv": [
+     0,
+     1400,
+     true,
+     3
+    ],
+    "S 04.mkv": [
+     0,
+     1400,
+     true,
+     4
+    ]
+   },
+   "expect": null,
+   "start": 0.0
+  },
+  {
+   "name": "an episode un-marked last is next",
+   "episodes": [
+    {
+     "file": "S 01.mkv",
+     "season": 1,
+     "number": 1
+    },
+    {
+     "file": "S 02.mkv",
+     "season": 1,
+     "number": 2
+    },
+    {
+     "file": "S 03.mkv",
+     "season": 1,
+     "number": 3
+    },
+    {
+     "file": "S 04.mkv",
+     "season": 1,
+     "number": 4
+    }
+   ],
+   "progress": {
+    "S 01.mkv": [
+     0,
+     1400,
+     true,
+     10
+    ],
+    "S 02.mkv": [
+     0,
+     1400,
+     false,
+     40
+    ],
+    "S 03.mkv": [
+     0,
+     1400,
+     true,
+     30
+    ]
+   },
+   "expect": "S 02.mkv",
+   "start": 0.0
+  },
+  {
+   "name": "after the last, the first one not watched",
+   "episodes": [
+    {
+     "file": "S 01.mkv",
+     "season": 1,
+     "number": 1
+    },
+    {
+     "file": "S 02.mkv",
+     "season": 1,
+     "number": 2
+    },
+    {
+     "file": "S 03.mkv",
+     "season": 1,
+     "number": 3
+    },
+    {
+     "file": "S 04.mkv",
+     "season": 1,
+     "number": 4
+    }
+   ],
+   "progress": {
+    "S 03.mkv": [
+     0,
+     1400,
+     true,
+     5
+    ],
+    "S 04.mkv": [
+     0,
+     1400,
+     true,
+     6
+    ]
+   },
+   "expect": "S 01.mkv",
+   "start": 0.0
+  },
+  {
+   "name": "a gap is filled from the start",
+   "episodes": [
+    {
+     "file": "S 01.mkv",
+     "season": 1,
+     "number": 1
+    },
+    {
+     "file": "S 02.mkv",
+     "season": 1,
+     "number": 2
+    },
+    {
+     "file": "S 03.mkv",
+     "season": 1,
+     "number": 3
+    },
+    {
+     "file": "S 04.mkv",
+     "season": 1,
+     "number": 4
+    }
+   ],
+   "progress": {
+    "S 02.mkv": [
+     0,
+     1400,
+     true,
+     10
+    ],
+    "S 04.mkv": [
+     0,
+     1400,
+     true,
+     20
+    ]
+   },
+   "expect": "S 01.mkv",
+   "start": 0.0
+  },
+  {
+   "name": "a second copy of a watched episode is not next",
+   "episodes": [
+    {
+     "file": "S 01.mkv",
+     "season": 1,
+     "number": 1
+    },
+    {
+     "file": "S 01v2.mkv",
+     "season": 1,
+     "number": 1
+    },
+    {
+     "file": "S 02.mkv",
+     "season": 1,
+     "number": 2
+    }
+   ],
+   "progress": {
+    "S 01.mkv": [
+     0,
+     1400,
+     true,
+     10
+    ]
+   },
+   "expect": "S 02.mkv",
+   "start": 0.0
+  }
+ ]
+}
