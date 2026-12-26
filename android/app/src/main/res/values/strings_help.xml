@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_help">Help</string>
+    <string name="help_title">Help</string>
+    <string name="help_button">Help for this page</string>
+    <string name="help_for_page">Help for this page</string>
+    <string name="help_search">Search the help</string>
+    <string name="help_good_to_know">Good to know</string>
+    <string name="help_see_also">See also</string>
+    <string name="help_take_me">Take me there</string>
+    <string name="help_all">All help topics</string>
+    <string name="help_new">New in %1$s</string>
+    <string name="help_none">Nothing found. Try other words.</string>
+    <string name="help_menu_hint">The menu button on the remote opens the help for the screen you\'re on.</string>
+</resources>

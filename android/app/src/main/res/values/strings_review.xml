@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Final review fixes (Android 0.34.0). -->
+<resources>
+    <string name="pair_code_none_seen">No other AniBox answered, not even when this device asked every address of your home network. Make sure AniBox is open on it and on the same Wi-Fi, or scan its QR code.</string>
+    <string name="setup_found_on">Found on the Wi-Fi: %1$s. Sign in only if this is your own device.</string>
+    <string name="party_start_failed">The party page couldn\'t start (%1$s).</string>
+</resources>

@@ -1,0 +1,78 @@
+{
+ "about": "1.84 (map I54): 'Not seen since <date>. Remove it?'. stale = not connected and now - max(lastSeen, firstStart) >= 30 days. lastSeen: the last time a connection to that device was open (Unix s, 0 = never since the update); firstStart: when this version first started on this device (Unix s). Run by app/tests/test_link_drop.py and the Android LinkDropTest.",
+ "days": 30,
+ "cases": [
+  {
+   "name": "seen yesterday",
+   "now": 1767225600,
+   "lastSeen": 1767139200,
+   "firstStart": 1759449600,
+   "connected": false,
+   "stale": false
+  },
+  {
+   "name": "seen 29 days ago",
+   "now": 1767225600,
+   "lastSeen": 1764720000,
+   "firstStart": 1759449600,
+   "connected": false,
+   "stale": false
+  },
+  {
+   "name": "seen exactly 30 days ago",
+   "now": 1767225600,
+   "lastSeen": 1764633600,
+   "firstStart": 1759449600,
+   "connected": false,
+   "stale": true
+  },
+  {
+   "name": "seen 45 days ago",
+   "now": 1767225600,
+   "lastSeen": 1763337600,
+   "firstStart": 1759449600,
+   "connected": false,
+   "stale": true
+  },
+  {
+   "name": "connected now, last seen long ago",
+   "now": 1767225600,
+   "lastSeen": 1763337600,
+   "firstStart": 1759449600,
+   "connected": true,
+   "stale": false
+  },
+  {
+   "name": "never seen, version started 10 days ago (no false alarm after an update)",
+   "now": 1767225600,
+   "lastSeen": 0,
+   "firstStart": 1766361600,
+   "connected": false,
+   "stale": false
+  },
+  {
+   "name": "never seen, version started 31 days ago",
+   "now": 1767225600,
+   "lastSeen": 0,
+   "firstStart": 1764547200,
+   "connected": false,
+   "stale": true
+  },
+  {
+   "name": "seen 40 days ago but the version started 5 days ago",
+   "now": 1767225600,
+   "lastSeen": 1763769600,
+   "firstStart": 1766793600,
+   "connected": false,
+   "stale": false
+  },
+  {
+   "name": "nothing known at all",
+   "now": 1767225600,
+   "lastSeen": 0,
+   "firstStart": 0,
+   "connected": false,
+   "stale": false
+  }
+ ]
+}

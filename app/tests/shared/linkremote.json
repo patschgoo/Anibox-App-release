@@ -1,0 +1,86 @@
+{
+ "note": "Link from anywhere (1.76 / Android 0.47): code -> group key, pair secret, salt; typed -> normalized. Shared by test_linkremote.py and LinkRemoteTest.kt. 'guest' (1.90 / Android 0.60, review A5): the same codes with the share-with-friends recipe (salts anibox-guest|v1, |pair, |salt).",
+ "keys": [
+  {
+   "code": "0123456789AB",
+   "group": "0e4e88db0b03d68a754f2614fbd128374b1399e00e2fc0c455c748a597ead589",
+   "secret": "685699",
+   "salt": "9c143f39",
+   "spaced": "0123 4567 89AB"
+  },
+  {
+   "code": "ZZZZZZZZZZZZ",
+   "group": "0f3e53f7cc3b8eb1ffb997b41b0393fe0d82cdee174dfa831d73d0bf980ccf14",
+   "secret": "432310",
+   "salt": "0de6abbe",
+   "spaced": "ZZZZ ZZZZ ZZZZ"
+  },
+  {
+   "code": "K7M2Q9X4TRHD",
+   "group": "898dbf1a980d3b231ac772b8cfa066fe5aa566539841c29bc1322fa81afd1262",
+   "secret": "317757",
+   "salt": "a149b78e",
+   "spaced": "K7M2 Q9X4 TRHD"
+  }
+ ],
+ "normalize": [
+  [
+   "k7m2-q9x4-trhd",
+   "K7M2Q9X4TRHD"
+  ],
+  [
+   "K7M2 Q9X4 TRHD",
+   "K7M2Q9X4TRHD"
+  ],
+  [
+   "oi1l-0000-0000",
+   "011100000000"
+  ],
+  [
+   "K7M2Q9X4TRH",
+   ""
+  ],
+  [
+   "K7M2Q9X4TRHU",
+   ""
+  ],
+  [
+   "  abcd efgh jkmn ",
+   "ABCDEFGHJKMN"
+  ],
+  [
+   "ABCD-EFGH-JKMN-P",
+   ""
+  ],
+  [
+   "",
+   ""
+  ]
+ ],
+ "guest": [
+  {
+   "kind": "guest",
+   "code": "0123456789AB",
+   "group": "b640716a5fa8f20f8d7fc0359f597f9d9b87fdc2a6922bb0944cc513a602dd4b",
+   "secret": "983844",
+   "salt": "4f43a372",
+   "spaced": "0123 4567 89AB"
+  },
+  {
+   "kind": "guest",
+   "code": "ZZZZZZZZZZZZ",
+   "group": "0b314031c93eee044e29550ed73f6171833e8142d85b5e6dff8b17eea467b315",
+   "secret": "731591",
+   "salt": "5df65426",
+   "spaced": "ZZZZ ZZZZ ZZZZ"
+  },
+  {
+   "kind": "guest",
+   "code": "K7M2Q9X4TRHD",
+   "group": "9a790ede7cbb7ef2bdace95653c07bbca73c0079e88efc3659ebbd310b6ba87d",
+   "secret": "983535",
+   "salt": "b85412e1",
+   "spaced": "K7M2 Q9X4 TRHD"
+  }
+ ]
+}

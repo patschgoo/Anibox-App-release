@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.60.0 (Review D8): „Falsches Datum?“ für ein eigenes Video, von Hand gesetzt und auf diesem Gerät gespeichert. -->
+<resources>
+    <string name="hdate_kicker">Datum</string>
+    <string name="hdate_none">In den Namen wurde kein Datum gefunden.</string>
+    <string name="hdate_from_names">%1$s, aus den Namen des Ordners und seiner Videos.</string>
+    <string name="hdate_by_hand">%1$s, auf diesem Gerät von Hand gesetzt.</string>
+    <string name="hdate_wrong">Falsches Datum?</string>
+    <string name="hdate_field">Datum (2019-07-14, 14.07.2019 oder ein Jahr)</string>
+    <string name="hdate_bad">Das ist kein Datum. Tipp es wie 2019-07-14, 14.07.2019 oder 2019.</string>
+    <string name="hdate_save">Speichern</string>
+    <string name="hdate_reset">Datum aus den Namen nehmen</string>
+</resources>

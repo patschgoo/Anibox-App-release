@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.32.0: Movie night on the Shield (strings_party.xml) -->
+<resources>
+    <string name="party_kicker">Filmabend</string>
+    <string name="party_note">Freunde in deinem WLAN scannen einen Code und wählen im Browser ihres Handys Folgen für eine gemeinsame Liste, ohne App. Sie läuft nach dem, was gerade läuft. Die Seite ist nur aus deinem Heimnetz erreichbar und nur, solange der Filmabend läuft.</string>
+    <string name="party_on">Filmabend an</string>
+    <string name="party_on_note">Jedes Mal ein neuer geheimer Link. Die Liste verschwindet beim Ausschalten.</string>
+    <string name="party_scan">Scanne das mit einer Handykamera.</string>
+    <string name="party_no_address">Keine Adresse im Heimnetz gefunden. Ist das Gerät im WLAN?</string>
+    <string name="party_control">Gäste dürfen die Fernbedienung nutzen</string>
+    <string name="party_control_note">Pause, 10 oder 30 Sekunden springen, weiter, zurück und etwas von der Liste sofort spielen.</string>
+    <string name="party_list">Als Nächstes</string>
+    <string name="party_empty">Noch nichts ausgewählt.</string>
+    <string name="party_by">hinzugefügt von %1$s</string>
+    <string name="party_remove">Entfernen</string>
+</resources>

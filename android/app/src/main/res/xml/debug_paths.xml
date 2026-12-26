@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the newest "Send debug info" report (cache/debug/) and a downloaded update (cache/update/) can be handed to another app. -->
+<paths>
+    <cache-path name="debug" path="debug/" />
+    <cache-path name="update" path="update/" />
+</paths>

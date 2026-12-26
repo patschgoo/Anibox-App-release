@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.81.0: Openings und Endings, gefunden durch den Vergleich des Tons der Folgen einer Serie auf diesem Gerät (SkipFinder). -->
+<resources>
+    <string name="skipfind_switch">Openings und Endings am Ton erkennen</string>
+    <string name="skipfind_note">Für Folgen ohne Sprungmarken: Wenn eine startet, vergleicht dieses Gerät ihren Ton mit den Folgen daneben und findet das Opening und Ending, das sie gemeinsam haben. Klappt auch bei Synchros und TV-Aufnahmen. Nur zu Hause oder vom eigenen Laufwerk dieses Geräts; nichts geht ins Internet.</string>
+    <string name="skipfind_again">Neu suchen</string>
+</resources>

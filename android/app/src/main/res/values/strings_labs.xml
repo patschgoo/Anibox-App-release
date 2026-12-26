@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Labs, spoiler-free mode and subtitle timing per show (0.35.0, like the PC's 1.63; ui/LabsUi.kt, player/PlayerControls.kt) -->
+<resources>
+    <string name="labs_kicker">Labs</string>
+    <string name="labs_title">Labs: newer features</string>
+    <string name="labs_note">Off: a smaller AniBox for your first test. Turn it on again any time.</string>
+    <string name="labs_spoiler">Spoiler-free mode</string>
+    <string name="labs_spoiler_note">Episodes you haven\'t watched yet: pictures blurred, titles shown as \"Episode 5\", descriptions hidden. \"Show title and picture\" in an episode\'s menu reveals it.</string>
+    <string name="labs_spoiler_show">Show title and picture</string>
+    <string name="labs_sub_timing">Subtitle timing</string>
+    <string name="labs_sub_later">Subtitles %1$s s later</string>
+    <string name="labs_sub_earlier">Subtitles %1$s s earlier</string>
+    <string name="labs_sub_on_time">Subtitles on time</string>
+    <string name="labs_sub_earlier_step">−0.1 s</string>
+    <string name="labs_sub_later_step">+0.1 s</string>
+    <string name="labs_sub_reset">Reset</string>
+</resources>

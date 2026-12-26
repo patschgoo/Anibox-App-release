@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.67.0 (map I60): Tools and fixes → Full test, one step per item of the home checklist. -->
+<resources>
+    <string name="full_test_lang">en</string>
+    <string name="full_test_kicker">Full test</string>
+    <string name="full_test_intro">Every item of the home checklist that this device can test, one step each. Run the automatic checks first, then go through the rest with Take me there and say how it went. At the end, send the report.</string>
+    <string name="full_test_auto">Run automatic checks</string>
+    <string name="full_test_running">Checking … %1$s</string>
+    <string name="full_test_step_setup">Check my setup</string>
+    <string name="full_test_step_tests">Device tests</string>
+    <string name="full_test_open">Show the steps</string>
+    <string name="full_test_goto">Take me there</string>
+    <string name="full_test_checked">checked by AniBox</string>
+    <string name="full_test_automatic">automatic</string>
+    <plurals name="full_test_problems">
+        <item quantity="one">%1$d problem</item>
+        <item quantity="other">%1$d problems</item>
+    </plurals>
+    <plurals name="full_test_log">
+        <item quantity="one">%1$d log line kept for the report</item>
+        <item quantity="other">%1$d log lines kept for the report</item>
+    </plurals>
+</resources>

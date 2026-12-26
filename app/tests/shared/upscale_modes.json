@@ -1,0 +1,28 @@
+{
+ "about": "Anime4K sets; upscale.MODES (PC) and Upscale.MODES (Android) must equal these.",
+ "modes": {
+  "sharp": [
+   "Clamp_Highlights",
+   "Restore_CNN_M",
+   "Upscale_CNN_x2_M",
+   "AutoDownscalePre_x2",
+   "AutoDownscalePre_x4",
+   "Upscale_CNN_x2_S"
+  ],
+  "soft": [
+   "Clamp_Highlights",
+   "Restore_CNN_Soft_M",
+   "Upscale_CNN_x2_M",
+   "AutoDownscalePre_x2",
+   "AutoDownscalePre_x4",
+   "Upscale_CNN_x2_S"
+  ],
+  "light": [
+   "Clamp_Highlights",
+   "Restore_CNN_S",
+   "Upscale_CNN_x2_S",
+   "AutoDownscalePre_x2",
+   "AutoDownscalePre_x4"
+  ]
+ }
+}

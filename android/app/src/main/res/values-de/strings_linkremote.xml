@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="anywhere_title">Von überall verknüpfen</string>
+    <string name="anywhere_note">Für die erste Verknüpfung, wenn das andere Gerät nicht in diesem WLAN ist. Aus, bis du es drückst, dann gilt ein Code 10 Minuten lang.</string>
+    <string name="anywhere_show">Code für 10 Minuten zeigen</string>
+    <string name="anywhere_show_note">Gib diesen Code auf dem anderen Gerät ein (Einstellungen → Geräte und Verknüpfung → Erweitert → Von überall verknüpfen), in jedem Netz. Er gilt einmal, noch %1$d Min.</string>
+    <string name="anywhere_stop">Stopp</string>
+    <string name="anywhere_linked">%1$s ist verknüpft. Es erscheint innerhalb einer Minute unter Verknüpfte Geräte.</string>
+    <string name="anywhere_field">Code vom anderen Gerät</string>
+    <string name="anywhere_link">Verknüpfen</string>
+    <string name="anywhere_looking">Suche das Gerät, das diesen Code zeigt (bis zu 2 Minuten) …</string>
+    <string name="anywhere_ok">Mit %1$s verknüpft.</string>
+    <string name="anywhere_notfound">Kein Gerät mit diesem Code gefunden. Prüf den Code und ob „Von überall verknüpfen“ dort noch an ist. Wenn beide im Mobilfunk oder hinter strengen Routern sind, verknüpfe sie einmal zu Hause.</string>
+    <string name="anywhere_off">Der Code passte, aber AniBox Link ist auf %1$s aus. Schalte es dort ein und versuch es nochmal.</string>
+    <string name="anywhere_unreachable">%1$s gefunden, aber das Verknüpfen wurde nicht fertig. Versuch es nochmal.</string>
+    <string name="anywhere_bad_code">Das ist kein Code für „Von überall verknüpfen“. Er hat 12 Buchstaben und Ziffern, z. B. ABCD EFGH JKMN.</string>
+    <string name="anywhere_both">Nichts wurde verknüpft: %1$s und dieses Gerät sind beide schon mit anderen Geräten verknüpft. Tippe im selben WLAN in der Geräteliste auf %1$s: Mit einem Tipp lassen sich die zwei Links zusammenlegen.</string>
+    <string name="anywhere_cancelled">Gestoppt. Nichts wurde verknüpft.</string>
+    <string name="anywhere_no_meeting">Von überall verknüpfen braucht den kostenlosen öffentlichen Treffpunkt. Schalte ihn unten ein und versuch es noch mal.</string>
+    <string name="pair_locked">Es wurden zu viele falsche Codes eingegeben. In ein paar Minuten gibt es einen neuen Code.</string>
+</resources>
