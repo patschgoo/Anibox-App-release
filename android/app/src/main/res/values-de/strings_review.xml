@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Final review fixes (Android 0.34.0). -->
+<resources>
+    <string name="pair_code_none_seen">Kein anderes AniBox hat geantwortet, auch nicht, als dieses Gerät jede Adresse deines Heimnetzes einzeln gefragt hat. Prüf, dass AniBox dort offen und im gleichen WLAN ist, oder scanne seinen QR-Code.</string>
+    <string name="setup_found_on">Im WLAN gefunden: %1$s. Melde dich nur an, wenn das dein eigenes Gerät ist.</string>
+    <string name="party_start_failed">Die Filmabend-Seite konnte nicht starten (%1$s).</string>
+</resources>

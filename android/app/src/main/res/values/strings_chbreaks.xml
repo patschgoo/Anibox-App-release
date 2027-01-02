@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Breaks and the look of your own channels (the PC's texts, channelbreaks.card_text) -->
+    <string name="chb_tag">CH %1$s · %2$s</string>
+    <string name="chb_back">We\'ll be right back</string>
+    <string name="chb_coming_up">Coming up: %1$s</string>
+    <string name="chb_welcome">Welcome to %1$s</string>
+    <string name="chb_signoff">That\'s all for now</string>
+    <string name="chb_back_at">Back at %1$s</string>
+    <string name="chb_back_at_caps">BACK AT %1$s</string>
+    <string name="chb_off_air_caps">OFF AIR</string>
+    <string name="chb_stand_by">PLEASE STAND BY</string>
+    <string name="chb_press_play">Press play to go on</string>
+    <string name="chb_now">CH %1$s · now</string>
+    <string name="chb_next_coming">Coming up</string>
+    <string name="chb_next_after">After the break</string>
+    <string name="chb_next_up">Up next · %1$s</string>
+    <string name="chb_break">Break · %1$d of %2$d · %3$d s left</string>
+    <string name="chb_behind">%1$s behind live</string>
+    <string name="chb_back_to_live">Back to live</string>
+    <string name="chb_no_pause">Live channel: no pausing</string>
+    <string name="chb_no_seek">Live channel: no seeking</string>
+    <string name="chb_ahead">That\'s live: you can\'t go further ahead</string>
+    <string name="chb_went_live">Back to live (you were more than 5 hours behind)</string>
+</resources>

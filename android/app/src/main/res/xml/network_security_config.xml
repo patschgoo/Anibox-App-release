@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- mpv reads each episode from the app's own server on 127.0.0.1 (plain HTTP, never leaves the phone), and on the
+     Shield its own Plex answers on 127.0.0.1:32400. Everything else stays HTTPS-only (another Plex at home is
+     reached through its https plex.direct address). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.31.0: Discover, cast and trailer, watch order (strings_discover.xml) -->
+<resources>
+    <string name="disc_winter">Winter</string>
+    <string name="disc_spring">Spring</string>
+    <string name="disc_summer">Summer</string>
+    <string name="disc_fall">Fall</string>
+    <string name="disc_have">Yours</string>
+    <string name="disc_because_short">Because of</string>
+    <string name="disc_season_kicker">New in %1$s %2$d</string>
+    <string name="disc_for_you">Because you watched</string>
+    <string name="disc_open">More in Discover</string>
+    <string name="disc_title">Discover</string>
+    <string name="disc_note">From AniList. Only the season and the MyAnimeList numbers of shows you finished are sent, nothing about your library.</string>
+    <string name="disc_earlier">Earlier</string>
+    <string name="disc_later">Later</string>
+    <string name="disc_offline">AniList can\'t be reached right now.</string>
+    <string name="disc_empty">Nothing listed for this season yet.</string>
+    <string name="disc_year_kicker">Your %1$d</string>
+    <string name="disc_year_none">Nothing watched on this device in that year.</string>
+    <string name="disc_year_total">%1$d episodes · %2$.1f hours · on %3$d days</string>
+    <string name="disc_year_busiest">Most in %1$s</string>
+    <string name="disc_hours">%1$.1f h</string>
+    <string name="disc_finished">finished</string>
+    <string name="disc_cast">Characters and voices</string>
+    <string name="disc_trailer">Trailer</string>
+    <string name="disc_order_kicker">Watch order</string>
+    <string name="disc_order_next">Next in order: %1$s</string>
+    <string name="disc_order_before">Not watched yet, from before: %1$s</string>
+    <string name="disc_order_watched">watched</string>
+    <string name="disc_order_partly">started</string>
+    <string name="disc_order_unwatched">yours, not watched</string>
+    <string name="disc_order_missing">not on your drives</string>
+    <string name="disc_order_optional">optional</string>
+    <string name="disc_order_all">Show all %1$d</string>
+    <plurals name="disc_year_run">
+        <item quantity="one">longest run %1$d day</item>
+        <item quantity="other">longest run %1$d days</item>
+    </plurals>
+</resources>

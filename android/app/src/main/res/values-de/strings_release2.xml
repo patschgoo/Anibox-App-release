@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_about_libs">Bibliotheken: %1$s</string>
+    <string name="link_about_first">%1$s (%2$d Serien)</string>
+    <string name="link_about_lib">%1$s (%2$d)</string>
+    <string name="link_about_more">+%1$d weitere</string>
+    <string name="link_about_no_libs">Bibliotheken: keine</string>
+    <string name="link_about_sync">Sync-Ordner: %1$s</string>
+    <string name="link_about_asof">Stand %1$s</string>
+    <string name="link_about_old">Aktualisiere dort AniBox, um seine Bibliotheken zu sehen.</string>
+    <string name="link_old_self_btn">Altes %1$s? Entfernen</string>
+    <string name="link_old_self_title">Das alte %1$s entfernen?</string>
+    <string name="link_old_self_text">%1$s ist als neues Gerät wieder verknüpft, also ist dieser Eintrag (gleicher Name, nicht verbunden) wohl das alte. Entfernen wirkt wie sonst auch: Alle verknüpften Geräte bekommen einen neuen Schlüssel, und das alte kann nicht zurück.</string>
+    <string name="ask_old_self">Das ist dein altes %1$s: das alte entfernen</string>
+    <string name="ask_merge_btn">Die zwei Links zusammenlegen</string>
+    <string name="ask_merge_explain">Dieses Gerät und die mit ihm verknüpften Geräte kommen in den Link von %1$s.</string>
+    <string name="ask_merge_title_in">Deinen Link mit dem von %1$s zusammenlegen?</string>
+    <string name="ask_merge_in">%1$s möchte seinen Link (%2$s Geräte) mit deinem (%3$d Geräte) zusammenlegen.</string>
+    <string name="ask_merge_waiting">%1$s wird gefragt, ob die zwei Links zusammengelegt werden…</string>
+    <string name="ask_both_old">Auf %1$s läuft ein älteres AniBox. Aktualisiere es, um die Links zusammenzulegen.</string>
+    <string name="ask_keeper_other">Der Schlüsselverwalter deines Links ist %1$s. Leg die Links von dort aus zusammen.</string>
+    <string name="pair_both_code">Nichts wurde verknüpft: %1$s und dieses Gerät sind beide schon mit anderen Geräten verknüpft. Tippe stattdessen im selben WLAN in der Geräteliste auf %1$s: Mit einem Tipp lassen sich die zwei Links zusammenlegen.</string>
+    <string name="sync_own_line">Dein Sync-Ordner: %1$s (auf diesem Gerät). Verknüpfte Geräte tauschen Bibliothek und Fortschritt über AniBox Link aus.</string>
+    <string name="sync_shared_line">Dein Sync-Ordner: %1$s (ein freigegebener Ordner; Geräte mit älterem AniBox nutzen ihn auch).</string>
+    <string name="sync_change">Ändern…</string>
+    <string name="sync_shared_old">Freigegebenen Ordner nutzen (älteres AniBox)…</string>
+    <string name="sync_change_title">Sync-Ordner verschieben</string>
+    <string name="sync_change_note">AniBox kopiert jede Datei in einen Ordner „AniBox Sync“ am neuen Ort, prüft die Größen, stellt um und löscht erst dann die alten Kopien genau dieser Dateien. Sonst wird nichts angefasst.</string>
+    <string name="sync_place_own">Eigener Speicher dieses Geräts</string>
+    <string name="sync_place_card">Speicherkarte (eigener Ordner von AniBox)</string>
+    <string name="sync_place_drive">Ein Ordner auf einer Festplatte…</string>
+    <string name="sync_place_drive_note">Wähle einen Ordner; der Ordner „AniBox Sync“ kommt hinein.</string>
+    <string name="sync_move_here">Hierher verschieben</string>
+    <string name="sync_moving">Der Sync-Ordner wird verschoben…</string>
+    <string name="sync_moved">Verschoben: Dein Sync-Ordner ist jetzt %1$s.</string>
+    <string name="sync_move_failed">Nichts wurde verschoben (%1$s). Dein Sync-Ordner bleibt bei %2$s.</string>
+    <string name="sync_move_same">Dein Sync-Ordner ist schon dort.</string>
+    <string name="sync_move_inside">Wähle einen Ort außerhalb deines Sync-Ordners.</string>
+    <string name="sync_move_left">Verschoben, aber %1$d alte Datei(en) in %2$s ließen sich nicht löschen. Du kannst sie selbst löschen.</string>
+    <string name="err_no_library_own">Noch keine Bibliothek. Verknüpfe dieses Gerät mit dem, das deine Bibliothek pflegt (seine Bibliothek kommt über AniBox Link), oder hak Bibliotheken auf den Festplatten dieses Geräts an.</string>
+    <string name="err_folder_missing_own">Dein Sync-Ordner %1$s ist nicht mehr da. Wähle einen anderen Ort unter Einstellungen → Geräte und Verknüpfung → Sync-Ordner.</string>
+    <string name="home_saved">Gespeichert. Tippe auf Jetzt lesen, wenn AniBox sie einlesen soll.</string>
+    <string name="setup_libs_hint">Hak die Ordner an, die Bibliotheken sind. Gelesen wird erst, wenn du auf Jetzt lesen tippst.</string>
+    <string name="setup_continue">Weiter</string>
+    <string name="setup_shared_title">Freigegebenen Sync-Ordner nutzen</string>
+    <string name="setup_shared_hint">Nur für einen PC oder ein Shield mit älterem AniBox: Code scannen, einfügen oder den Ordner eintippen.</string>
+</resources>

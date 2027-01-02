@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burnin_kicker">Untertitel im Bild (Test)</string>
+    <string name="burnin_intro">Plex Live TV zeigt keine eigenen Untertitelspuren. Dieser Test prüft, ob dieses Gerät sie ins Bild zeichnen kann, während ein Sender läuft: Der Player von AniBox zeichnet 10 Minuten einer Folge mit Untertiteln in normalem Tempo in den Video-Encoder, dabei wird der Ton umgewandelt und der Stream für Plex zusammengesetzt, wie bei einem echten Sender. Die Folge wird nur gelesen. Auf deinen Laufwerken und in Plex ändert sich nichts.</string>
+    <string name="burnin_start">Test starten</string>
+    <string name="burnin_again">Noch mal testen</string>
+    <string name="burnin_stop">Test stoppen</string>
+    <string name="burnin_watch">Probe ansehen</string>
+    <string name="burnin_note">Für ein echtes Bild spiel währenddessen auf einem anderen Gerät etwas über Plex ab. Das Ergebnis steht auch in „Fehlerinfo senden“.</string>
+    <string name="burnin_running">%1$s von %2$s fertig · %3$s× normales Tempo</string>
+    <string name="burnin_fast">Es kommt mit. Dieses Gerät kann Untertitel für einen Sender einbrennen.</string>
+    <string name="burnin_borderline">Gerade so. Es ist etwas zurückgefallen und kann ruckeln, wenn Plex viel zu tun hat.</string>
+    <string name="burnin_slow">Es kommt nicht mit: Für einen Sender ist dieses Gerät zu langsam.</string>
+    <string name="burnin_no_subs">In dieser Folge wurden keine Untertitel gefunden. Nimm eine mit Untertiteln.</string>
+    <string name="burnin_failed">Der Test hat nicht geklappt: %1$s</string>
+    <string name="burnin_speed">%1$s× normales Tempo (%2$s der Folge in %3$s)</string>
+    <string name="burnin_details">%1$s · %2$s fps · dekodiert vom %3$s · Untertitel %4$s</string>
+    <string name="burnin_hardware">Videochip</string>
+    <string name="burnin_software">Prozessor (kein Videochip für diese Datei)</string>
+    <string name="burnin_load">Nur AniBox: %1$d %% des Prozessors (Plex kommt dazu) · am heißesten %2$s · %3$d Bilder ausgelassen</string>
+    <string name="burnin_pick_title">Serie für den Test wählen</string>
+    <string name="burnin_pick_note">Der Test nimmt die erste Folge. Serien mit gestalteten Untertiteln (ASS) stehen oben.</string>
+    <string name="burnin_pick_none">Keine Serie hat eine Folge auf den eigenen Laufwerken dieses Geräts.</string>
+    <string name="burnin_styled">gestaltete Untertitel</string>
+    <string name="burnin_subs">Untertitel: %1$s</string>
+    <string name="burnin_subs_unknown">Untertitel unbekannt</string>
+    <string name="burnin_sound">Ton: %1$s · kam mit</string>
+    <string name="burnin_sound_late">Ton: %1$s · am Ende %2$s s zurück</string>
+    <string name="burnin_sound_none">Ton: bei diesem Lauf nicht dabei (%1$s)</string>
+    <string name="burnin_old_run">Dieses Ergebnis stammt aus einer älteren Art von Test (so schnell wie möglich, nur das Bild). Teste noch mal für die echte Last.</string>
+</resources>
