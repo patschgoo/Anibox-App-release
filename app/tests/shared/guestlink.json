@@ -1,0 +1,228 @@
+{
+ "keys": [
+  {
+   "s": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "id": "0f121095519e4920",
+   "files": "6c46e1ba932c68d8af82beca368d875a"
+  },
+  {
+   "s": "abababababababababababababababababababababababababababababababab",
+   "id": "20d448af64e881c9",
+   "files": "5e25173e93c3c731df875d4384405e88"
+  }
+ ],
+ "doc": {
+  "library": {
+   "format": 1,
+   "pc": "Living room PC",
+   "libraries": [
+    {
+     "name": "Anime",
+     "kind": "anime"
+    },
+    {
+     "name": "Movies",
+     "kind": "movie"
+    },
+    {
+     "name": "Home video",
+     "kind": "homevideo"
+    }
+   ],
+   "shares": [
+    {
+     "id": "s1",
+     "host": "SHIELD",
+     "share": "Drive A"
+    }
+   ],
+   "hosts": [
+    {
+     "id": "pc-1",
+     "key": "secret-key",
+     "port": 49640
+    }
+   ],
+   "prefs": {
+    "audio": [
+     "ja"
+    ]
+   },
+   "profiles": [
+    {
+     "id": "p1",
+     "name": "Sam"
+    }
+   ],
+   "lists": {
+    "malClientId": "abc"
+   },
+   "shows": [
+    {
+     "id": "Anime\\Frieren",
+     "library": "Anime",
+     "folder": "Frieren",
+     "title": "Frieren",
+     "year": 2023,
+     "kind": "anime",
+     "description": "An elf mage.",
+     "genres": [
+      "Fantasy"
+     ],
+     "poster": "frieren-1.jpg",
+     "lock": "locked",
+     "certain": true,
+     "tv": {
+      "plex": "ok"
+     },
+     "episodes": [
+      {
+       "key": "Anime\\Frieren\\Frieren 01.mkv",
+       "file": "Frieren/Frieren 01.mkv",
+       "number": 1,
+       "label": "Episode 1",
+       "title": "The Journey's End",
+       "duration": 1440.2,
+       "share": "s1",
+       "path": "Anime/Frieren/Frieren 01.mkv",
+       "subFiles": [
+        "Frieren 01.en.srt"
+       ],
+       "host": "pc-1",
+       "locked": true
+      },
+      {
+       "key": "Anime\\Frieren\\Frieren 02.mkv",
+       "file": "Frieren 02.mkv",
+       "number": 2,
+       "label": "",
+       "title": "",
+       "duration": null,
+       "local": true
+      }
+     ]
+    },
+    {
+     "id": "Movies\\Spirited Away",
+     "library": "Movies",
+     "folder": "Spirited Away",
+     "title": "Spirited Away",
+     "year": 2001,
+     "kind": "movie",
+     "poster": "",
+     "episodes": [
+      {
+       "key": "Movies\\Spirited Away\\Spirited Away.mkv",
+       "file": "Spirited Away.mkv",
+       "duration": 7500
+      }
+     ]
+    },
+    {
+     "id": "Home video\\Holiday",
+     "library": "Home video",
+     "title": "Holiday",
+     "episodes": [
+      {
+       "key": "Home video\\Holiday\\a.mp4",
+       "file": "a.mp4"
+      }
+     ]
+    }
+   ]
+  },
+  "libs": [
+   "Anime",
+   "Movies",
+   "Nope"
+  ],
+  "name": "Living room PC",
+  "kind": "pc",
+  "want": {
+   "v": 1,
+   "name": "Living room PC",
+   "kind": "pc",
+   "libraries": [
+    {
+     "name": "Anime",
+     "kind": "anime"
+    },
+    {
+     "name": "Movies",
+     "kind": "movie"
+    }
+   ],
+   "shows": [
+    {
+     "id": "Anime\\Frieren",
+     "library": "Anime",
+     "title": "Frieren",
+     "year": 2023,
+     "kind": "anime",
+     "description": "An elf mage.",
+     "genres": [
+      "Fantasy"
+     ],
+     "poster": "frieren-1.jpg",
+     "episodes": [
+      {
+       "key": "Anime\\Frieren\\Frieren 01.mkv",
+       "number": 1,
+       "label": "Episode 1",
+       "title": "The Journey's End",
+       "duration": 1440.2,
+       "subFiles": [
+        "Frieren 01.en.srt"
+       ],
+       "file": "Frieren 01.mkv"
+      },
+      {
+       "key": "Anime\\Frieren\\Frieren 02.mkv",
+       "number": 2,
+       "file": "Frieren 02.mkv"
+      }
+     ]
+    },
+    {
+     "id": "Movies\\Spirited Away",
+     "library": "Movies",
+     "title": "Spirited Away",
+     "year": 2001,
+     "kind": "movie",
+     "episodes": [
+      {
+       "key": "Movies\\Spirited Away\\Spirited Away.mkv",
+       "duration": 7500,
+       "file": "Spirited Away.mkv"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "split": [
+  [
+   "guest:0f121095519e4920:Anime\\Frieren\\Frieren 01.mkv",
+   [
+    "0f121095519e4920",
+    "Anime\\Frieren\\Frieren 01.mkv"
+   ]
+  ],
+  [
+   "guest:short:x",
+   null
+  ],
+  [
+   "ia:abc/x",
+   null
+  ],
+  [
+   "guest:0f121095519e4920:",
+   null
+  ],
+  [
+   "guest:GGGGGGGGGGGGGGGG:x",
+   null
+  ]
+ ]
+}

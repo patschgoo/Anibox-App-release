@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- review UX-012: error texts of subtitle sites, list sites and Plex, in the phone's language (the log keeps English) -->
+    <string name="err_jimaku_key">Jimaku needs your free API key.</string>
+    <string name="err_jimaku_key_bad">Jimaku didn\'t take the API key.</string>
+    <string name="err_jimaku_busy">Jimaku is busy. Try again in a moment.</string>
+    <string name="err_jimaku_code">Jimaku answered with an error (%1$d).</string>
+    <string name="err_jimaku_show">Jimaku has nothing for this show.</string>
+    <string name="err_jimaku_episode">Jimaku has no files for this episode.</string>
+    <string name="err_jimaku_elsewhere">That download isn\'t on jimaku.cc.</string>
+    <string name="err_jimaku_download">The download from Jimaku failed (%1$d).</string>
+    <string name="err_os_key">OpenSubtitles needs your free API key.</string>
+    <string name="err_os_limit">You reached today\'s OpenSubtitles download limit. Try again tomorrow.</string>
+    <string name="err_os_login_bad">OpenSubtitles didn\'t take the user name or password.</string>
+    <string name="err_os_login_again">OpenSubtitles wants you to sign in again.</string>
+    <string name="err_os_key_bad">OpenSubtitles didn\'t take the API key.</string>
+    <string name="err_os_busy">OpenSubtitles is busy. Try again in a moment.</string>
+    <string name="err_os_nothing">OpenSubtitles found nothing.</string>
+    <string name="err_os_code">OpenSubtitles answered with an error (%1$d).</string>
+    <string name="err_os_episode">OpenSubtitles has nothing for this episode in your languages.</string>
+    <string name="err_os_account">Downloading from OpenSubtitles needs your free OpenSubtitles account (user name and password).</string>
+    <string name="err_os_signin">OpenSubtitles didn\'t sign you in.</string>
+    <string name="err_os_download">The download from OpenSubtitles failed (%1$d).</string>
+    <string name="err_os_no_download">OpenSubtitles gave no download.</string>
+    <string name="err_site_unreadable_code">%1$s sent something AniBox can\'t read (%2$d).</string>
+    <string name="err_site_code">%1$s answered with an error (%2$d).</string>
+    <string name="err_mal_signin">MyAnimeList didn\'t accept the sign-in. Check your MyAnimeList app (App Type “other”), then try again.</string>
+    <string name="err_mal_no_signin">MyAnimeList didn\'t send a sign-in.</string>
+    <string name="err_anilist_missing">AniList doesn\'t have this show.</string>
+    <string name="err_plextv_unreadable">plex.tv sent something AniBox can\'t read.</string>
+    <string name="err_plex_unreadable">Plex sent something AniBox can\'t read.</string>
+    <string name="err_plex_signin">Plex didn\'t accept the sign-in. Sign in again.</string>
+</resources>

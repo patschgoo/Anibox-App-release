@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="subs_kicker">Subtitle sites</string>
+    <string name="subs_intro">When an episode has no subtitles in your language, the player can look on Jimaku (Japanese, for anime) and OpenSubtitles, with your own free keys. Nothing is sent until you search; then only the show\'s name or AniList number and the episode number go out. Downloads stay in this app, never next to your videos.</string>
+    <string name="subs_none">No keys yet.</string>
+    <string name="subs_have">Set up: %1$s</string>
+    <string name="subs_set_up">Set up on your phone</string>
+    <string name="subs_change">Change on your phone</string>
+    <string name="subs_forget">Forget the keys</string>
+    <string name="subs_qr_note">Scan this with your phone (on the home Wi-Fi) and type your keys there. It works for 15 minutes.</string>
+    <string name="subs_qr_done">Saved. You can close this.</string>
+    <string name="subs_page_done">Saved. You can close this page; the TV is ready.</string>
+    <string name="subs_page_kept">saved; leave empty to keep it</string>
+    <string name="subs_page_intro">Both are free and optional. Your keys stay on the TV, sealed; they don\'t go to the PC or the sync folder.</string>
+    <string name="subs_page_jimaku">Japanese subtitles for anime. Sign up on jimaku.cc, open your account page and create an API key.</string>
+    <string name="subs_page_os">Many languages. Sign up on opensubtitles.com, open opensubtitles.com/consumers, add a consumer (any name) and copy its API key. Downloads also need your user name and password.</string>
+    <string name="subs_page_user">User name</string>
+    <string name="subs_page_password">Password</string>
+    <string name="subs_page_save">Save</string>
+    <string name="subs_online_find">Find subtitles online …</string>
+    <string name="subs_online_title">Subtitles online</string>
+    <string name="subs_online_none">Nothing found for this episode in your languages.</string>
+    <string name="subs_homevideo">This is a home video library: AniBox doesn\'t search subtitle sites for it.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 0.68.0: "Shared with" per library (replaces the Share my files switch) and "Plays from" -->
+    <string name="sw_title">Shared with</string>
+    <string name="sw_note">Who sees each library. Only this device: your other devices don\'t list it or play it. My devices: they list it and play it from the drive, or through AniBox here while it runs.</string>
+    <string name="sw_here">Only this device</string>
+    <string name="sw_devices">My devices</string>
+    <string name="sw_friends">My devices + friends</string>
+    <string name="sw_kicker">Sharing</string>
+    <string name="sw_none_own">This device has no library of its own. Pick one in Settings → Library.</string>
+    <string name="sw_count">%1$d of %2$d libraries go to your other devices. Each library picks who sees it in Settings → Library.</string>
+    <string name="sw_serving">Your other devices play them through AniBox on this device while it runs, at home or over Tailscale.</string>
+    <string name="sw_change">Change in Library</string>
+    <string name="sw_line">%1$s: %2$s</string>
+    <string name="pf_drive">Plays from the %1$s drive</string>
+    <string name="pf_device">Plays from %1$s (AniBox open there)</string>
+    <string name="pf_here">Plays from this device</string>
+    <string name="pf_downloaded">Plays from your downloads</string>
+    <string name="pf_off">Can\'t play here: %1$s doesn\'t answer or doesn\'t share it</string>
+    <string name="pf_password">Plays from the %1$s drive once you enter its password</string>
+    <!-- 0.78.0: the drive password and Only this device -->
+    <string name="sw_password">AniBox on your other devices skips libraries kept to this device, even with the drive password. The password itself still opens every drive in a file manager. To close that too, turn off Transfer files over local network in this device\'s storage settings: your devices then play the shared libraries through AniBox here.</string>
+</resources>

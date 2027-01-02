@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 1. Ein alter Sync-Ordner außerhalb des eigenen Speichers -->
+    <string name="reset_old_sync">Dein Sync-Ordner liegt außerhalb des eigenen Speichers dieses Geräts: %1$s. Ein Zurücksetzen lässt ihn dort, außer du hakst unten etwas an.</string>
+    <string name="reset_old_reading">Sehe mir den Sync-Ordner an…</string>
+    <string name="reset_old_unreadable">Der Sync-Ordner ist gerade nicht erreichbar (%1$s). Ein Zurücksetzen lässt ihn, wie er ist.</string>
+    <string name="reset_old_entries">Die Einträge dieses Geräts aus dem Sync-Ordner unter %1$s entfernen</string>
+    <string name="reset_old_none">Dieses Gerät hat dort keine eigenen Einträge.</string>
+    <string name="reset_old_whole">Den ganzen AniBox-Sync-Ordner unter %1$s entfernen (%2$d Dateien, nur die von AniBox; alles andere darin bleibt)</string>
+    <string name="reset_old_blocked">Der ganze Ordner bleibt: Andere Geräte haben in den letzten 30 Tagen Kopien davon benutzt (%1$s).</string>
+    <string name="reset_old_files">Diese Dateien werden entfernt:</string>
+    <string name="reset_old_edit">%1$s (nur der Eintrag dieses Geräts wird herausgenommen)</string>
+    <string name="reset_old_more">… und %1$d weitere Dateien in %2$s</string>
+    <string name="sync_move_own">In den Speicher dieses Geräts verschieben</string>
+    <string name="sync_move_own_note">Andere Geräte, die den alten Ordner noch benutzen, behalten ihre Kopie; verknüpfte Geräte tauschen über AniBox Link.</string>
+    <!-- 2. Seit 30 Tagen nicht gesehen -->
+    <string name="link_stale_notice">%1$s war seit 30 Tagen nicht verbunden. Wenn es deinstalliert wurde, entferne es unten.</string>
+    <string name="link_stale_hide">Ausblenden</string>
+    <string name="link_stale_row">Nicht mehr gesehen seit %1$s. Entfernen?</string>
+    <!-- 3. Einen Schlüsselverwalter nicht mehr nutzen -->
+    <string name="drop_button">%1$s nicht mehr als Schlüsselverwalter nutzen</string>
+    <string name="drop_note">Nur wenn %1$s endgültig weg ist (deinstalliert, kaputt). Es wird aus dem Link entfernt.</string>
+    <string name="drop_soon">Wenn %1$s endgültig weg ist, kannst du es hier nicht mehr als Schlüsselverwalter nutzen, sobald es 7 Tage nicht verbunden war.</string>
+    <string name="drop_title">%1$s nicht mehr als Schlüsselverwalter nutzen?</string>
+    <string name="drop_text">Jedes deiner anderen verknüpften Geräte muss das auf seinem eigenen Bildschirm annehmen, mit 6 Ziffern zum Vergleichen. Geräte, die aus sind, werden gefragt, wenn sie wieder da sind (bis zu 30 Tage). Wenn alle angenommen haben, bekommen sie einen neuen Link-Schlüssel ohne %1$s, und kein Gerät verwaltet mehr die Schlüssel.</string>
+    <string name="drop_yes">Meine Geräte fragen</string>
+    <string name="drop_running">%1$s wird nicht mehr als Schlüsselverwalter genutzt. Deine anderen Geräte werden gefragt:</string>
+    <string name="drop_waiting">%1$s: wartet, Ziffern %2$s</string>
+    <string name="drop_waiting_off">%1$s: wird gefragt, wenn es sich das nächste Mal verbindet</string>
+    <string name="drop_accepted">%1$s: angenommen</string>
+    <string name="drop_finish">Ohne sie abschließen</string>
+    <string name="drop_finish_note">Geräte, die noch nicht angenommen haben, werden auch aus dem Link entfernt und müssen neu verknüpft werden.</string>
+    <string name="drop_cancel">Zurücknehmen</string>
+    <string name="drop_done">Fertig: Kein Gerät verwaltet mehr die Schlüssel, und der alte Schlüsselverwalter wurde aus dem Link entfernt.</string>
+    <string name="drop_keeper_here">Der Schlüsselverwalter ist verbunden, also ist er nicht weg. Nichts wurde geändert.</string>
+    <string name="drop_keeper_here_on">%1$s ist mit dem Schlüsselverwalter verbunden, also ist er nicht weg. Nichts wurde geändert.</string>
+    <string name="drop_declined">%1$s hat abgelehnt. Nichts wurde geändert.</string>
+    <string name="drop_expired">Nicht alle haben innerhalb von 30 Tagen geantwortet. Nichts wurde geändert.</string>
+    <string name="drop_cancelled">Zurückgenommen. Nichts wurde geändert.</string>
+    <string name="drop_ask_title">%1$s nicht mehr als Schlüsselverwalter nutzen?</string>
+    <string name="drop_ask_text">%1$s möchte %2$s nicht mehr als Schlüsselverwalter nutzen. Nimm nur an, wenn %2$s endgültig weg ist (deinstalliert, kaputt): Es wird dann aus dem Link entfernt.</string>
+    <!-- 6. Zu erledigen -->
+    <string name="todo_title">Zugriff, den du AniBox woanders gegeben hast</string>
+    <string name="todo_note">Diese öffnen die Website, auf der du ihn zurücknimmst. AniBox ändert nichts an deinen Konten.</string>
+    <string name="todo_plex">Plex: Autorisierte Geräte</string>
+    <string name="todo_mal">MyAnimeList: App-Zugriff</string>
+    <string name="todo_anilist">AniList: App-Zugriff</string>
+</resources>

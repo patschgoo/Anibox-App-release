@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pinfo_toggle">Playback info</string>
+    <string name="pinfo_picture">Picture</string>
+    <string name="pinfo_decoding">Decoding</string>
+    <string name="pinfo_hardware">hardware (%1$s)</string>
+    <string name="pinfo_software">software</string>
+    <string name="pinfo_shown">Shown</string>
+    <string name="pinfo_dropped">Dropped frames</string>
+    <string name="pinfo_dropped_value">%1$d output · %2$d decoder</string>
+    <string name="pinfo_network">Network</string>
+    <string name="pinfo_buffer">Buffer</string>
+    <string name="pinfo_hint_software">This HD picture is decoded in software, so it may stutter. A TV copy made on the PC plays smoothly.</string>
+    <string name="pinfo_hint_dropping">Many frames are being dropped: this device can\'t keep up with this file.</string>
+    <string name="pinfo_hint_cache">The buffer is running dry: the network or the share is slower than the video.</string>
+</resources>

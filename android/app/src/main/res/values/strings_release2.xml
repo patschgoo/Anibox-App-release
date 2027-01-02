@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.52.0 (PC 1.82.0, map I50-I52): linked devices' libraries and Sync folder, putting two links together, replacing
+     your old self, the Sync folder on every device, picking libraries yourself. German in values-de. -->
+<resources>
+    <!-- A: what a linked device holds -->
+    <string name="link_about_libs">Libraries: %1$s</string>
+    <string name="link_about_first">%1$s (%2$d shows)</string>
+    <string name="link_about_lib">%1$s (%2$d)</string>
+    <string name="link_about_more">+%1$d more</string>
+    <string name="link_about_no_libs">Libraries: none</string>
+    <string name="link_about_sync">Sync folder: %1$s</string>
+    <string name="link_about_asof">as of %1$s</string>
+    <string name="link_about_old">Update AniBox there to see its libraries.</string>
+    <!-- B: replace your old self -->
+    <string name="link_old_self_btn">Old %1$s? Remove it</string>
+    <string name="link_old_self_title">Remove the old %1$s?</string>
+    <string name="link_old_self_text">%1$s is linked again as a new device, so this entry (same name, not connected) is probably the old one. Removing it works like Remove: every linked device gets a new key, and the old one can\'t come back.</string>
+    <string name="ask_old_self">This is your old %1$s: remove the old one</string>
+    <!-- C: put two links together -->
+    <string name="ask_merge_btn">Put the two links together</string>
+    <string name="ask_merge_explain">This device and the devices linked with it join %1$s\'s link.</string>
+    <string name="ask_merge_title_in">Put your link together with %1$s\'s?</string>
+    <string name="ask_merge_in">%1$s wants to put its link (%2$s devices) together with yours (%3$d devices).</string>
+    <string name="ask_merge_waiting">Asking %1$s to put the two links together…</string>
+    <string name="ask_both_old">%1$s runs an older AniBox. Update it to put the links together.</string>
+    <string name="ask_keeper_other">Your link\'s key keeper is %1$s. Put the links together from there.</string>
+    <string name="pair_both_code">Nothing was linked: %1$s and this device are each linked with other devices already. On the same Wi-Fi, tap %1$s in the list of devices instead: one tap can put the two links together.</string>
+    <!-- D: the Sync folder on this device -->
+    <string name="sync_own_line">Your Sync folder: %1$s (on this device). Linked devices swap their library and progress over AniBox Link.</string>
+    <string name="sync_shared_line">Your Sync folder: %1$s (a shared folder; devices with an older AniBox use it too).</string>
+    <string name="sync_change">Change…</string>
+    <string name="sync_shared_old">Use a shared folder (older AniBox)…</string>
+    <string name="sync_change_title">Move the Sync folder</string>
+    <string name="sync_change_note">AniBox copies every file into an “AniBox Sync” folder at the new place, checks the sizes, switches over, and only then deletes the old copies of exactly those files. Nothing else is touched.</string>
+    <string name="sync_place_own">This device\'s own storage</string>
+    <string name="sync_place_card">Memory card (AniBox\'s own folder)</string>
+    <string name="sync_place_drive">A folder on a drive…</string>
+    <string name="sync_place_drive_note">Pick a folder; the “AniBox Sync” folder goes inside it.</string>
+    <string name="sync_move_here">Move it here</string>
+    <string name="sync_moving">Moving the Sync folder…</string>
+    <string name="sync_moved">Moved: your Sync folder is now %1$s.</string>
+    <string name="sync_move_failed">Nothing was moved (%1$s). Your Sync folder stays at %2$s.</string>
+    <string name="sync_move_same">Your Sync folder is there already.</string>
+    <string name="sync_move_inside">Pick a place outside your Sync folder.</string>
+    <string name="sync_move_left">Moved, but %1$d old file(s) couldn\'t be deleted from %2$s. You can delete them yourself.</string>
+    <string name="err_no_library_own">No library yet. Link this device with the one that keeps your library (its library comes over AniBox Link), or tick libraries on this device\'s drives.</string>
+    <string name="err_folder_missing_own">Your Sync folder %1$s isn\'t there any more. Choose another place in Settings → Devices and link → Sync folder.</string>
+    <!-- E: libraries and the setup -->
+    <string name="home_saved">Saved. Press Scan now when you want AniBox to read them.</string>
+    <string name="setup_libs_hint">Tick the folders that are libraries. Nothing is read until you press Scan now.</string>
+    <string name="setup_continue">Continue</string>
+    <string name="setup_shared_title">Use a shared Sync folder</string>
+    <string name="setup_shared_hint">Only for a PC or Shield with an older AniBox: scan its code, paste it or type the folder.</string>
+</resources>

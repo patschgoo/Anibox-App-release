@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Clean uninstall and linking fixes (0.53.0 / PC 1.83.0): Leave the link tells the others, Reset to clean install
+     extras, no guest sign-in by itself, Always accept with an old self (ui/LinkUi.kt, ui/CleanResetUi.kt, net/Smb.kt) -->
+<resources>
+    <string name="err_no_sign_in">AniBox has no user name and password for “%1$s” on %2$s yet. Sign in once.</string>
+    <!-- Leave the link -->
+    <string name="leave_tell">Tell my linked devices to forget this one</string>
+    <string name="leave_tell_note">They get a new link key without this device, so it can\'t come back by itself. Devices that are off now hear it from the others.</string>
+    <string name="leave_keeper_me">This device keeps the keys. Hand that role to another device first (on that device: Settings → Devices and link → Advanced → This device keeps the keys), or go on without telling them: they keep listing this device until you remove it there.</string>
+    <string name="leave_busy">Telling your linked devices…</string>
+    <string name="leave_told">Left the link. Told: %1$s.</string>
+    <string name="leave_told_none">Left the link. No linked device answered: remove this device on the others.</string>
+    <string name="leave_missed">Not reached now: %1$s. They hear it from the others when they\'re back.</string>
+    <string name="leave_via_keeper">Left the link. The key keeper (%1$s) removed this device for all of them.</string>
+    <string name="leave_keeper_off">Left the link here, but the key keeper (%1$s) didn\'t answer: remove this device there.</string>
+    <string name="leave_not_told">Left the link here. Nobody was told: remove this device on the others.</string>
+    <!-- Reset to clean install -->
+    <string name="reset_tell">Tell my linked devices to forget this one</string>
+    <string name="reset_sync_outside">Your Sync folder was moved outside AniBox\'s own storage, to %1$s. A reset leaves it there unless you tick this.</string>
+    <string name="reset_remove_sync">Remove this AniBox Sync folder too (only AniBox\'s own files in it)</string>
+    <string name="reset_working">Getting ready… AniBox restarts in a moment.</string>
+    <!-- Always accept with an old self present -->
+    <string name="link_twin_auto">%1$s linked by itself (Always accept). If it\'s the same device set up again, remove its old entry below.</string>
+</resources>
